@@ -56,6 +56,9 @@ libro) está en `.gitignore` y nunca se sube.
 
 - **No veo los botones 🔊:** el iPhone no tiene voz alemana. Ajustes → Accesibilidad →
   Contenido leído → Voces → Alemán → descargar una (p. ej. Anna). Reabrir la app.
+- **Suena una voz que no quiero (p. ej. Anna en vez de Viktor Enhanced):** la app NO usa la
+  voz elegida en Ajustes; elige la mejor (Premium > Enhanced) o la fijada en 📈 Progreso → 🔊 Voz
+  alemana (se guarda por dispositivo). Tras instalar una voz, cerrar y reabrir la app.
 - **🔊 no suena:** quitar el **modo silencio** (interruptor lateral) y subir volumen.
 - **No se actualiza / pantalla rara:** cerrar y reabrir 2 veces con internet. Si sigue:
   borrar el icono, Ajustes → Safari → Avanzado → Datos de sitios web → borrar
