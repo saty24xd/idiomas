@@ -1,0 +1,293 @@
+# App de repaso — Alemán A1.1 (Momente, Hueber)
+
+Contexto para Claude Code. Léelo entero antes de tocar nada.
+
+## Qué es esto
+
+App de repaso para los exámenes de alemán de Sebastian (Momente A1.1, Hueber).
+Estática, sin build, sin dependencias, offline. Un módulo del libro = un
+archivo de datos. Hoy: **Modul 1 (L1–3)** y **Modul 2 (L4–6)**.
+
+El usuario es hispanohablante (inglés C2: se pueden usar cognados EN como
+puente), estudia alemán desde cero y usa esto la noche antes del examen. Cada
+minuto cuenta: la app tiene que ir al grano. Divertida, pero no superficial.
+
+## Cómo se usa
+
+- **Laptop:** doble clic en `index.html`. Nada más. Sin servidor, sin npm,
+  sin compilación. **No negociable** — si hace falta `npm install` para
+  estudiar, el proyecto ha fracasado.
+- **iPhone (formato principal):** la app está publicada en GitHub Pages y se
+  instala con Safari → Compartir → «Añadir a pantalla de inicio». Gracias a
+  `sw.js` funciona sin internet una vez abierta.
+
+## Estructura
+
+```
+index.html            → shell: cabecera, selector de módulo, pestañas
+app.css               → estilos (variables en :root)
+engine.js             → motor y drills genéricos. SIN contenido
+progreso.js           → Progreso.registrar / fallados / resumen (Base 2)
+audio.js              → hablar(texto) con la voz del sistema (Base 3)
+data/modul-0N.js      → contenido de cada módulo (MODULOS['modul-0N'] = {...})
+assets/img/           → imágenes opcionales del vocabulario (Base 4)
+assets/icon-*.png     → iconos de la app (iPhone / PWA)
+manifest.webmanifest  → PWA
+sw.js                 → caché offline (subir VERSION al publicar cambios)
+fuentes/modul-0N/     → capturas del libro. NO se publican (.gitignore)
+fuentes/modul-01/original-index.html → la app original del Modul 1, de referencia
+```
+
+`<script>` normales, no módulos ES, para que funcione con `file://`.
+
+### Añadir un módulo
+
+1. Lee las capturas de `fuentes/modul-0N/` y crea `data/modul-0N.js` con el
+   esquema de abajo (copia la estructura de `modul-02.js`).
+2. Regístralo: una línea `<script src="data/modul-0N.js">` en `index.html` y
+   la ruta en `ARCHIVOS` de `sw.js`. Sube `VERSION` en `sw.js`.
+3. No toques el motor salvo que el módulo necesite un drill que no existe.
+4. Prueba cada pestaña (abajo, «Verificación»).
+5. Publica: `git add -A && git commit && git push` (GitHub Pages se actualiza
+   solo en ~1 min; en el iPhone, cerrar y volver a abrir la app 2 veces).
+
+### Verificación
+
+Antes de dar algo por hecho, pruébalo drill por drill en un navegador real
+(puppeteer-core contra el Chrome instalado, desde una carpeta temporal —
+nunca como dependencia del proyecto), con viewport de iPhone (390×844).
+
+## Decisiones de base — esto va PRIMERO
+
+El proyecto va a crecer a 4–6 módulos y más adelante tendrá imágenes y audio.
+Casi todo eso se puede añadir sobre la marcha sin dolor. Hay cuatro cosas que
+no: si no están desde el principio, retrofitearlas obliga a tocar todos los
+datos y todos los drills a la vez.
+
+Impleméntalas en el refactor, antes de añadir contenido nuevo.
+
+### Base 1 — cada ítem lleva un ID estable
+
+Todo elemento con el que el usuario pueda acertar o fallar necesita un `id`
+único y permanente. Nunca lo reutilices ni lo renumeres: es la clave con la
+que se guarda el progreso.
+
+```js
+{ id: 'm1.voc.familie.schwester', de: 'die Schwester', es: 'la hermana', … }
+{ id: 'm1.verb.arbeiten.du',      … }
+{ id: 'm2.akk.tisch',             … }
+```
+
+Esta es la decisión cara. Sin IDs no hay progreso, no hay "repasar lo que
+fallo" y no hay repetición espaciada, y ponerlos después obliga a reescribir
+todos los archivos de datos.
+
+### Base 2 — una sola puerta para registrar respuestas
+
+Ningún drill guarda estado por su cuenta. Todos llaman a lo mismo:
+
+```js
+Progreso.registrar(id, acerto);   // única vía
+Progreso.fallados(modulo);        // los que más falla
+Progreso.resumen(modulo);         // vistos / dominados / flojos
+```
+
+Con eso, el día que quieras repetición espaciada o una pantalla de "repasa
+tus 20 peores", se implementa en un sitio y funciona en toda la app.
+
+Persiste en `localStorage` con **try/catch obligatorio** y respaldo en memoria:
+abierto como `file://` algunos navegadores lo bloquean, y la app tiene que
+seguir funcionando igual, solo que sin recordar entre sesiones.
+
+### Base 3 — audio sin archivos de audio
+
+El audio no necesita grabaciones ni esperar a "cuando esté en la PC". El
+navegador ya lo trae:
+
+```js
+function hablar(texto){
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang = 'de-DE';
+  u.rate = 0.85;                       // A1: despacio
+  const v = speechSynthesis.getVoices().find(x => x.lang.startsWith('de'));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+```
+
+Mete esto en el motor ya, y un botón 🔊 junto a **toda** cadena en alemán:
+flashcards, ejemplos, frases del constructor, guion de speaking. Funciona
+offline y sin descargar nada.
+
+Dos detalles: las voces cargan en diferido, así que engánchate a
+`speechSynthesis.onvoiceschanged`; y si el sistema no tiene voz alemana,
+esconde el botón en vez de leerlo con acento español.
+
+Grabaciones reales solo si algún día hace falta. No bloquean nada.
+
+### Base 4 — hueco para imágenes, sin imágenes todavía
+
+En el esquema de vocabulario, campo `img` **opcional**:
+
+```js
+{ id:'m2.voc.tisch', de:'der Tisch', es:'la mesa', img:'assets/img/tisch.jpg' }
+```
+
+Si falta, la tarjeta se renderiza igual sin hueco en blanco. Así se pueden ir
+añadiendo imágenes de una en una, sin tocar nada más y sin que el módulo
+dependa de tenerlas.
+
+Cuando toque llenarlas: imágenes propias o de banco libre. Escaneos del libro
+no, sobre todo si la app sale del ordenador del usuario.
+
+## Orden de trabajo
+
+1. **Bases** — HECHO (2026-12-06): motor/contenido separados, IDs, Progreso,
+   audio, `img` opcional, PWA. Modul 1 verificado drill por drill.
+2. **Contenido** — Modul 2 HECHO. Siguientes: un archivo de datos cada uno.
+3. **Pulido** — imágenes, repetición espaciada de verdad (hoy: lo fallado
+   vuelve a salir antes), sincronizar progreso entre dispositivos (hoy:
+   exportar/importar en la pestaña Progreso).
+
+## Esquema de datos
+
+```js
+MODULOS['modul-02'] = {
+  prefijo: 'm2',                       // prefijo de TODOS los ids del módulo
+  nombreCorto: 'Modul 2 · L4–6',       // botón del selector de módulo
+  titulo: 'Repaso Alemán A1.1 — Lektionen 4–6',
+  subtitulo: 'Momente A1.1 · Modul 2 · …',
+  lecciones: ['Lektion 4 — …', '…'],
+  pronombres: ['ich','du','er/es/sie','wir','ihr','sie/Sie'],  // etiquetas del drill de conjugación
+
+  // Flashcards (+ fuente de los drills de artículos y plurales).
+  // genero: 'der'|'die'|'das'|null. plural/ejemplo/img/en opcionales.
+  // en: cognado inglés como puente (solo si es real: Buch → book).
+  // Artículos usa los que tienen genero + plural. pluralAlt: plurales también válidos.
+  vocabulario: {
+    'Möbel': [
+      { id: 'm2.voc.moebel.tisch', de: 'der Tisch', es: 'la mesa', genero: 'der',
+        plural: 'die Tische', ejemplo: 'Der Tisch ist aus Holz.', img: null, en: null }
+    ]
+  },
+
+  // Conjugación. 6 formas; id de cada forma: id + '.' + ich|du|er|wir|ihr|sie
+  // trampas: índices de las formas trampa (alimentan el filtro «⚠ Trampas»).
+  verbos: {
+    'sehen': { id: 'm2.verb.sehen', formas: ['sehe','siehst','sieht','sehen','seht','sehen'],
+               tip: 'Cambio e→ie solo en du y er/es/sie.', grupo: 'vokalwechsel', trampas: [1,2] }
+  },
+
+  // Constructor. Se trocea por espacios; el . ? ! final se pone solo.
+  // alt: otras frases válidas con LAS MISMAS palabras. tip: se muestra al corregir.
+  frases: [ { id: 'm2.frase.…', es: 'Tengo una cita.', de: 'Ich habe einen Termin.', foco: 'akkusativ', tip: '…' } ],
+
+  // Opción múltiple: cualquier lista con {id, pregunta, sub?, correcta, distractores, tip?}.
+  // El nombre de la lista es libre (jaNeinDoch, duSie, situaciones…) y se elige en la pestaña con fuente:.
+  situaciones: [ { id: 'm2.sit.…', pregunta: 'Terminas una llamada formal.', correcta: 'Auf Wiederhören!',
+                   distractores: ['Auf Wiedersehen!'], tip: '…' } ],
+
+  speaking: {
+    fichaTitulo, fichaNota, ficha: ['html…'], aviso: 'html',
+    dialogoNota, dialogos: [ { titulo: 'Parte 1 — …', lineas: [ { rol: 'A', linea: '…' } ] } ],
+    rescateNota, rescate: [ { de: 'Wie bitte?', es: '¿Cómo dice?' } ],
+    promptIA: 'texto para pegar en Gemini/ChatGPT/Claude'
+  },
+
+  chuleta: [ { titulo: 'Akkusativ', html: '<table>…</table>' } ],
+
+  // Qué ve el usuario: pestañas → bloques. Un bloque es { drill, ...config }
+  // o { html }. Con h2/h3 (+ nota) el drill va dentro de una tarjeta.
+  // La pestaña «📈 Progreso» la añade el motor sola.
+  pestanas: [
+    { id: 'voc', nombre: 'Vocabulario', bloques: [ { drill: 'flashcards' } ] },
+    { id: 'sit', nombre: 'Situaciones', bloques: [
+      { drill: 'opciones', fuente: 'situaciones', h2: '¿Qué dices?', puntuar: true, decirRespuesta: true },
+      { html: '<div class="card">…trampas…</div>' } ] }
+  ]
+};
+```
+
+IDs de drills generativos (no los declara el módulo): `<id sustantivo>.art.<nom|akk>.<def|indef|neg>[.pl]`,
+`<id sustantivo>.pron`, `<id sustantivo>.plural`, `gen.num.N`, `gen.oir.N`, `gen.precio`, `gen.abc.X`.
+
+Si un módulo necesita un campo que no está, añádelo al esquema y documéntalo
+aquí mismo.
+
+## Drills que ya existen (reutilízalos)
+
+| `drill:` | Qué hace | Config de la pestaña |
+|---|---|---|
+| `flashcards` | Voltear, sabida/fallada, ES↔DE, color por género, plural, ejemplo, 🔊, chip «★ Mis fallos» | — |
+| `conjugacion` | Escribir la forma; acepta pronombre; tip; filtros por grupo y «⚠ Trampas» | `grupos: [['Etiqueta','grupo']]` |
+| `constructor_frases` | Tocar palabras en orden (tocar una del hueco la quita) | `fuente`, `foco` |
+| `opciones` | Opción múltiple; acierto → sigue solo; fallo → explica y espera | `fuente`, `fijas`, `prefijoSub`, `tip`, `malTexto`, `puntuar`, `espera`, `decirPregunta`, `decirRespuesta`, `estilo` |
+| `articulos` | Hueco con der/den/ein/einen/kein/keinen/—, o er/es/sie. Generativo desde el vocabulario; al corregir: caso, género y regla | `modos`, `plantillas` (`___` = hueco, `{N}` sustantivo, `{Nart}` con artículo) |
+| `plurales` | Singular → escribir plural; al fallar dice el tipo (-e, ¨er, -s…) | — |
+| `numeros` | Generativo; rangos, precios en €, y «🔊 Escuchar» (oír → cifra) | `modos`, `escuchar` |
+| `alfabeto_tabla` / `alfabeto_quiz` | Tabla (tocar = oír) y quiz | — |
+| `speaking` | Ficha + diálogos con modo ensayo (tapa tu rol) + rescate + prompt IA | — |
+| `chuleta` | Tarjetas de referencia | — |
+| `progreso` | Automático: resumen, lo que más fallas, exportar/importar | — |
+
+Todos registran en `Progreso` y usan el mismo «mazo»: baraja sin repetir, lo
+fallado vuelve a salir a las 2–4 preguntas y lo «flojo» de otras sesiones sale primero.
+
+## Drills que probablemente habrá que construir
+
+- **Verbos separables**: armar la frase con el prefijo al final
+  (*Ich **stehe** um 7 Uhr **auf**.*). Encaja en el constructor, pero hay que
+  validar la posición del prefijo.
+- **La hora**: generativo como los números, si entra.
+
+Construye uno solo cuando el módulo lo pida. No construyas a futuro.
+
+## Reglas pedagógicas (vienen de uso real, respétalas)
+
+1. **Acepta respuestas correctas aunque no sean literales.** Un drill que pide
+   `bist` tiene que aceptar `du bist`. Normaliza siempre: minúsculas, `ß`↔`ss`,
+   espacios de sobra, y quita el pronombre si lo escribió. Marcar como fallo
+   algo que estaba bien destruye la confianza justo cuando más falta hace.
+   Ante la duda, acéptalo.
+2. **Corrección inmediata y con el porqué.** Al fallar, muestra la respuesta
+   correcta *y* una línea explicando la regla. Un ✗ pelado no enseña nada.
+3. **Enunciados en español, contenido en alemán.** El usuario piensa en
+   español; traducir el enunciado le gasta tiempo que necesita para el alemán.
+4. **Artículo siempre pegado al sustantivo**, nunca la palabra sola, y con el
+   color del género. Aprender `Tisch` sin `der` es aprenderlo mal.
+5. **Enter envía, Enter pasa a la siguiente.** Se estudia con el teclado.
+6. **Botones ä ö ü ß** en todo input de texto. El usuario tiene teclado español.
+7. **El móvil es el formato principal.** Zonas táctiles grandes, una columna.
+8. **Marca las trampas.** Cada módulo tiene 3–4 errores que casi todos cometen
+   (en el Modul 1: `arbeitest`, `heißt`, `sprichst`). Dales su propio bloque
+   destacado y su propio filtro en el drill.
+
+## Diseño
+
+Respeta las variables CSS que ya están en `:root`. Paleta cálida, papel, nada
+de azul corporativo. Sin frameworks, sin fuentes externas, sin CDNs — tiene
+que funcionar sin internet.
+
+Colores de género fijos: `--der` azul, `--die` rosa, `--das` verde.
+
+## Qué te va a adjuntar el usuario
+
+Fotos/capturas de las páginas del libro, en `fuentes/modul-0N/` (si llegan en otra carpeta, muévelas ahí).
+
+Las dos páginas más valiosas son **el resumen de Grammatik | Kommunikation que
+cierra cada Modul** (en el Modul 1 son las págs. 25–26). Ahí está condensada
+toda la gramática y todas las frases del módulo. Con esas dos haces el 70%.
+
+El resto que conviene: las páginas de vocabulario con dibujos, y el
+*Lernwortschatz* del final si lo tiene.
+
+Léelas con tu herramienta de imagen y extrae el contenido tú mismo al esquema
+de datos. **No inventes vocabulario que no esté en las fotos** — tiene que
+entrar exactamente lo que entra en su examen, ni más ni menos. Si una foto sale
+borrosa o falta una página, dilo y pídela; no rellenes el hueco a ojo.
+
+## Cómo trabajar con él
+
+Tiene exámenes con poco margen, a veces horas. Entrega algo usable pronto y
+mejóralo después; no te guardes el trabajo hasta tenerlo perfecto. Si algo no
+te cuadra del material, pregunta en una línea y sigue con el resto.
