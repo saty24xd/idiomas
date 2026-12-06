@@ -1,0 +1,5 @@
+# Capturas del libro: material con copyright, no se publica.
+fuentes/
+# Local
+.claude/
+*.log
