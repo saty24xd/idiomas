@@ -17,9 +17,52 @@ minuto cuenta: la app tiene que ir al grano. Divertida, pero no superficial.
 - **Laptop:** doble clic en `index.html`. Nada más. Sin servidor, sin npm,
   sin compilación. **No negociable** — si hace falta `npm install` para
   estudiar, el proyecto ha fracasado.
-- **iPhone (formato principal):** la app está publicada en GitHub Pages y se
-  instala con Safari → Compartir → «Añadir a pantalla de inicio». Gracias a
-  `sw.js` funciona sin internet una vez abierta.
+- **iPhone (formato principal):** app instalada desde GitHub Pages como PWA
+  (ver abajo). Funciona sin internet una vez abierta.
+
+## Publicación e iPhone — LEE ESTO si el usuario pregunta por el móvil
+
+| | |
+|---|---|
+| **URL de la app** | https://saty24xd.github.io/aleman/ |
+| **Repo** | https://github.com/saty24xd/aleman (público, rama `main`, Pages desde `/`) |
+| **Cuenta** | GitHub `saty24xd`; `gh` CLI ya autenticado en esta PC |
+| **Carpeta local** | `Desktop\IDIOMAS\ALEMAN` (antes `Desktop\ALEMAN`; se movió con `ORGANIZAR-IDIOMAS.bat`) |
+
+El repo es **público** (decisión del usuario, 2026-12-06): no pongas su
+**apellido** ni datos sensibles en el contenido. `fuentes/` (capturas del
+libro) está en `.gitignore` y nunca se sube.
+
+### Instalarla en el iPhone (instrucciones para darle al usuario)
+
+1. Abrir **Safari** (tiene que ser Safari; Chrome en iOS no instala PWAs igual)
+   y entrar a https://saty24xd.github.io/aleman/
+2. Botón **Compartir** (cuadrado con flecha ↑) → **«Añadir a pantalla de inicio»** → Añadir.
+3. Abrir el icono «Alemán» una vez **con internet**: ahí se guarda todo para offline.
+   Desde entonces funciona en modo avión.
+
+### Publicar cambios (y que lleguen al iPhone)
+
+1. Cambiar archivos. Si cambia cualquier archivo servido, **subir `VERSION` en `sw.js`**
+   (`'v1'` → `'v2'`…). Si se añade un archivo (p. ej. un módulo), añadirlo a `ARCHIVOS` en `sw.js`.
+2. Verificar (abajo) → `git add -A && git commit -m "…" && git push`.
+3. GitHub Pages tarda ~1 min. Se puede comprobar con
+   `gh api repos/saty24xd/aleman/pages/builds/latest --jq .status` (→ `built`).
+4. En el iPhone: abrir la app con internet, **cerrarla del todo** (deslizar hacia
+   arriba en el multitarea) y volver a abrirla. El service worker sirve primero la
+   versión en caché y baja la nueva en segundo plano: el cambio se ve a la 2.ª apertura.
+
+### Problemas típicos en el iPhone
+
+- **No veo los botones 🔊:** el iPhone no tiene voz alemana. Ajustes → Accesibilidad →
+  Contenido leído → Voces → Alemán → descargar una (p. ej. Anna). Reabrir la app.
+- **🔊 no suena:** quitar el **modo silencio** (interruptor lateral) y subir volumen.
+- **No se actualiza / pantalla rara:** cerrar y reabrir 2 veces con internet. Si sigue:
+  borrar el icono, Ajustes → Safari → Avanzado → Datos de sitios web → borrar
+  `github.io`, y reinstalar (se pierde el progreso: exportarlo antes).
+- **El progreso no está en la laptop (o al revés):** cada dispositivo guarda el suyo
+  (`localStorage`). La app instalada en el iPhone también guarda aparte de la pestaña de
+  Safari. Para pasarlo: pestaña 📈 Progreso → Exportar (copia) → en el otro → Importar.
 
 ## Estructura
 
@@ -56,6 +99,17 @@ fuentes/modul-01/original-index.html → la app original del Modul 1, de referen
 Antes de dar algo por hecho, pruébalo drill por drill en un navegador real
 (puppeteer-core contra el Chrome instalado, desde una carpeta temporal —
 nunca como dependencia del proyecto), con viewport de iPhone (390×844).
+
+Los scripts ya existen en `tests/` (no los necesita la app; solo para verificar):
+
+```bash
+T=<carpeta temporal>; mkdir -p "$T" && cd "$T" && npm init -y && npm i puppeteer-core@23
+NODE_PATH="$T/node_modules" node tests/e2e.js "<ruta del proyecto>" "$T"   # recorre M1 y M2 (~3 min), deja capturas
+NODE_PATH="$T/node_modules" node tests/voz.js "<ruta del proyecto>"        # 🔊 con voz alemana simulada
+NODE_PATH="$T/node_modules" node tests/live.js                              # web publicada + modo offline
+```
+
+Al añadir un módulo, añade sus comprobaciones a `tests/e2e.js` (debe terminar en `TODO OK`).
 
 ## Decisiones de base — esto va PRIMERO
 
