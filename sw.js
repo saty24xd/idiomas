@@ -2,7 +2,7 @@
    Estrategia: responde al instante desde la caché y, en segundo plano, baja la
    versión nueva para la próxima vez que abras la app.
    Al publicar cambios, sube VERSION. Al añadir un módulo, añádelo a ARCHIVOS. */
-var VERSION = 'v1';
+var VERSION = 'v2';
 var CACHE = 'aleman-' + VERSION;
 var ARCHIVOS = [
   './', 'index.html', 'app.css', 'audio.js', 'progreso.js', 'engine.js',
