@@ -746,12 +746,20 @@ var Motor = (function () {
           var e = x.etiqueta || { de: x.id, es: '' };
           return '<div class="fl"><div>' + colorize(esc(e.de)) + say(e.de) + '<small>' + esc(e.es || '') + '</small></div><div class="n">✗ ' + x.fallos + ' · ✓ ' + x.aciertos + '</div></div>';
         }).join('') : '<p class="note" style="margin:0">Nada flojo todavía. ¡Sigue!</p>') + '</div>' +
+        '<div class="card"><h3 style="margin-top:0">🔊 Voz alemana</h3>' +
+        '<p class="note">Vale para todos los módulos. Si instalas una voz nueva en el iPhone, cierra y vuelve a abrir la app para que aparezca aquí.</p>' +
+        '<select class="t" data-r="voz"></select>' +
+        '<div class="row"><button class="b" data-r="probar">🔊 Probar</button></div>' +
+        '<p class="note" data-r="vozinfo" style="margin:8px 0 0"></p></div>' +
         '<div class="card"><h3 style="margin-top:0">Pasar el progreso entre iPhone y laptop</h3>' +
         '<p class="note">Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada).</p>' +
         '<div class="row"><button class="b" data-r="ex">Exportar</button><button class="b" data-r="im">Importar</button></div>' +
         '<textarea class="t" data-r="ta" style="display:none"></textarea>' +
         '<div class="row" data-r="okrow" style="display:none"><button class="b p" data-r="ok">Importar este texto</button></div>' +
         '<div class="row"><button class="b r" data-r="del">Borrar progreso de este módulo</button></div></div>';
+      pintarVoz();
+      q(el, 'voz').onchange = function () { Voz.fijar(this.value); pintarVoz(); Voz.hablar('Hallo! Wie geht es dir?'); };
+      q(el, 'probar').onclick = function () { Voz.hablar('Hallo! Ich heiße Sebastian. Wie geht es dir?'); };
       var ta = q(el, 'ta');
       q(el, 'ex').onclick = function () {
         ta.style.display = ''; q(el, 'okrow').style.display = 'none'; ta.value = Progreso.exportar(); ta.select();
@@ -764,6 +772,19 @@ var Motor = (function () {
       };
       q(el, 'del').onclick = function () { if (confirm('¿Borrar todo tu progreso de este módulo?')) { Progreso.borrar(mod.prefijo); pintar(); } };
     }
+    function pintarVoz() {
+      var sel = q(el, 'voz'), info = q(el, 'vozinfo'); if (!sel) return;
+      var vs = Voz.lista(), ele = Voz.elegida;
+      sel.innerHTML = '<option value="">Automática (la mejor que haya)</option>' +
+        vs.map(function (v) { return '<option value="' + esc(v.id) + '">' + esc(v.nombre) + '</option>'; }).join('') +
+        '<option value="' + Voz.SISTEMA + '">La predeterminada del sistema</option>';
+      sel.value = ele;
+      if (sel.value !== ele) sel.value = '';
+      info.innerHTML = !vs.length ? 'Este dispositivo no tiene voces alemanas. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → Alemán.'
+        : ele === Voz.SISTEMA ? 'Usando la voz que el sistema tenga por defecto para alemán.'
+        : 'Ahora suena: <b>' + esc(Voz.actual) + '</b> · ' + vs.length + ' voz(es) alemana(s) disponibles.';
+    }
+    Voz.alCambiar(pintarVoz);
     pintar();
     return { alMostrar: pintar };
   };
