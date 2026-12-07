@@ -3,6 +3,7 @@
    Origen: app del examen del Modul 1 (fuentes/modul-01/original-index.html)
    + palabras de las capturas del libro que faltaban (marcadas "capturas"). */
 MODULOS['modul-01'] = {
+  idioma: 'de',
   prefijo: 'm1',
   nombreCorto: 'Modul 1 · L1–3',
   titulo: 'Repaso Alemán A1.1 — Lektionen 1–3',

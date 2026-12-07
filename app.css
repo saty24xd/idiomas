@@ -9,7 +9,31 @@ html{-webkit-tap-highlight-color:transparent}
 body{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
 button{touch-action:manipulation;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 14px calc(90px + env(safe-area-inset-bottom))}
-header{padding:calc(20px + env(safe-area-inset-top)) 0 12px}
+header{padding:10px 0 12px}
+/* barra superior: marca (→ inicio) + cambiar idioma */
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 0 0}
+.marca{display:flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:15px;letter-spacing:-.01em;background:none;border:0;padding:4px 0;cursor:pointer}
+.marca img{width:28px;height:28px;border-radius:7px}
+.cambiar{display:flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px 4px 4px;cursor:pointer}
+.cambiar .mini svg{width:22px;height:22px;display:block}
+/* inicio: selector de idioma */
+#inicio{display:none}
+.en-inicio #inicio{display:block}
+.en-inicio header,.en-inicio nav,.en-inicio main,.en-inicio .top{display:none}
+.hero{text-align:center;padding:calc(34px + env(safe-area-inset-top)) 0 22px}
+.hero img{width:96px;height:96px;border-radius:23px;box-shadow:0 10px 28px rgba(168,70,26,.28)}
+.hero h1{font-size:32px;margin-top:14px;letter-spacing:-.03em}
+.hero p{color:var(--mut);font-size:14px}
+.idioma{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.idioma:active{transform:scale(.985)}
+.idioma>svg{width:60px;height:60px;flex:none}
+.idioma .txt{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.idioma b{font-size:20px;letter-spacing:-.01em}
+.idioma .niv{font-size:13px;color:var(--mut)}
+.idioma .st{font-size:12.5px;color:var(--ok);margin-top:6px;font-weight:600}
+.idioma .st .bad{color:var(--bad)}
+.idioma .cont{font-size:12px;color:var(--acc);font-weight:600}
+.idioma .flecha{font-size:30px;color:var(--line);line-height:1}
 h1{font-size:21px;letter-spacing:-.02em}
 .sub{color:var(--mut);font-size:13px;margin-top:3px}
 .mods{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -110,3 +134,18 @@ textarea.t{font:inherit;font-size:16px;width:100%;height:110px;border:1px solid 
 .fl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .fl small{color:var(--mut);display:block}
 .fl .n{font-size:12px;color:var(--mut);white-space:nowrap}
+/* inglés: etiquetas de uso, notas, definiciones */
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-top:10px;background:#efe9e0;color:var(--mut)}
+.tag-everyday{background:var(--okbg);color:var(--ok)}
+.tag-casual,.tag-slangy{background:var(--accbg);color:var(--acc)}
+.tag-crude{background:var(--badbg);color:var(--bad)}
+.tag-regional,.tag-work,.tag-formal{background:#eef4fd;color:#2b5aa8}
+.fc .q.qdef,.fc .a.adef{font-size:18px;font-weight:500;line-height:1.45;letter-spacing:0}
+.fc .nota,.resp .nota{font-size:13px;line-height:1.5;color:var(--ink);margin-top:10px;background:var(--accbg);border-radius:9px;padding:8px 11px;text-align:left}
+.prompt.frase{font-size:19px;font-weight:500;line-height:1.55}
+.resp{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:4px}
+.resp .modelo{font-size:18px;font-weight:600;line-height:1.45}
+.resp .alt{font-size:14px;color:var(--mut);margin-top:6px}
+.oculto-txt{display:none}
+.vertxt{display:block;margin:8px auto 0;font:inherit;font-size:12px;color:var(--mut);background:none;border:0;text-decoration:underline;cursor:pointer}
+.prompt [data-r=txt]{font-size:19px;font-weight:500;margin-top:8px}

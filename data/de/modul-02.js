@@ -2,6 +2,7 @@
    Fuente: fuentes/modul-02/ (capturas del libro). Plurales: forma estándar del diccionario.
    IDs permanentes: nunca los cambies ni los reutilices. */
 MODULOS['modul-02'] = {
+  idioma: 'de',
   prefijo: 'm2',
   nombreCorto: 'Modul 2 · L4–6',
   titulo: 'Repaso Alemán A1.1 — Lektionen 4–6',

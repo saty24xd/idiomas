@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Repaso Alemán A1</title>
+<title>Soltura</title>
 <meta name="theme-color" content="#faf8f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Alemán">
+<meta name="apple-mobile-web-app-title" content="Soltura">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body class="en-inicio">
 <div class="wrap">
+<div class="top">
+  <button type="button" class="marca" id="marca" aria-label="Inicio"><img src="assets/icon-192.png" alt="">Soltura</button>
+  <button type="button" class="cambiar" id="cambiar"></button>
+</div>
+<div id="inicio"></div>
 <header>
-  <h1 id="h1">Repaso Alemán</h1>
+  <h1 id="h1"></h1>
   <div class="sub" id="sub"></div>
   <div class="mods" id="mods"></div>
 </header>
@@ -26,12 +31,18 @@
 </div>
 
 <!-- Scripts normales (no módulos ES): así funciona también con doble clic (file://). -->
+<script src="idiomas.js"></script>
 <script src="audio.js"></script>
 <script src="progreso.js"></script>
 <script src="engine.js"></script>
-<!-- Módulos: para añadir uno, crea data/modul-0N.js y añade su línea aquí (y en sw.js). -->
-<script src="data/modul-01.js"></script>
-<script src="data/modul-02.js"></script>
+<!-- Módulos: para añadir uno, crea su archivo en data/<idioma>/ y añade su línea aquí (y en sw.js). -->
+<script src="data/de/modul-01.js"></script>
+<script src="data/de/modul-02.js"></script>
+<script src="data/en/01-phrasal.js"></script>
+<script src="data/en/02-aussie.js"></script>
+<script src="data/en/03-us-au.js"></script>
+<script src="data/en/04-natural.js"></script>
+<script src="data/en/05-speaking.js"></script>
 <script>
 Motor.iniciar();
 // PWA: solo cuando se sirve por http(s) (GitHub Pages). Con file:// no hace falta.
