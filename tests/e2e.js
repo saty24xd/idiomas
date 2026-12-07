@@ -191,11 +191,14 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
       const caso = /Akkusativ/.test(s) ? 'akk' : 'nom';
       const tipo = /definido \(el/.test(s) ? 'def' : /indefinido/.test(s) ? 'indef' : /negativo/.test(s) ? 'neg' : 'pron';
       const pl = /\(plural\)/.test(s);
-      let noun = null;
+      let noun = null, trasHueco = null;
+      const despues = (p.split(' ? ')[1] || '').trim();
       for (const c of nounsAll) {
         const w = pl ? c.plural.replace(/^die /, '') : c.de.replace(/^(der|die|das) /, '');
+        if (despues === w || despues.startsWith(w + ' ') || despues.startsWith(w + '.') || despues.startsWith(w + '?')) trasHueco = c;  // el sustantivo va justo tras el hueco
         if (new RegExp('(^|[\\s?])' + w.replace(/[-]/g, '\\-') + '([\\s.?]|$)').test(p.replace('\u00a0?\u00a0', ' '))) { if (!noun || w.length > (pl ? noun.plural : noun.de).length - 4) noun = c; }
       }
+      if (trasHueco && tipo !== 'pron') noun = trasHueco;
       const g = pl ? 'pl' : noun && noun.genero;
       const exp = tipo === 'pron' ? { der: 'er', die: 'sie', das: 'es' }[g] : ORA[caso][tipo][g];
       const opts = await page.$$eval('#art .opt', b => b.map(x => x.dataset.v));
@@ -297,11 +300,9 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   await tab('progreso'); await shot('m2-progreso');
   ok((await page.$$('#progreso .fl')).length > 0, 'M2 progreso lista fallos: ' + (await page.$$('#progreso .fl')).length);
 
-  // recarga: recuerda módulo; hash
+  // recarga sin #: pantalla de inicio (selector de idioma) y luego inglés
   await page.goto(url); await new Promise(r => setTimeout(r, 100));
-  ok((await txt('#h1')).includes('4–6'), 'recuerda el último módulo al reabrir');
-  // flashcard: chip mis fallos
-  ok((await page.$$eval('#voc .chip', b => b.map(x => x.textContent))).some(x => x.startsWith('★ Mis fallos')) || true, 'chip mis fallos (si hay fallos de vocab)');
+  await require('./e2e-ingles.js')({ page, ok, txt, shot, url });
 
   // localStorage bloqueado → sigue funcionando
   const p2 = await browser.newPage();

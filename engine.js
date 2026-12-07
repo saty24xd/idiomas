@@ -7,6 +7,74 @@ var MODULOS = {};
 var Motor = (function () {
   'use strict';
 
+  /* ================= idioma activo + textos de la interfaz =================
+     IDI = entrada de IDIOMAS del módulo abierto. tx('clave') devuelve el texto
+     en el idioma de interfaz de ese idioma (IDI.ui: 'es' para alemán, 'en' para inglés). */
+  var IDI = IDIOMAS.de;
+  var TX = {
+    es: {
+      escuchar: 'Escuchar', otraVez: 'Otra vez', laSabia: 'La sabía', voltear: 'Voltear', cambiarSentido: 'Cambiar sentido',
+      rondaFin: '¡Ronda terminada!', bienDe: '{0} de {1} bien', tocaRepetir: 'toca para repetir la categoría', tocaVer: 'toca para ver la respuesta',
+      todas: 'Todas', misFallos: '★ Mis fallos', infoTarjeta: '{0} · tarjeta {1} de {2} · sentido: {3}',
+      sentido0: 'español → {L}', sentido1: '{L} → español', correctasDe: '{0} de {1} correctas', racha: ' · racha {0} 🔥',
+      correcto: '✓ Correcto', era: '✗ Era <b>{0}</b>', es: '✗ Es <b>{0}</b>', siguiente: 'Siguiente →', comprobar: 'Comprobar', borrar: 'Borrar',
+      correctoDos: '✗ Correcto: <b>{0}</b>', tuPusiste: 'Tú pusiste: {0}', niIdea: 'Ni idea', revelar: 'Ver respuesta', loDije: 'Me salió', casi: 'No me salió',
+      producirSub: 'Dilo en voz alta (o piénsalo) y luego mira la respuesta.', tambien: 'También vale: ',
+      fichaTit: 'Tu ficha personal — memorízala', dialogoTit: 'Guion del diálogo en pareja', leerTodo: 'Leer todo', ensayoA: 'Ensayo: soy A', ensayoB: 'Ensayo: soy B',
+      ensayoNota: 'Tus líneas están tapadas: dila en voz alta y luego tócala para comprobar.', rescateTit: 'Frases de rescate — apréndetelas de memoria',
+      iaTit: 'Practicar en voz alta con una IA', iaNota: 'Copia esto y pégalo en Gemini / ChatGPT / Claude (modo voz si puedes) para hacer el diálogo en vivo tantas veces como quieras:',
+      copiar: 'Copiar prompt', copiado: '✓ Copiado',
+      progTit: 'Tu progreso en este módulo', noGuarda: 'Este navegador no deja guardar datos: tu progreso se perderá al cerrar la página.',
+      vistos: 'vistos', dominados: 'dominados', enProceso: 'en proceso', flojos: 'flojos',
+      progNota: 'Ítems con datos: ~{0} + los generativos. «Dominado» = 3 seguidas bien. «Flojo» = fallado y aún sin 2 aciertos seguidos.',
+      masFallas: 'Lo que más fallas', masFallasNota: 'Los ejercicios ya te los sacan antes. Repásalos aquí en voz alta.', nadaFlojo: 'Nada flojo todavía. ¡Sigue!',
+      vozTit: '🔊 Voz ({L})', vozNota: 'Vale para todos los módulos de este idioma. Si instalas una voz nueva en el iPhone, cierra y vuelve a abrir la app para que aparezca aquí.',
+      probar: '🔊 Probar', vozAuto: 'Automática (la mejor que haya)', vozSistema: 'La predeterminada del sistema',
+      sinVoces: 'Este dispositivo no tiene voces en {L}. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → {L}.',
+      usandoSistema: 'Usando la voz que el sistema tenga por defecto.', suena: 'Ahora suena: <b>{0}</b> · {1} voz(es) disponibles.',
+      vozNoPreferida: '', pasarTit: 'Pasar el progreso entre iPhone y laptop',
+      pasarNota: 'Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada). Incluye todos los idiomas.',
+      exportar: 'Exportar', importar: 'Importar', pegaAqui: 'Pega aquí el texto exportado', importarEste: 'Importar este texto', borrarMod: 'Borrar progreso de este módulo',
+      importado: 'Importado: {0} ítems actualizados.', importMal: 'Ese texto no es un progreso exportado válido.', borrarSeguro: '¿Borrar todo tu progreso de este módulo?',
+      progreso: '📈 Progreso', drillDesc: 'Drill desconocido: ', idiomas: 'Idiomas'
+    },
+    en: {
+      escuchar: 'Listen', otraVez: 'Again', laSabia: 'Knew it', voltear: 'Flip', cambiarSentido: 'Switch direction',
+      rondaFin: 'Round done!', bienDe: '{0} of {1} right', tocaRepetir: 'tap to go again', tocaVer: 'tap to see the answer',
+      todas: 'All', misFallos: '★ My misses', infoTarjeta: '{0} · card {1} of {2} · {3}',
+      sentido0: 'meaning → expression', sentido1: 'expression → meaning', correctasDe: '{0} of {1} right', racha: ' · streak {0} 🔥',
+      correcto: '✓ Spot on', era: '✗ It was <b>{0}</b>', es: '✗ It’s <b>{0}</b>', siguiente: 'Next →', comprobar: 'Check', borrar: 'Clear',
+      correctoDos: '✗ Answer: <b>{0}</b>', tuPusiste: 'You wrote: {0}', niIdea: 'No idea', revelar: 'Reveal', loDije: 'Nailed it', casi: 'Not quite',
+      producirSub: 'Say it out loud (or in your head), then reveal.', tambien: 'Also fine: ',
+      fichaTit: 'Your lines', dialogoTit: 'Dialogues', leerTodo: 'Read all', ensayoA: 'Rehearse: I’m A', ensayoB: 'Rehearse: I’m B',
+      ensayoNota: 'Your lines are blurred: say them out loud, then tap to check.', rescateTit: 'Fillers & lifesavers',
+      iaTit: 'Practise out loud with an AI', iaNota: 'Paste this into Claude / ChatGPT / Gemini (voice mode if you can) and keep the conversation going as long as you like:',
+      copiar: 'Copy prompt', copiado: '✓ Copied',
+      progTit: 'Your progress in this deck', noGuarda: 'This browser won’t save data: your progress will be lost when you close the page.',
+      vistos: 'seen', dominados: 'mastered', enProceso: 'learning', flojos: 'shaky',
+      progNota: 'Items: ~{0}. “Mastered” = 3 right in a row. “Shaky” = missed and not yet 2 right in a row.',
+      masFallas: 'What you miss most', masFallasNota: 'The drills already bring these back sooner. Run through them out loud.', nadaFlojo: 'Nothing shaky yet. Keep going!',
+      vozTit: '🔊 Voice ({L})', vozNota: 'Applies to every English deck. If you install a new voice on the iPhone, close and reopen the app to see it here.',
+      probar: '🔊 Test', vozAuto: 'Automatic (best available, Aussie first)', vozSistema: 'System default',
+      sinVoces: 'No English voices on this device. On the iPhone: Settings → Accessibility → Spoken Content → Voices → English → English (Australia).',
+      usandoSistema: 'Using the system’s default voice.', suena: 'Now speaking: <b>{0}</b> · {1} voice(s) available.',
+      vozNoPreferida: '⚠ Not an Australian voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (Australia) → Lee or Karen (Enhanced/Premium).',
+      pasarTit: 'Move progress between iPhone and laptop',
+      pasarNota: 'Each device keeps its own. To move it: <b>Export</b> on one, copy the text, then paste it into <b>Import</b> on the other (it merges, nothing is lost). Covers every language.',
+      exportar: 'Export', importar: 'Import', pegaAqui: 'Paste the exported text here', importarEste: 'Import this text', borrarMod: 'Reset progress for this deck',
+      importado: 'Imported: {0} items updated.', importMal: 'That text isn’t a valid progress export.', borrarSeguro: 'Reset all your progress in this deck?',
+      progreso: '📈 Progress', drillDesc: 'Unknown drill: ', idiomas: 'Languages'
+    }
+  };
+  function tx(k) {
+    var s = (TX[IDI.ui] || TX.es)[k];
+    if (s == null) s = TX.es[k] != null ? TX.es[k] : k;
+    s = s.replace(/\{L\}/g, IDI.ui === 'en' ? IDI.nativo : IDI.nombre.toLowerCase());
+    for (var i = 1; i < arguments.length; i++) s = s.replace('{' + (i - 1) + '}', arguments[i]);
+    return s;
+  }
+  var esDe = function () { return IDI.clave === 'de'; };
+
   /* ================= utilidades ================= */
   var norm = function (s) { return String(s).toLowerCase().trim().replace(/ß/g, 'ss').replace(/[’`´]/g, "'").replace(/\s+/g, ' '); };
   var normResp = function (s) { return norm(s).replace(/[.!?¡¿]+$/, '').trim(); };
@@ -17,12 +85,13 @@ var Motor = (function () {
   var sinHtml = function (s) { return String(s).replace(/<i>.*?<\/i>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
   function say(texto) {
     var t = sinHtml(texto).replace(/…/g, '').trim();
-    return t ? '<button type="button" class="say" data-say="' + esc(t) + '" aria-label="Escuchar">🔊</button>' : '';
+    return t ? '<button type="button" class="say" data-say="' + esc(t) + '" aria-label="' + tx('escuchar') + '">🔊</button>' : '';
   }
   function colorize(de) {
+    if (!esDe()) return de;
     return de.replace(/\bder\b/g, '<span class="der">der</span>').replace(/\bdie\b/g, '<span class="die">die</span>').replace(/\bdas\b/g, '<span class="das">das</span>');
   }
-  function colorPl(pl) { return pl.replace(/^die\b/, '<span class="pl">die</span>'); }
+  function colorPl(pl) { if (!esDe()) return pl; return pl.replace(/^die\b/, '<span class="pl">die</span>'); }
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
   function q(el, r) { return el.querySelector('[data-r="' + r + '"]'); }
   function tieneUmlautDe(el, inp) {
@@ -36,7 +105,9 @@ var Motor = (function () {
       };
     });
   }
-  var KEYS_HTML = '<div class="keys"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">ß</button></div>';
+  function keysHtml() {
+    return IDI.teclas && IDI.teclas.length ? '<div class="keys">' + IDI.teclas.map(function (k) { return '<button type="button">' + k + '</button>'; }).join('') + '</div>' : '';
+  }
   function inputHtml(ph, extra) {
     return '<input class="t" data-r="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="' + esc(ph || '') + '"' + (extra || '') + '>';
   }
@@ -46,7 +117,7 @@ var Motor = (function () {
     var n = 0, ok = 0, racha = 0;
     return function (good) {
       n++; if (good) { ok++; racha++; } else racha = 0;
-      if (el) el.textContent = ok + ' de ' + n + ' correctas' + (racha >= 3 ? ' · racha ' + racha + ' 🔥' : '');
+      if (el) el.textContent = tx('correctasDe', ok, n) + (racha >= 3 ? tx('racha', racha) : '');
     };
   }
 
@@ -130,21 +201,30 @@ var Motor = (function () {
   var DRILLS = {};
 
   /* ---------- Flashcards ----------
-     datos: mod.vocabulario { 'Categoría': [ {id, de, es, genero, plural, ejemplo, img, en} ] } */
+     datos: mod.vocabulario { 'Categoría': [ ítem ] }
+     Alemán: {id, de, es, genero, plural, ejemplo, img, en}
+     Inglés: {id, t, def, ejemplo, nota, uso, us, img}  (t = expresión, def = significado)
+     uso: 'everyday'|'casual'|'crude'|'dated'|'regional'|'formal' → etiqueta de color. */
+  var USO = { everyday: 'everyday', casual: 'casual', crude: 'crude ⚠', dated: 'dated / cliché', regional: 'regional', formal: 'formal', work: 'workplace', slangy: 'slangy' };
+  function obj(c) { return c.de != null ? c.de : c.t; }
+  function sig(c) { return c.es != null ? c.es : c.def; }
+  function tagUso(c) { return c.uso ? '<span class="tag tag-' + c.uso + '">' + (USO[c.uso] || c.uso) + '</span>' : ''; }
   DRILLS.flashcards = function (el, cfg, mod) {
-    var V = mod.vocabulario, cats = Object.keys(V);
+    var V = mod[cfg.fuente || 'vocabulario'], cats = Object.keys(V);
     var hayPl = cats.some(function (k) { return V[k].some(function (c) { return c.plural; }); });
-    var cat = cats[0], list = [], i = 0, flip = false, dir = 0, done = 0, ok = 0;
+    var hayGen = cats.some(function (k) { return V[k].some(function (c) { return c.genero; }); });
+    var cat = cats[0], list = [], i = 0, flip = false, dir = cfg.sentido != null ? cfg.sentido : (esDe() ? 0 : 1), done = 0, ok = 0;
     el.innerHTML =
       '<div class="bar" data-r="bar"></div>' +
       '<div class="fc" data-r="card"></div>' +
-      '<div class="row"><button class="b r" data-r="mal">Otra vez</button><button class="b g" data-r="bien">La sabía</button></div>' +
-      '<div class="row"><button class="b" data-r="flip">Voltear</button><button class="b" data-r="dir">Cambiar sentido</button></div>' +
+      '<div class="row"><button class="b r" data-r="mal">' + tx('otraVez') + '</button><button class="b g" data-r="bien">' + tx('laSabia') + '</button></div>' +
+      '<div class="row"><button class="b" data-r="flip">' + tx('voltear') + '</button><button class="b" data-r="dir">' + tx('cambiarSentido') + '</button></div>' +
       '<p class="note" style="margin-top:10px" data-r="info"></p>' +
-      '<div class="card"><h3 style="margin-top:0">Truco de géneros</h3>' +
+      (hayGen ? '<div class="card"><h3 style="margin-top:0">Truco de géneros</h3>' +
       '<p class="note" style="margin:0">Los colores: <b class="der">der</b> (masc.) · <b class="die">die</b> (fem.) · <b class="das">das</b> (neutro)' +
       (hayPl ? ' · <b class="pl">die</b> (plural)' : '') +
-      '. Aprende siempre el artículo <i>con</i> la palabra, nunca sola.</p></div>';
+      '. Aprende siempre el artículo <i>con</i> la palabra, nunca sola.</p></div>' : '') +
+      (cfg.nota ? '<p class="note">' + cfg.nota + '</p>' : '');
     var card = q(el, 'card');
     var todas = function () { return cats.reduce(function (a, k) { return a.concat(V[k]); }, []); };
     function fuente(k) {
@@ -155,8 +235,8 @@ var Motor = (function () {
     function bar() {
       var nf = fuente('__fallos').length;
       var chips = cats.map(function (k) { return [k, k]; });
-      if (cats.length > 1) chips.push(['__todas', 'Todas']);
-      if (nf) chips.push(['__fallos', '★ Mis fallos (' + nf + ')']);
+      if (cats.length > 1) chips.push(['__todas', tx('todas')]);
+      if (nf) chips.push(['__fallos', tx('misFallos') + ' (' + nf + ')']);
       var b = q(el, 'bar');
       b.innerHTML = chips.map(function (x) { return '<button class="chip' + (x[0] === cat ? ' on' : '') + '" data-c="' + esc(x[0]) + '">' + x[1] + '</button>'; }).join('');
       b.querySelectorAll('button').forEach(function (x) { x.onclick = function () { cat = x.dataset.c; start(); }; });
@@ -168,29 +248,32 @@ var Motor = (function () {
     }
     function show() {
       if (i >= list.length) {
-        card.innerHTML = '<div class="q">¡Ronda terminada!</div><div class="ex">' + ok + ' de ' + done + ' bien</div><div class="hint">toca para repetir la categoría</div>';
+        card.innerHTML = '<div class="q">' + tx('rondaFin') + '</div><div class="ex">' + tx('bienDe', ok, done) + '</div><div class="hint">' + tx('tocaRepetir') + '</div>';
         card.onclick = start; q(el, 'info').textContent = ''; return;
       }
       var c = list[i];
-      var deH = colorize(c.de) + say(c.de);
-      var front = dir === 0 ? c.es : deH, back = dir === 0 ? deH : c.es;
+      var deH = colorize(obj(c)) + say(obj(c));
+      var sigH = '<span class="def">' + sig(c) + '</span>';
+      var front = dir === 0 ? sigH : deH, back = dir === 0 ? deH : sigH;
       card.onclick = function (e) { if (e.target.closest('.say')) return; flip = !flip; show(); };
       card.innerHTML = (c.img ? '<img class="fcimg" src="' + esc(c.img) + '" alt="" onerror="this.remove()">' : '') +
-        '<div class="q">' + front + '</div>' +
+        '<div class="q' + (dir === 0 && !esDe() ? ' qdef' : '') + '">' + front + '</div>' +
         (flip
-          ? '<div class="a">' + back + '</div>' +
+          ? '<div class="a' + (dir === 1 && !esDe() ? ' adef' : '') + '">' + back + '</div>' + tagUso(c) +
             (c.plural ? '<div class="pll">Plural: ' + colorPl(c.plural) + say(c.plural) + '</div>' : '') +
             (c.ejemplo ? '<div class="ex">' + c.ejemplo + say(c.ejemplo) + '</div>' : '') +
+            (c.us && c.us !== c.def ? '<div class="en">🇺🇸 US: ' + c.us + '</div>' : '') +
+            (c.nota ? '<div class="nota">' + c.nota + '</div>' : '') +
             (c.en ? '<div class="en">EN ≈ ' + c.en + '</div>' : '')
-          : '<div class="hint">toca para ver la respuesta</div>');
-      var nombre = cat === '__todas' ? 'Todas' : cat === '__fallos' ? 'Mis fallos' : cat;
-      q(el, 'info').textContent = nombre + ' · tarjeta ' + (i + 1) + ' de ' + list.length + ' · sentido: ' + (dir === 0 ? 'español → alemán' : 'alemán → español');
+          : '<div class="hint">' + tx('tocaVer') + '</div>');
+      var nombre = cat === '__todas' ? tx('todas') : cat === '__fallos' ? tx('misFallos').replace('★ ', '') : cat;
+      q(el, 'info').textContent = tx('infoTarjeta', nombre, i + 1, list.length, tx(dir === 0 ? 'sentido0' : 'sentido1'));
     }
     function mark(good) {
       if (i >= list.length) return;
       var c = list[i];
       done++; if (good) ok++; else list.push(c);
-      Progreso.registrar(c.id, !!good, { de: c.de, es: c.es });
+      Progreso.registrar(c.id, !!good, { de: sinHtml(obj(c)), es: sinHtml(sig(c)) });
       i++; flip = false; show();
     }
     q(el, 'mal').onclick = function () { mark(0); };
@@ -226,8 +309,8 @@ var Motor = (function () {
     var idDe = function (c) { return VB[c.v].id + '.' + KEY[c.i]; };
     var mazo = Mazo(combos(verbos), idDe);
     el.innerHTML = '<div class="bar" data-r="bar"></div><div class="prompt" data-r="p"></div><div class="promptsub" data-r="s"></div>' +
-      inputHtml(cfg.placeholder || 'bist  /  du bist') + KEYS_HTML +
-      '<div class="fb" data-r="f"></div><div class="row"><button class="b p" data-r="btn">Comprobar</button></div>' +
+      inputHtml(cfg.placeholder || 'bist  /  du bist') + keysHtml() +
+      '<div class="fb" data-r="f"></div><div class="row"><button class="b p" data-r="btn">' + tx('comprobar') + '</button></div>' +
       '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
     var inp = q(el, 'inp'), f = q(el, 'f'), btn = q(el, 'btn'), marcar = Marcador(q(el, 'sc'));
     var cur = null, state = 0;
@@ -244,7 +327,7 @@ var Motor = (function () {
       q(el, 'p').innerHTML = PR[cur.i] + ' + <b class="hl">' + cur.v + '</b>';
       q(el, 's').textContent = 'Escribe el verbo (con o sin pronombre, da igual).';
       inp.value = ''; inp.className = 't'; inp.readOnly = false;
-      f.textContent = ''; f.className = 'fb'; btn.textContent = 'Comprobar'; inp.focus();
+      f.textContent = ''; f.className = 'fb'; btn.textContent = tx('comprobar'); inp.focus();
     }
     function go() {
       if (state === 1) { nuevo(); return; }
@@ -257,7 +340,7 @@ var Motor = (function () {
       f.className = 'fb ' + (good ? 'ok' : 'bad');
       var tip = VB[cur.v].tip;
       f.innerHTML = (good ? '✓ Correcto' : '✗ Es <b>' + PR[cur.i] + ' ' + a + '</b>') + say(PR[cur.i].split('/')[0] + ' ' + a) + (tip ? '<small>' + tip + '</small>' : '');
-      btn.textContent = 'Siguiente →'; state = 1;
+      btn.textContent = tx('siguiente'); state = 1;
     }
     btn.onclick = go;
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
@@ -273,7 +356,7 @@ var Motor = (function () {
     var mazo = Mazo(items, function (x) { return x.id; });
     el.innerHTML = '<div class="promptsub" data-r="es" style="font-size:15px;color:var(--ink);font-weight:600"></div>' +
       '<div class="slot" data-r="slot"></div><div class="pool" data-r="pool"></div><div class="fb" data-r="f"></div>' +
-      '<div class="row"><button class="b" data-r="clr">Borrar</button><button class="b p" data-r="btn">Comprobar</button></div>' +
+      '<div class="row"><button class="b" data-r="clr">' + tx('borrar') + '</button><button class="b p" data-r="btn">' + tx('comprobar') + '</button></div>' +
       '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
     var cur = null, words = [], sel = [], state = 0, punct = '', marcar = Marcador(q(el, 'sc'));
     var slot = q(el, 'slot'), pool = q(el, 'pool'), f = q(el, 'f'), btn = q(el, 'btn');
@@ -288,7 +371,7 @@ var Motor = (function () {
       pool.querySelectorAll('.w').forEach(function (b) {
         b.onclick = function () { if (state || b.classList.contains('sel')) return; b.classList.add('sel'); sel.push(+b.dataset.i); render(); };
       });
-      slot.className = 'slot'; slot.innerHTML = ''; f.textContent = ''; f.className = 'fb'; btn.textContent = 'Comprobar';
+      slot.className = 'slot'; slot.innerHTML = ''; f.textContent = ''; f.className = 'fb'; btn.textContent = tx('comprobar');
     }
     function render() {
       slot.innerHTML = sel.map(function (i, k) { return '<span class="w" data-k="' + k + '">' + esc(words[i]) + '</span>'; }).join('') +
@@ -307,9 +390,9 @@ var Motor = (function () {
       Progreso.registrar(cur.id, good, { de: cur.de, es: cur.es });
       slot.className = 'slot ' + (good ? 'ok' : 'bad');
       f.className = 'fb ' + (good ? 'ok' : 'bad');
-      f.innerHTML = (good ? '✓ ' + cur.de : '✗ Correcto: <b>' + cur.de + '</b>') + say(cur.de) +
-        (good ? '' : '<small>Tú pusiste: ' + esc(built) + '</small>') + (cur.tip ? '<small>' + cur.tip + '</small>' : '');
-      btn.textContent = 'Siguiente →';
+      f.innerHTML = (good ? '✓ ' + cur.de : tx('correctoDos', cur.de)) + say(cur.de) +
+        (good ? '' : '<small>' + tx('tuPusiste', esc(built)) + '</small>') + (cur.tip ? '<small>' + cur.tip + '</small>' : '');
+      btn.textContent = tx('siguiente');
     }
     btn.onclick = go; q(el, 'clr').onclick = clear;
     onKey(el, function (e) {
@@ -325,16 +408,24 @@ var Motor = (function () {
           espera (ms al acertar), decirPregunta, decirRespuesta, estilo */
   DRILLS.opciones = function (el, cfg, mod) {
     var items = mod[cfg.fuente || 'opciones'];
+    /* cfg.soloAudio: la pregunta se oye y no se lee (se muestra al responder o con «ver texto»).
+       Sin voz en el dispositivo, se muestra el texto normal. */
     var mazo = Mazo(items, function (x) { return x.id; });
     el.innerHTML = '<div class="prompt" data-r="p"' + (cfg.estilo ? ' style="' + cfg.estilo + '"' : '') + '></div>' +
       '<div class="promptsub" data-r="s"></div><div class="opts" data-r="o"></div><div class="fb" data-r="f"></div>' +
-      '<div class="row" data-r="nx" style="display:none"><button class="b p">Siguiente →</button></div>' +
+      '<div class="row" data-r="nx" style="display:none"><button class="b p">' + tx('siguiente') + '</button></div>' +
       (cfg.puntuar ? '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>' : '');
     var cur = null, state = 0, timer = null, marcar = Marcador(q(el, 'sc'));
     var o = q(el, 'o'), f = q(el, 'f'), nx = q(el, 'nx');
     function nuevo() {
       clearTimeout(timer); state = 0; cur = mazo.siguiente();
-      q(el, 'p').innerHTML = cur.pregunta + (cfg.decirPregunta ? say(cur.pregunta) : '');
+      var audio = cfg.soloAudio && Voz.disponible;
+      var oir = sinHtml(cur.audio || cur.pregunta);
+      q(el, 'p').innerHTML = audio
+        ? '<button type="button" class="say bigsay" data-say="' + esc(oir) + '">🔊</button><div class="oculto-txt" data-r="txt">' + cur.pregunta + '</div>' +
+          '<button type="button" class="vertxt" data-r="vt">' + (IDI.ui === 'en' ? 'show text' : 'ver texto') + '</button>'
+        : cur.pregunta + (cfg.decirPregunta ? say(cur.audio || cur.pregunta) : '');
+      if (audio) { q(el, 'vt').onclick = function () { q(el, 'txt').classList.remove('oculto-txt'); this.remove(); }; Voz.hablar(oir); }
       q(el, 's').textContent = cur.sub ? (cfg.prefijoSub || '') + cur.sub : '';
       var ops = cfg.fijas || shuffle([cur.correcta].concat(cur.distractores || []));
       o.innerHTML = ops.map(function (x) { return '<button class="opt" data-v="' + esc(x) + '">' + x + '</button>'; }).join('');
@@ -346,11 +437,12 @@ var Motor = (function () {
       var good = b.dataset.v === cur.correcta;
       marcar(good); if (!good) mazo.fallo(cur);
       Progreso.registrar(cur.id, good, { de: sinHtml(cur.correcta), es: sinHtml(cur.pregunta) });
+      var txt = q(el, 'txt'); if (txt) { txt.classList.remove('oculto-txt'); var vt = q(el, 'vt'); if (vt) vt.remove(); }
       o.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === cur.correcta) x.classList.add('ok'); });
       if (!good) b.classList.add('bad');
       f.className = 'fb ' + (good ? 'ok' : 'bad');
       var tip = cur.tip || cfg.tip;
-      f.innerHTML = (good ? '✓ Correcto' : (cfg.malTexto || '✗ Era <b>' + cur.correcta + '</b>')) +
+      f.innerHTML = (good ? tx('correcto') : (cfg.malTexto || tx('era', cur.correcta))) +
         (cfg.decirRespuesta ? say(cur.correcta) : '') + (tip ? '<small>' + tip + '</small>' : '');
       if (good) timer = avanzar(true, cfg.espera, nuevo); else nx.style.display = '';
     }
@@ -358,6 +450,142 @@ var Motor = (function () {
     onKey(el, function (e) {
       if (state && e.key === 'Enter') { nuevo(); return true; }
       if (!state && /^[1-9]$/.test(e.key)) { var bs = o.querySelectorAll('button'); var bb = bs[+e.key - 1]; if (bb) { elegir(bb); return true; } }
+    });
+    nuevo();
+  };
+
+  /* ---------- Hueco: escribir lo que falta ----------
+     datos: mod[cfg.fuente || 'huecos'] [ {id, frase:'… ___ …', resp:'up' | ['up','…'], pista, tip} ]
+     Vale cualquier respuesta de resp (sin mayúsculas, apóstrofos normalizados) o la frase entera.
+     «Ni idea» cuenta como fallo y enseña la respuesta. */
+  DRILLS.hueco = function (el, cfg, mod) {
+    var items = mod[cfg.fuente || 'huecos'];
+    var mazo = Mazo(items, function (x) { return x.id; });
+    el.innerHTML = '<div class="prompt frase" data-r="p"></div><div class="promptsub" data-r="s"></div>' +
+      inputHtml(cfg.placeholder || '…') + keysHtml() +
+      '<div class="fb" data-r="f"></div><div class="row"><button class="b" data-r="nada">' + tx('niIdea') + '</button><button class="b p" data-r="btn">' + tx('comprobar') + '</button></div>' +
+      '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
+    var inp = q(el, 'inp'), f = q(el, 'f'), btn = q(el, 'btn'), nada = q(el, 'nada'), marcar = Marcador(q(el, 'sc')), cur = null, state = 0;
+    var resps = function (c) { return [].concat(c.resp); };
+    var lleno = function (c, r) { return c.frase.replace('___', '<b class="hl">' + r + '</b>'); };
+    function nuevo() {
+      state = 0; cur = mazo.siguiente();
+      q(el, 'p').innerHTML = cur.frase.replace('___', '<span class="gap">&nbsp;?&nbsp;</span>');
+      q(el, 's').innerHTML = cur.pista || cfg.sub || '';
+      inp.value = ''; inp.className = 't'; inp.readOnly = false;
+      f.textContent = ''; f.className = 'fb'; btn.textContent = tx('comprobar'); nada.style.visibility = ''; inp.focus();
+    }
+    function go(rendirse) {
+      if (state === 1) { nuevo(); return; }
+      if (!rendirse && !inp.value.trim()) return;
+      var v = normResp(inp.value);
+      var good = !rendirse && resps(cur).some(function (r) { return v === normResp(r) || v === normResp(sinHtml(cur.frase.replace('___', r))); });
+      marcar(good); if (!good) mazo.fallo(cur); state = 1;
+      var frase = lleno(cur, resps(cur)[0]);
+      Progreso.registrar(cur.id, good, { de: sinHtml(frase), es: cur.pista ? sinHtml(cur.pista) : '' });
+      inp.className = 't ' + (good ? 'ok' : 'bad'); inp.readOnly = true;
+      f.className = 'fb ' + (good ? 'ok' : 'bad');
+      var otras = resps(cur).slice(1);
+      f.innerHTML = (good ? '✓ ' : '✗ ') + frase + say(frase) +
+        (otras.length ? '<small>' + tx('tambien') + otras.join(' · ') + '</small>' : '') + (cur.tip ? '<small>' + cur.tip + '</small>' : '');
+      btn.textContent = tx('siguiente'); nada.style.visibility = 'hidden';
+    }
+    btn.onclick = function () { go(false); };
+    nada.onclick = function () { go(true); };
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(false); } });
+    onKey(el, function (e) { if (e.key === 'Enter') { go(false); return true; } });
+    tieneUmlautDe(el, inp);
+    nuevo();
+  };
+
+  /* ---------- Producir: situación → lo dices tú → ver respuesta → autoevaluarte ----------
+     datos: mod[cfg.fuente || 'producir'] [ {id, pregunta, sub, respuesta, alt:[…], tip} ]
+     Para lo que no se puede corregir solo (registro, reformular, reaccionar). */
+  DRILLS.producir = function (el, cfg, mod) {
+    var items = mod[cfg.fuente || 'producir'];
+    var mazo = Mazo(items, function (x) { return x.id; });
+    el.innerHTML = '<div class="prompt frase" data-r="p"></div><div class="promptsub" data-r="s"></div>' +
+      '<div class="resp" data-r="r" style="display:none"></div>' +
+      '<div class="row" data-r="r1"><button class="b p" data-r="rev">' + tx('revelar') + '</button></div>' +
+      '<div class="row" data-r="r2" style="display:none"><button class="b r" data-r="mal">' + tx('casi') + '</button><button class="b g" data-r="bien">' + tx('loDije') + '</button></div>' +
+      '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
+    var cur = null, state = 0, marcar = Marcador(q(el, 'sc')), r = q(el, 'r');
+    function nuevo() {
+      state = 0; cur = mazo.siguiente();
+      q(el, 'p').innerHTML = cur.pregunta;
+      q(el, 's').innerHTML = cur.sub || cfg.sub || tx('producirSub');
+      r.style.display = 'none'; r.innerHTML = '';
+      q(el, 'r1').style.display = ''; q(el, 'r2').style.display = 'none';
+    }
+    function revelar() {
+      if (state) return; state = 1;
+      r.innerHTML = '<div class="modelo">' + cur.respuesta + say(cur.respuesta) + '</div>' +
+        (cur.alt && cur.alt.length ? '<div class="alt">' + tx('tambien') + cur.alt.map(function (a) { return '<span>' + a + say(a) + '</span>'; }).join(' · ') + '</div>' : '') +
+        (cur.tip ? '<div class="nota">' + cur.tip + '</div>' : '');
+      r.style.display = ''; q(el, 'r1').style.display = 'none'; q(el, 'r2').style.display = '';
+    }
+    function mark(good) {
+      if (state !== 1) return; state = 2;
+      marcar(good); if (!good) mazo.fallo(cur);
+      Progreso.registrar(cur.id, good, { de: sinHtml(cur.respuesta), es: sinHtml(cur.pregunta) });
+      nuevo();
+    }
+    q(el, 'rev').onclick = revelar;
+    q(el, 'mal').onclick = function () { mark(false); };
+    q(el, 'bien').onclick = function () { mark(true); };
+    onKey(el, function (e) {
+      if (state === 0 && (e.key === 'Enter' || e.key === ' ')) { revelar(); return true; }
+      if (state === 1 && (e.key === '1' || e.key === 'ArrowLeft')) { mark(false); return true; }
+      if (state === 1 && (e.key === '2' || e.key === 'ArrowRight' || e.key === 'Enter')) { mark(true); return true; }
+    });
+    nuevo();
+  };
+
+  /* ---------- Pares: equivalencias de vocabulario (generativo) ----------
+     Usa los ítems de mod.vocabulario que tengan campo 'us' (equivalente americano).
+     Dos sentidos: US → AU y AU → US. ids: <id>.us2au / <id>.au2us */
+  DRILLS.pares = function (el, cfg, mod) {
+    var V = mod.vocabulario, todos = [];
+    Object.keys(V).forEach(function (k) { V[k].forEach(function (c) { if (c.us) todos.push(c); }); });
+    var modos = [{ nombre: '🇺🇸 → 🇦🇺', d: 0 }, { nombre: '🇦🇺 → 🇺🇸', d: 1 }], modo = modos[0];
+    el.innerHTML = '<div class="bar" data-r="bar"></div><div class="prompt" data-r="p"></div><div class="promptsub" data-r="s"></div>' +
+      '<div class="opts" data-r="o"></div><div class="fb" data-r="f"></div>' +
+      '<div class="row" data-r="nx" style="display:none"><button class="b p">' + tx('siguiente') + '</button></div>' +
+      '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
+    var cur = null, state = 0, timer = null, o = q(el, 'o'), f = q(el, 'f'), nx = q(el, 'nx'), marcar = Marcador(q(el, 'sc'));
+    var mazo = Mazo(todos, function (c) { return c.id + (modo.d ? '.au2us' : '.us2au'); });
+    var b = q(el, 'bar');
+    b.innerHTML = modos.map(function (m, i) { return '<button class="chip' + (i === 0 ? ' on' : '') + '" data-k="' + i + '">' + m.nombre + '</button>'; }).join('');
+    b.querySelectorAll('button').forEach(function (x) {
+      x.onclick = function () { b.querySelectorAll('button').forEach(function (y) { y.classList.remove('on'); }); x.classList.add('on'); modo = modos[+x.dataset.k]; mazo.cambiar(todos); nuevo(); };
+    });
+    var campo = function (c) { return modo.d ? c.us : c.t; };
+    function nuevo() {
+      clearTimeout(timer); state = 0; cur = mazo.siguiente();
+      q(el, 'p').innerHTML = modo.d ? '🇦🇺 ' + cur.t + say(cur.t) : '🇺🇸 ' + cur.us;
+      q(el, 's').textContent = modo.d ? 'What would an American call it?' : 'What do Aussies call it?';
+      var vistos = {}; vistos[campo(cur)] = 1;
+      var otros = shuffle(todos).filter(function (c) { var v = campo(c); if (vistos[v]) return false; vistos[v] = 1; return true; }).slice(0, 3);
+      o.innerHTML = shuffle([cur].concat(otros)).map(function (c) { return '<button class="opt" data-v="' + esc(campo(c)) + '">' + campo(c) + '</button>'; }).join('');
+      o.querySelectorAll('button').forEach(function (x) { x.onclick = function () { elegir(x); }; });
+      f.textContent = ''; f.className = 'fb'; nx.style.display = 'none';
+    }
+    function elegir(btn) {
+      if (state) return; state = 1;
+      var good = btn.dataset.v === campo(cur);
+      marcar(good); if (!good) mazo.fallo(cur);
+      Progreso.registrar(cur.id + (modo.d ? '.au2us' : '.us2au'), good, { de: sinHtml(cur.t), es: 'US: ' + sinHtml(cur.us) });
+      o.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === campo(cur)) x.classList.add('ok'); });
+      if (!good) btn.classList.add('bad');
+      f.className = 'fb ' + (good ? 'ok' : 'bad');
+      f.innerHTML = (good ? '✓ ' : '✗ ') + '🇺🇸 ' + cur.us + ' = 🇦🇺 <b>' + cur.t + '</b>' + say(cur.t) +
+        (cur.ejemplo ? '<small>' + cur.ejemplo + say(cur.ejemplo) + '</small>' : '') + (cur.nota ? '<small>' + cur.nota + '</small>' : '');
+      if (good) timer = avanzar(true, 1700, nuevo); else nx.style.display = '';
+    }
+    nx.querySelector('button').onclick = nuevo;
+    onKey(el, function (e) {
+      if (state && e.key === 'Enter') { nuevo(); return true; }
+      if (!state && /^[1-4]$/.test(e.key)) { var bb = o.querySelectorAll('button')[+e.key - 1]; if (bb) { elegir(bb); return true; } }
     });
     nuevo();
   };
@@ -371,8 +599,8 @@ var Motor = (function () {
     var modo = modos[0];
     el.innerHTML = (modos.length > 1 ? '<div class="bar" data-r="bar"></div>' : '') +
       '<div class="prompt" data-r="p" style="font-size:44px"></div><div class="promptsub" data-r="s"></div>' +
-      inputHtml('escribe el número…') + '<div data-r="kb">' + KEYS_HTML + '</div>' +
-      '<div class="fb" data-r="f"></div><div class="row"><button class="b p" data-r="btn">Comprobar</button></div>' +
+      inputHtml('escribe el número…') + '<div data-r="kb">' + keysHtml() + '</div>' +
+      '<div class="fb" data-r="f"></div><div class="row"><button class="b p" data-r="btn">' + tx('comprobar') + '</button></div>' +
       '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
     var inp = q(el, 'inp'), f = q(el, 'f'), btn = q(el, 'btn'), marcar = Marcador(q(el, 'sc'));
     var cur = null, state = 0;
@@ -404,7 +632,7 @@ var Motor = (function () {
     function nuevo() {
       state = 0;
       inp.value = ''; inp.className = 't'; inp.readOnly = false;
-      f.textContent = ''; f.className = 'fb'; btn.textContent = 'Comprobar';
+      f.textContent = ''; f.className = 'fb'; btn.textContent = tx('comprobar');
       var P = q(el, 'p'), S = q(el, 's');
       q(el, 'kb').style.display = modo.tipo === 'oir' ? 'none' : '';
       inp.setAttribute('inputmode', modo.tipo === 'oir' ? 'numeric' : 'text');
@@ -456,7 +684,7 @@ var Motor = (function () {
       f.className = 'fb ' + (good ? 'ok' : 'bad');
       var spoken = modo.tipo === 'precio' ? de : String(cur);
       f.innerHTML = (good ? '✓ ' + de : '✗ Es <b>' + de + '</b>') + say(spoken) + (!good && pista ? '<small>' + pista + '</small>' : '');
-      btn.textContent = 'Siguiente →';
+      btn.textContent = tx('siguiente');
     }
     btn.onclick = go;
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
@@ -529,7 +757,7 @@ var Motor = (function () {
     var modo = modos[0];
     el.innerHTML = '<div class="bar" data-r="bar"></div><div class="prompt" data-r="p" style="font-size:21px;line-height:1.5"></div>' +
       '<div class="promptsub" data-r="s"></div><div class="opts grid" data-r="o"></div><div class="fb" data-r="f"></div>' +
-      '<div class="row" data-r="nx" style="display:none"><button class="b p">Siguiente →</button></div>' +
+      '<div class="row" data-r="nx" style="display:none"><button class="b p">' + tx('siguiente') + '</button></div>' +
       '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
     var cur = null, state = 0, timer = null, o = q(el, 'o'), f = q(el, 'f'), nx = q(el, 'nx'), marcar = Marcador(q(el, 'sc'));
     var b = q(el, 'bar');
@@ -620,7 +848,7 @@ var Motor = (function () {
     var todos = function () { return cats.reduce(function (a, k) { return a.concat(V[k].filter(function (c) { return c.plural; })); }, []); };
     var mazo = Mazo(todos(), function (c) { return c.id + '.plural'; });
     el.innerHTML = '<div class="bar" data-r="bar"></div><div class="prompt" data-r="p"></div><div class="promptsub" data-r="s"></div>' +
-      inputHtml('die …') + KEYS_HTML + '<div class="fb" data-r="f"></div><div class="row"><button class="b p" data-r="btn">Comprobar</button></div>' +
+      inputHtml('die …') + keysHtml() + '<div class="fb" data-r="f"></div><div class="row"><button class="b p" data-r="btn">' + tx('comprobar') + '</button></div>' +
       '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
     var inp = q(el, 'inp'), f = q(el, 'f'), btn = q(el, 'btn'), marcar = Marcador(q(el, 'sc')), cur = null, state = 0;
     var b = q(el, 'bar'), chips = [['__todas', 'Todas']].concat(cats.map(function (k) { return [k, k]; }));
@@ -635,7 +863,7 @@ var Motor = (function () {
       state = 0; cur = mazo.siguiente();
       q(el, 'p').innerHTML = colorize(cur.de) + say(cur.de);
       q(el, 's').innerHTML = cur.es + ' · escribe el plural (con o sin «die»)';
-      inp.value = ''; inp.className = 't'; inp.readOnly = false; f.textContent = ''; f.className = 'fb'; btn.textContent = 'Comprobar'; inp.focus();
+      inp.value = ''; inp.className = 't'; inp.readOnly = false; f.textContent = ''; f.className = 'fb'; btn.textContent = tx('comprobar'); inp.focus();
     }
     function go() {
       if (state === 1) { nuevo(); return; }
@@ -650,7 +878,7 @@ var Motor = (function () {
       f.className = 'fb ' + (good ? 'ok' : 'bad');
       f.innerHTML = (good ? '✓ ' : '✗ Es ') + '<b>' + colorPl(cur.plural) + '</b>' + say(cur.de + ', ' + cur.plural) +
         (cl[0] ? '<small>Tipo ' + cl[0] + ' · ' + cl[1] + '</small>' : '');
-      btn.textContent = 'Siguiente →';
+      btn.textContent = tx('siguiente');
     }
     btn.onclick = go;
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
@@ -665,16 +893,16 @@ var Motor = (function () {
   DRILLS.speaking = function (el, cfg, mod) {
     var S = mod.speaking, h = '';
     if (S.ficha) {
-      h += '<div class="card"><h2>' + (S.fichaTitulo || 'Tu ficha personal — memoriza esto') + '</h2>' +
+      h += '<div class="card"><h2>' + (S.fichaTitulo || tx('fichaTit')) + '</h2>' +
         (S.fichaNota ? '<p class="note">' + S.fichaNota + '</p>' : '') +
         '<div class="mine">' + S.ficha.map(function (l) { return '<div class="ln">' + l + say(l) + '</div>'; }).join('') + '</div>' +
         (S.aviso ? '<div class="warn">' + S.aviso + '</div>' : '') + '</div>';
     }
     if (S.dialogos) {
-      h += '<div class="card"><h2>' + (S.dialogoTitulo || 'Guion del diálogo en pareja') + '</h2>' +
+      h += '<div class="card"><h2>' + (S.dialogoTitulo || tx('dialogoTit')) + '</h2>' +
         (S.dialogoNota ? '<p class="note">' + S.dialogoNota + '</p>' : '') +
-        '<div class="bar" data-r="roles"><button class="chip on" data-rol="">Leer todo</button><button class="chip" data-rol="A">Ensayo: soy A</button><button class="chip" data-rol="B">Ensayo: soy B</button></div>' +
-        '<p class="note" data-r="rolnota" style="display:none">Tus líneas están tapadas: dila en voz alta y luego tócala para comprobar.</p>' +
+        '<div class="bar" data-r="roles"><button class="chip on" data-rol="">' + tx('leerTodo') + '</button><button class="chip" data-rol="A">' + tx('ensayoA') + '</button><button class="chip" data-rol="B">' + tx('ensayoB') + '</button></div>' +
+        '<p class="note" data-r="rolnota" style="display:none">' + tx('ensayoNota') + '</p>' +
         S.dialogos.map(function (d) {
           return (d.titulo ? '<h3>' + d.titulo + '</h3>' : '') + '<div class="dial">' + d.lineas.map(function (x) {
             return '<div class="ln" data-rol="' + x.rol + '"><span class="' + (x.rol === 'A' ? 'a1' : 'b1') + '">' + x.rol + ':</span> <span class="txt">' + x.linea + '</span>' + say(x.linea) + '</div>';
@@ -682,22 +910,22 @@ var Motor = (function () {
         }).join('') + '</div>';
     }
     if (S.rescate) {
-      h += '<div class="card"><h3 style="margin-top:0">' + (S.rescateTitulo || 'Frases de rescate — apréndetelas de memoria') + '</h3>' +
+      h += '<div class="card"><h3 style="margin-top:0">' + (S.rescateTitulo || tx('rescateTit')) + '</h3>' +
         (S.rescateNota ? '<p class="note" style="margin-bottom:8px">' + S.rescateNota + '</p>' : '') +
-        '<table>' + S.rescate.map(function (r) { return '<tr><td><b>' + r.de + '</b>' + say(r.de) + '</td><td class="pr">' + r.es + '</td></tr>'; }).join('') + '</table></div>';
+        '<table>' + S.rescate.map(function (r) { var t = r.de != null ? r.de : r.t, d = r.es != null ? r.es : r.def; return '<tr><td><b>' + t + '</b>' + say(t) + '</td><td class="pr">' + d + '</td></tr>'; }).join('') + '</table></div>';
     }
     if (S.promptIA) {
-      h += '<div class="card"><h3 style="margin-top:0">Practicar en voz alta con una IA</h3>' +
-        '<p class="note" style="margin-bottom:0">Copia esto y pégalo en Gemini / ChatGPT / Claude (modo voz si puedes) para hacer el diálogo en vivo tantas veces como quieras:</p>' +
+      h += '<div class="card"><h3 style="margin-top:0">' + tx('iaTit') + '</h3>' +
+        '<p class="note" style="margin-bottom:0">' + tx('iaNota') + '</p>' +
         '<div class="gem"><b>Prompt</b><textarea readonly data-r="ta">' + esc(S.promptIA) + '</textarea>' +
-        '<div class="row"><button class="b" data-r="cp">Copiar prompt</button></div></div></div>';
+        '<div class="row"><button class="b" data-r="cp">' + tx('copiar') + '</button></div></div></div>';
     }
     el.innerHTML = h;
     var ta = q(el, 'ta');
     if (ta) {
       ta.onclick = function () { ta.select(); };
       q(el, 'cp').onclick = function () {
-        var done = function () { q(el, 'cp').textContent = '✓ Copiado'; setTimeout(function () { q(el, 'cp').textContent = 'Copiar prompt'; }, 1800); };
+        var done = function () { q(el, 'cp').textContent = tx('copiado'); setTimeout(function () { q(el, 'cp').textContent = tx('copiar'); }, 1800); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.promptIA).then(done, function () { ta.select(); document.execCommand('copy'); done(); });
         else { ta.select(); document.execCommand('copy'); done(); }
       };
@@ -728,80 +956,103 @@ var Motor = (function () {
     var n = 0;
     Object.keys(mod.vocabulario || {}).forEach(function (k) { n += mod.vocabulario[k].length; });
     Object.keys(mod.verbos || {}).forEach(function () { n += 6; });
-    (mod.frases || []).forEach(function () { n++; });
-    Object.keys(mod).forEach(function (k) { if (Array.isArray(mod[k]) && mod[k].length && mod[k][0] && mod[k][0].correcta) n += mod[k].length; });
+    Object.keys(mod).forEach(function (k) {
+      if (k !== 'pestanas' && Array.isArray(mod[k]) && mod[k].length && mod[k][0] && mod[k][0].id) n += mod[k].length;
+    });
     return n;
   }
   DRILLS.progreso = function (el, cfg, mod) {
     function pintar() {
       var r = Progreso.resumen(mod.prefijo), fl = Progreso.fallados(mod.prefijo, 25);
       el.innerHTML =
-        '<div class="card"><h2>Tu progreso en este módulo</h2>' +
-        (Progreso.persistente ? '' : '<div class="warn">Este navegador no deja guardar datos: tu progreso se perderá al cerrar la página.</div>') +
-        '<div class="stats"><div><b>' + r.vistos + '</b><span>vistos</span></div><div><b style="color:var(--ok)">' + r.dominados + '</b><span>dominados</span></div>' +
-        '<div><b>' + r.proceso + '</b><span>en proceso</span></div><div><b style="color:var(--bad)">' + r.flojos + '</b><span>flojos</span></div></div>' +
-        '<p class="note" style="margin:6px 0 0">Ítems con datos: ~' + contarItems(mod) + ' + los generativos (artículos, plurales). «Dominado» = 3 seguidas bien. «Flojo» = fallado y aún sin 2 aciertos seguidos.</p></div>' +
-        '<div class="card"><h2>Lo que más fallas</h2>' +
-        (fl.length ? '<p class="note">Los ejercicios ya te los sacan antes. Repásalos aquí en voz alta.</p>' + fl.map(function (x) {
+        '<div class="card"><h2>' + tx('progTit') + '</h2>' +
+        (Progreso.persistente ? '' : '<div class="warn">' + tx('noGuarda') + '</div>') +
+        '<div class="stats"><div><b>' + r.vistos + '</b><span>' + tx('vistos') + '</span></div><div><b style="color:var(--ok)">' + r.dominados + '</b><span>' + tx('dominados') + '</span></div>' +
+        '<div><b>' + r.proceso + '</b><span>' + tx('enProceso') + '</span></div><div><b style="color:var(--bad)">' + r.flojos + '</b><span>' + tx('flojos') + '</span></div></div>' +
+        '<p class="note" style="margin:6px 0 0">' + tx('progNota', contarItems(mod)) + '</p></div>' +
+        '<div class="card"><h2>' + tx('masFallas') + '</h2>' +
+        (fl.length ? '<p class="note">' + tx('masFallasNota') + '</p>' + fl.map(function (x) {
           var e = x.etiqueta || { de: x.id, es: '' };
           return '<div class="fl"><div>' + colorize(esc(e.de)) + say(e.de) + '<small>' + esc(e.es || '') + '</small></div><div class="n">✗ ' + x.fallos + ' · ✓ ' + x.aciertos + '</div></div>';
-        }).join('') : '<p class="note" style="margin:0">Nada flojo todavía. ¡Sigue!</p>') + '</div>' +
-        '<div class="card"><h3 style="margin-top:0">🔊 Voz alemana</h3>' +
-        '<p class="note">Vale para todos los módulos. Si instalas una voz nueva en el iPhone, cierra y vuelve a abrir la app para que aparezca aquí.</p>' +
+        }).join('') : '<p class="note" style="margin:0">' + tx('nadaFlojo') + '</p>') + '</div>' +
+        '<div class="card"><h3 style="margin-top:0">' + tx('vozTit') + '</h3>' +
+        '<p class="note">' + tx('vozNota') + '</p>' +
         '<select class="t" data-r="voz"></select>' +
-        '<div class="row"><button class="b" data-r="probar">🔊 Probar</button></div>' +
+        '<div class="row"><button class="b" data-r="probar">' + tx('probar') + '</button></div>' +
         '<p class="note" data-r="vozinfo" style="margin:8px 0 0"></p></div>' +
-        '<div class="card"><h3 style="margin-top:0">Pasar el progreso entre iPhone y laptop</h3>' +
-        '<p class="note">Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada).</p>' +
-        '<div class="row"><button class="b" data-r="ex">Exportar</button><button class="b" data-r="im">Importar</button></div>' +
+        '<div class="card"><h3 style="margin-top:0">' + tx('pasarTit') + '</h3>' +
+        '<p class="note">' + tx('pasarNota') + '</p>' +
+        '<div class="row"><button class="b" data-r="ex">' + tx('exportar') + '</button><button class="b" data-r="im">' + tx('importar') + '</button></div>' +
         '<textarea class="t" data-r="ta" style="display:none"></textarea>' +
-        '<div class="row" data-r="okrow" style="display:none"><button class="b p" data-r="ok">Importar este texto</button></div>' +
-        '<div class="row"><button class="b r" data-r="del">Borrar progreso de este módulo</button></div></div>';
+        '<div class="row" data-r="okrow" style="display:none"><button class="b p" data-r="ok">' + tx('importarEste') + '</button></div>' +
+        '<div class="row"><button class="b r" data-r="del">' + tx('borrarMod') + '</button></div></div>';
       pintarVoz();
-      q(el, 'voz').onchange = function () { Voz.fijar(this.value); pintarVoz(); Voz.hablar('Hallo! Wie geht es dir?'); };
-      q(el, 'probar').onclick = function () { Voz.hablar('Hallo! Ich heiße Sebastian. Wie geht es dir?'); };
+      q(el, 'voz').onchange = function () { Voz.fijar(this.value); pintarVoz(); Voz.hablar(IDI.prueba); };
+      q(el, 'probar').onclick = function () { Voz.hablar(IDI.prueba); };
       var ta = q(el, 'ta');
       q(el, 'ex').onclick = function () {
         ta.style.display = ''; q(el, 'okrow').style.display = 'none'; ta.value = Progreso.exportar(); ta.select();
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { q(el, 'ex').textContent = '✓ Copiado'; }, function () {});
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { q(el, 'ex').textContent = tx('copiado'); }, function () {});
       };
-      q(el, 'im').onclick = function () { ta.style.display = ''; ta.value = ''; ta.placeholder = 'Pega aquí el texto exportado'; q(el, 'okrow').style.display = ''; ta.focus(); };
+      q(el, 'im').onclick = function () { ta.style.display = ''; ta.value = ''; ta.placeholder = tx('pegaAqui'); q(el, 'okrow').style.display = ''; ta.focus(); };
       q(el, 'ok').onclick = function () {
-        try { var n = Progreso.importar(ta.value); alert('Importado: ' + n + ' ítems actualizados.'); pintar(); }
-        catch (e) { alert('Ese texto no es un progreso exportado válido.'); }
+        try { var n = Progreso.importar(ta.value); alert(tx('importado', n)); pintar(); }
+        catch (e) { alert(tx('importMal')); }
       };
-      q(el, 'del').onclick = function () { if (confirm('¿Borrar todo tu progreso de este módulo?')) { Progreso.borrar(mod.prefijo); pintar(); } };
+      q(el, 'del').onclick = function () { if (confirm(tx('borrarSeguro'))) { Progreso.borrar(mod.prefijo); pintar(); } };
     }
     function pintarVoz() {
-      var sel = q(el, 'voz'), info = q(el, 'vozinfo'); if (!sel) return;
+      var sel = q(el, 'voz'), info = q(el, 'vozinfo'); if (!sel || !el.isConnected) return;
       var vs = Voz.lista(), ele = Voz.elegida;
-      sel.innerHTML = '<option value="">Automática (la mejor que haya)</option>' +
-        vs.map(function (v) { return '<option value="' + esc(v.id) + '">' + esc(v.nombre) + '</option>'; }).join('') +
-        '<option value="' + Voz.SISTEMA + '">La predeterminada del sistema</option>';
+      sel.innerHTML = '<option value="">' + tx('vozAuto') + '</option>' +
+        vs.map(function (v) { return '<option value="' + esc(v.id) + '">' + (v.preferida && IDI.cercana ? '★ ' : '') + esc(v.nombre) + '</option>'; }).join('') +
+        '<option value="' + Voz.SISTEMA + '">' + tx('vozSistema') + '</option>';
       sel.value = ele;
       if (sel.value !== ele) sel.value = '';
-      info.innerHTML = !vs.length ? 'Este dispositivo no tiene voces alemanas. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → Alemán.'
-        : ele === Voz.SISTEMA ? 'Usando la voz que el sistema tenga por defecto para alemán.'
-        : 'Ahora suena: <b>' + esc(Voz.actual) + '</b> · ' + vs.length + ' voz(es) alemana(s) disponibles.';
+      var noPref = Voz.actual && IDI.preferida && !IDI.preferida.test(Voz.actualLang) && tx('vozNoPreferida');
+      info.innerHTML = !vs.length ? tx('sinVoces')
+        : ele === Voz.SISTEMA ? tx('usandoSistema')
+        : tx('suena', esc(Voz.actual), vs.length) + (noPref ? '<br>' + noPref : '');
     }
     Voz.alCambiar(pintarVoz);
     pintar();
     return { alMostrar: pintar };
   };
 
-  /* ================= shell: módulos, pestañas ================= */
+  /* ================= shell: inicio (selector de idioma), módulos, pestañas ================= */
   var actual = null;
   function guardarPref(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function leerPref(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var idiomaDe = function (mod) { return IDIOMAS[mod.idioma || 'de'] || IDIOMAS.de; };
+  function modulosDe(clave) { return Object.keys(MODULOS).sort().filter(function (k) { return idiomaDe(MODULOS[k]).clave === clave; }); }
+  function ultimoModulo(clave) {
+    var keys = modulosDe(clave), pref = leerPref(IDIOMAS[clave].claveModulo);
+    return keys.indexOf(pref) >= 0 ? pref : IDIOMAS[clave].inicial === 'primero' ? keys[0] : keys[keys.length - 1];
+  }
+
+  function usarIdioma(idi) {
+    IDI = idi;
+    Voz.usar(idi);
+    document.documentElement.lang = idi.ui;
+    document.documentElement.setAttribute('data-idioma', idi.clave);
+    var mods = document.getElementById('mods'), keys = modulosDe(idi.clave);
+    mods.innerHTML = keys.length > 1 ? keys.map(function (k) { return '<button data-m="' + k + '">' + (MODULOS[k].nombreCorto || k) + '</button>'; }).join('') : '';
+    mods.querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (b.dataset.m !== actual) renderModulo(b.dataset.m); }; });
+    var cam = document.getElementById('cambiar');
+    if (cam) cam.innerHTML = '<span class="mini">' + idi.emblema + '</span>' + tx('idiomas');
+  }
 
   function renderModulo(key, tabId) {
     var mod = MODULOS[key]; if (!mod) return;
-    actual = key; guardarPref('aleman.modulo', key);
+    var idi = idiomaDe(mod);
+    if (idi !== IDI || !document.querySelector('#mods button[data-m="' + key + '"]')) usarIdioma(idi);
+    document.body.classList.remove('en-inicio');
+    actual = key; guardarPref(idi.claveModulo, key);
     document.title = mod.tituloPagina || mod.titulo;
     document.getElementById('h1').textContent = mod.titulo;
     document.getElementById('sub').textContent = mod.subtitulo || '';
     document.querySelectorAll('#mods button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === key); });
-    var tabs = mod.pestanas.concat([{ id: 'progreso', nombre: '📈 Progreso', bloques: [{ drill: 'progreso' }] }]);
+    var tabs = mod.pestanas.concat([{ id: 'progreso', nombre: tx('progreso'), bloques: [{ drill: 'progreso' }] }]);
     var nav = document.getElementById('nav'), main = document.getElementById('main');
     teclas = [];
     nav.innerHTML = tabs.map(function (t) { return '<button data-t="' + t.id + '">' + t.nombre + '</button>'; }).join('');
@@ -825,7 +1076,7 @@ var Motor = (function () {
           }
           sec.appendChild(cont);
           var fn = DRILLS[bl.drill];
-          if (!fn) { host.innerHTML = '<div class="warn">Drill desconocido: ' + esc(bl.drill) + '</div>'; return; }
+          if (!fn) { host.innerHTML = '<div class="warn">' + tx('drillDesc') + esc(bl.drill) + '</div>'; return; }
           var r = fn(host, bl, mod);
           if (r && r.alMostrar) hooks[id].push(r.alMostrar);
         });
@@ -837,18 +1088,49 @@ var Motor = (function () {
     mostrar(tabId || tabs[0].id);
   }
 
+  /* Pantalla de inicio: un botón grande por idioma, con su progreso. */
+  function inicio() {
+    actual = null; teclas = [];
+    document.body.classList.add('en-inicio');
+    document.documentElement.lang = 'es';
+    document.documentElement.removeAttribute('data-idioma');
+    document.title = 'Soltura';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    var el = document.getElementById('inicio');
+    var idiomas = Object.keys(IDIOMAS).filter(function (k) { return modulosDe(k).length; });
+    el.innerHTML = '<div class="hero"><img src="assets/icon-192.png" alt=""><h1>Soltura</h1><p>¿Qué toca hoy?</p></div>' +
+      idiomas.map(function (k) {
+        var idi = IDIOMAS[k], r = { vistos: 0, dominados: 0, flojos: 0 };
+        modulosDe(k).forEach(function (m) { var x = Progreso.resumen(MODULOS[m].prefijo); r.vistos += x.vistos; r.dominados += x.dominados; r.flojos += x.flojos; });
+        var ult = MODULOS[ultimoModulo(k)];
+        var en = idi.ui === 'en';
+        var stats = r.vistos
+          ? r.dominados + (en ? ' mastered' : ' dominados') + (r.flojos ? ' · <span class="bad">' + r.flojos + (en ? ' shaky' : ' flojos') + '</span>' : '')
+          : (en ? 'Not started yet' : 'Sin empezar');
+        return '<button class="idioma" data-i="' + k + '">' + idi.emblema +
+          '<span class="txt"><b>' + (en ? idi.nativo : idi.nombre) + '</b><span class="niv">' + idi.nivel + '</span>' +
+          '<span class="st">' + stats + '</span>' +
+          '<span class="cont">' + (en ? 'Continue: ' : 'Seguir: ') + esc(ult.nombreCorto || ult.titulo) + '</span></span><span class="flecha">›</span></button>';
+      }).join('');
+    el.querySelectorAll('.idioma').forEach(function (b) {
+      b.onclick = function () { var k = b.dataset.i; usarIdioma(IDIOMAS[k]); renderModulo(ultimoModulo(k)); };
+    });
+    window.scrollTo(0, 0);
+  }
+
   function iniciar() {
-    var keys = Object.keys(MODULOS).sort();
-    var mods = document.getElementById('mods');
-    mods.innerHTML = keys.length > 1 ? keys.map(function (k) { return '<button data-m="' + k + '">' + (MODULOS[k].nombreCorto || k) + '</button>'; }).join('') : '';
-    mods.querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (b.dataset.m !== actual) renderModulo(b.dataset.m); }; });
+    // Sin #módulo en la URL (abrir la app, doble clic en index.html) → pantalla de inicio.
+    var marca = document.getElementById('marca'), cam = document.getElementById('cambiar');
+    if (marca) marca.onclick = inicio;
+    if (cam) cam.onclick = inicio;
     var h = (location.hash || '').slice(1).split('/');
-    var key = MODULOS[h[0]] ? h[0] : (MODULOS[leerPref('aleman.modulo')] ? leerPref('aleman.modulo') : keys[keys.length - 1]);
-    renderModulo(key, MODULOS[h[0]] ? h[1] : null);
+    if (MODULOS[h[0]]) { usarIdioma(idiomaDe(MODULOS[h[0]])); renderModulo(h[0], h[1]); }
+    else inicio();
   }
 
   return {
-    iniciar: iniciar, DRILLS: DRILLS,
-    util: { norm: norm, normResp: normResp, stripP: stripP, num2de: num2de, numPartes: numPartes, normNum: normNum, colorize: colorize, clasePlural: clasePlural, say: say }
+    iniciar: iniciar, inicio: inicio, DRILLS: DRILLS,
+    get idioma() { return IDI; },
+    util: { norm: norm, normResp: normResp, stripP: stripP, num2de: num2de, numPartes: numPartes, normNum: normNum, colorize: colorize, clasePlural: clasePlural, say: say, tx: tx }
   };
 })();
