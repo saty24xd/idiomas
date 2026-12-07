@@ -177,7 +177,7 @@ MODULOS['en-02-aussie'] = {
     { id: 'cards', nombre: 'Cards', bloques: [{ drill: 'flashcards', nota: 'Tags: <span class="tag tag-everyday">everyday</span> everyone says it · <span class="tag tag-casual">casual</span> · <span class="tag tag-slangy">slangy</span> younger/more slangy · <span class="tag tag-regional">regional</span> · <span class="tag tag-crude">crude ⚠</span> · <span class="tag">dated / cliché</span> understand it, don’t use it.' }] },
     { id: 'meaning', nombre: 'Meaning', bloques: [{ drill: 'opciones', fuente: 'contexto', h2: 'What do they mean?', puntuar: true, decirPregunta: true }] },
     { id: 'respond', nombre: 'What’d you say?', bloques: [{ drill: 'opciones', fuente: 'responder', h2: 'What would a local say?', nota: 'Pick the most natural reply. The tips flag the Spanish calques.', puntuar: true, decirRespuesta: true }] },
-    { id: 'listen', nombre: '🎧 Listen', bloques: [{ drill: 'opciones', fuente: 'escucha', soloAudio: true, h2: 'Listen and pick the meaning', nota: 'Tap 🔊 again to hear it slower. Needs an English voice; with an Australian one installed, it sounds the part.', puntuar: true }] },
+    { id: 'listen', nombre: '🎧 Listen', bloques: [{ drill: 'opciones', fuente: 'escucha', soloAudio: true, h2: 'Listen and pick the meaning', nota: 'Tap 🔊 again to hear it slower. Switch the accent at the top (🇦🇺 Aussie / 🇺🇸 American) to hear the same lines in the other accent.', puntuar: true }] },
     { id: 'culture', nombre: 'Culture', bloques: [{ drill: 'chuleta' }] }
   ]
 };

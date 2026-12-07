@@ -12,6 +12,7 @@ abrirla. Estática, sin build, sin dependencias, offline. Hoy:
 - **English** (interfaz y explicaciones **todo en inglés**, decisión del usuario) —
   perfeccionamiento C2 enfocado en **inglés australiano**: 5 mazos (Phrasal verbs,
   Aussie English, US → AU, Natural English, Speaking). Ver «Inglés» abajo.
+  Se puede **escuchar con acento 🇦🇺 Aussie o 🇺🇸 American** (selector en la cabecera, ver «Acentos»).
 - **A futuro (solo anotado, no construir hasta que lo pida):** portugués e indonesio.
 
 Lo de abajo sobre exámenes, libro y fotos es del **alemán**.
@@ -67,13 +68,14 @@ en Soltura, 📈 Progreso → Importar. Luego ya puede borrar el viejo.
 ### Problemas típicos en el iPhone
 
 - **No veo los botones 🔊:** el iPhone no tiene voz de ese idioma. Ajustes → Accesibilidad →
-  Contenido leído → Voces → Alemán (p. ej. Anna) / Inglés → **Inglés (Australia)** (Lee o
-  Karen, versión Mejorada/Premium). Reabrir la app.
+  Contenido leído → Voces → Alemán (p. ej. Anna) / Inglés → **Inglés (Australia)** / **Inglés
+  (EE. UU.) → Evan (Mejorada)** (la que usa para el acento US). Reabrir la app.
 - **Suena una voz que no quiero (p. ej. Anna en vez de Viktor Enhanced):** la app NO usa la
   voz elegida en Ajustes; elige la mejor (acento preferido de-DE / en-AU primero, luego
-  Premium > Enhanced) o la fijada en 📈 Progreso → 🔊 Voz (una por idioma, por dispositivo).
-  En inglés, si la que suena no es australiana, Progress lo avisa. Tras instalar una voz,
-  cerrar y reabrir la app.
+  Premium > Enhanced) o la fijada en 📈 Progreso → 🔊 Voz (una por idioma y acento, por dispositivo).
+  En inglés, si la que suena no es del acento elegido, Progress lo avisa. Tras instalar una voz,
+  cerrar y reabrir la app. El selector solo ofrece voces del acento activo y oculta las de
+  broma/robóticas (Grandpa, Bad News, Eloquence…): el usuario se quejó de la lista larga.
 - **🔊 no suena:** quitar el **modo silencio** (interruptor lateral) y subir volumen.
 - **No se actualiza / pantalla rara:** cerrar y reabrir 2 veces con internet. Si sigue:
   borrar el icono, Ajustes → Safari → Avanzado → Datos de sitios web → borrar
@@ -90,7 +92,7 @@ app.css               → estilos (variables en :root)
 idiomas.js            → IDIOMAS: registro de idiomas (voz, teclas, idioma de interfaz, emblema)
 engine.js             → motor, drills genéricos, textos de interfaz es/en (TX). SIN contenido
 progreso.js           → Progreso.registrar / fallados / resumen (Base 2). Un solo almacén para todos los idiomas
-audio.js              → Voz: hablar(texto) con la voz del sistema del idioma activo (Base 3)
+audio.js              → Voz: hablar(texto, rate, acento) con la voz del sistema del idioma/acento activo (Base 3)
 data/de/modul-0N.js   → alemán: un archivo por módulo del libro (MODULOS['modul-0N'])
 data/en/0N-*.js       → inglés: un archivo por mazo (MODULOS['en-0N-…'])
 assets/img/           → imágenes opcionales del vocabulario (Base 4)
@@ -139,7 +141,7 @@ Los scripts ya existen en `tests/` (no los necesita la app; solo para verificar)
 ```bash
 T=<carpeta temporal>; mkdir -p "$T" && cd "$T" && npm init -y && npm i puppeteer-core@23
 NODE_PATH="$T/node_modules" node tests/e2e.js "<ruta del proyecto>" "$T"   # M1, M2, inicio y los 5 mazos EN (~4 min); llama a e2e-ingles.js
-NODE_PATH="$T/node_modules" node tests/voz.js "<ruta del proyecto>"        # 🔊 con voces simuladas (de-DE y en-AU)
+NODE_PATH="$T/node_modules" node tests/voz.js "<ruta del proyecto>"        # 🔊 con voces simuladas (de-DE, en-AU, en-US) y acentos AU/US
 NODE_PATH="$T/node_modules" node tests/live.js                              # web publicada + modo offline
 ```
 
@@ -334,6 +336,18 @@ MODULOS['en-02-aussie'] = {
   speaking: { dialogos, rescate: [ { t, def } ], promptIA, … }, chuleta, pestanas
 };
 ```
+
+### Acentos (inglés: AU / US)
+
+Pedido por el usuario (2026-12-06): escuchar también en americano; en su iPhone usa **Evan (Enhanced)**.
+
+- `IDIOMAS.en.acentos.{au,us}`: `lang`, `preferida`, `cercana`, `favorita` (US: `/^evan/i`, +25 pts),
+  `claveVoz` (AU conserva `soltura.voz.en`; US `soltura.voz.en.us`), `prueba`, `aviso`. Acento activo en
+  `soltura.acento.en` (por defecto el primero, AU).
+- Cabecera (`#acento`, solo si el idioma tiene acentos): «🔊 Accent [🇦🇺 Aussie] [🇺🇸 American]». Cambiarlo
+  dice la frase de prueba y vale para todos los 🔊 del inglés (incluido 🎧 Listen). Progress muestra la voz del acento activo.
+- `say(texto, 'au'|'us')` / `data-acento` fija el acento de un texto concreto: en ítems con `us`
+  (mazo US → AU, flashcards y `pares`) la palabra AU suena australiana y la US, americana, sea cual sea el activo.
 
 Mazos hoy: `en-01-phrasal` (au.pv), `en-02-aussie` (au.oz), `en-03-us-au` (au.us),
 `en-04-natural` (au.nat), `en-05-speaking` (au.sp). ~450 ítems. Ideas siguientes si las

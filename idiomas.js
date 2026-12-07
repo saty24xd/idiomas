@@ -30,6 +30,17 @@ var IDIOMAS = (function () {
       teclas: [], ui: 'en', rate: 1,
       prueba: "G'day! How ya going? Keen for a coffee this arvo?",
       claveVoz: 'soltura.voz.en', claveModulo: 'soltura.modulo.en', inicial: 'primero',
+      /* Acentos para escuchar (selector AU/US en la cabecera; ver audio.js). Cada uno con su
+         voz guardada aparte. favorita: voz que gana a igualdad (Evan Enhanced, la que usa él). */
+      claveAcento: 'soltura.acento.en',
+      acentos: {
+        au: { corto: 'AU', nombre: 'Aussie', bandera: '🇦🇺', lang: 'en-AU', preferida: /^en[-_]AU/i, cercana: /^en[-_](NZ|GB|IE)/i,
+              claveVoz: 'soltura.voz.en', prueba: "G'day! How ya going? Keen for a coffee this arvo?",
+              aviso: '⚠ Not an Australian voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (Australia).' },
+        us: { corto: 'US', nombre: 'American', bandera: '🇺🇸', lang: 'en-US', preferida: /^en[-_]US/i, cercana: /^en[-_]CA/i, favorita: /^evan\b/i,
+              claveVoz: 'soltura.voz.en.us', prueba: "Hey! How's it going? Wanna grab a coffee this afternoon?",
+              aviso: '⚠ Not an American voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).' }
+      },
       /* La Cruz del Sur, como en la bandera. */
       emblema: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1c1a17"/><g fill="#faf8f5">' +
         estrella(50, 20, 10) + estrella(27, 47, 10) + estrella(71, 41, 10) + estrella(50, 80, 11) + '</g>' +

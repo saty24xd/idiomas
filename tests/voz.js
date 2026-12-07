@@ -11,7 +11,7 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
     const ss = { getVoices: () => voces, cancel() {}, speak(u) { window.__dichos.push({ t: u.text, lang: u.lang, rate: u.rate, voz: u.voice && u.voice.name }); }, addEventListener(ev, fn) { this._fn = fn; } };
     Object.defineProperty(window, 'speechSynthesis', { value: ss });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
-    setTimeout(() => { voces = [{ lang: 'es-ES', name: 'Monica', localService: true }, { lang: 'de-DE', name: 'Anna', localService: true }, { lang: 'en-US', name: 'Samantha (Premium)', localService: true }, { lang: 'en-GB', name: 'Daniel', localService: true }, { lang: 'en-AU', name: 'Karen (Enhanced)', localService: true }, { lang: 'en-US', name: 'Grandpa', localService: true }]; ss._fn && ss._fn(); }, 300); // carga diferida, como iOS
+    setTimeout(() => { voces = [{ lang: 'es-ES', name: 'Monica', localService: true }, { lang: 'de-DE', name: 'Anna', localService: true }, { lang: 'en-US', name: 'Samantha (Premium)', localService: true }, { lang: 'en-GB', name: 'Daniel', localService: true }, { lang: 'en-AU', name: 'Karen (Enhanced)', localService: true }, { lang: 'en-US', name: 'Grandpa', localService: true }, { lang: 'en-US', name: 'Evan (Enhanced)', localService: true }, { lang: 'en-AU', name: 'Bad News', localService: true }]; ss._fn && ss._fn(); }, 300); // carga diferida, como iOS
   });
   await p.goto(url + '#modul-02/voc');
   const antes = await p.evaluate(() => document.documentElement.classList.contains('voz'));
@@ -45,11 +45,41 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   console.log('Listen habla sola al entrar:', JSON.stringify(oir));
   await p.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
   console.log('selector de voz EN:', await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | ')));
+  const ok = (c, m) => console.log((c ? 'OK  ' : 'MAL ') + m);
+  const optsAU = await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
+  ok(!/Grandpa|Bad News|Samantha|Evan/.test(optsAU) && /Karen/.test(optsAU), 'AU: solo voces australianas, sin las de broma');
+  // Acento US: botón en la cabecera
+  ok(await p.$$eval('#acento button', b => b.length) === 2, 'selector de acento visible en inglés');
+  await p.click('#acento button[data-a=us]');
+  let d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
+  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'cambiar a US dice la prueba con Evan: ' + JSON.stringify(d2));
+  const optsUS = await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
+  ok(/Evan/.test(optsUS) && /Samantha/.test(optsUS) && !/Karen|Grandpa/.test(optsUS), 'Progress con US: lista voces americanas → ' + optsUS);
+  ok(/American/.test(await p.$eval('#progreso [data-r=voztit]', e => e.textContent)), 'título de la voz dice American');
+  await p.evaluate(() => document.querySelector('nav button[data-t=listen]').click());
+  await p.evaluate(() => document.querySelector('#listen .bigsay').click());
+  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
+  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'Listen en US: ' + JSON.stringify(d2));
+  // US → AU: cada palabra con su acento aunque el activo sea US
+  await p.goto(url + '#en-03-us-au/match'); await p.reload(); await new Promise(r => setTimeout(r, 600));
+  ok(await p.$eval('#acento button.on', b => b.dataset.a) === 'us', 'el acento elegido se recuerda');
+  await p.evaluate(() => document.querySelector('#match .chip[data-k="1"]').click());
+  await p.evaluate(() => document.querySelector('#match [data-r=p] .say').click());
+  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
+  ok(d2.lang === 'en-AU' && d2.voz === 'Karen (Enhanced)', 'palabra 🇦🇺 suena australiana con US activo: ' + JSON.stringify(d2));
+  await p.evaluate(() => document.querySelector('#match .chip[data-k="0"]').click());
+  await p.evaluate(() => document.querySelector('#match [data-r=p] .say').click());
+  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
+  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'palabra 🇺🇸 suena americana: ' + JSON.stringify(d2));
+  await p.click('#acento button[data-a=au]');
+  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
+  ok(d2.lang === 'en-AU' && d2.voz === 'Karen (Enhanced)', 'volver a AU: ' + JSON.stringify(d2));
   // y el alemán sigue con su voz
   await p.goto(url + '#modul-01/voc'); await p.reload(); await new Promise(r => setTimeout(r, 600));
   await p.click('#voc .fc'); await p.click('#voc .fc .say');
   const de = await p.evaluate(() => window.__dichos.slice(-1)[0]);
   console.log('alemán → dijo:', JSON.stringify(de), de.voz === 'Anna' && de.lang === 'de-DE' ? 'OK' : 'MAL');
+  console.log('sin selector de acento en alemán:', await p.$eval('#acento', e => e.children.length === 0 && getComputedStyle(e).display === 'none') ? 'OK' : 'MAL');
   console.log('errores:', errs);
   await b.close();
 })();
