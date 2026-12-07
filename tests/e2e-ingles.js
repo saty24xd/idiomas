@@ -147,7 +147,7 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   const all = Object.values(US.vocabulario).flat();
   await tab('match');
   for (let k = 0; k < 3; k++) {
-    const p = (await txt('#match [data-r=p]')).replace('🇺🇸 ', '');
+    const p = (await txt('#match [data-r=p]')).replace('🇺🇸 ', '').replace('🔊', '');
     const it = all.find(c => c.us === p);
     ok(!!it, 'par: ' + p);
     await page.$$eval('#match .opt', (b, v) => b.find(x => x.dataset.v === v).click(), it.t);
@@ -193,7 +193,7 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   // --- Progreso en inglés ---
   await tab('progreso');
   const pr = await txt('#progreso');
-  ok(/Your progress in this deck/.test(pr) && /mastered/.test(pr) && /Voice \(English\)/.test(pr), 'Progress en inglés');
+  ok(/Your progress in this deck/.test(pr) && /mastered/.test(pr) && /Aussie voice/.test(pr), 'Progress en inglés');
   if (hayVoz) ok(/Now speaking/.test(pr) && (/en-AU/.test(pr) || /Not an Australian voice/.test(pr)), 'voz: dice cuál suena y avisa si no es australiana');
   else ok(/No English voices/.test(pr), 'sin voces: explica cómo instalar la australiana');
   await shot('en-progreso');
