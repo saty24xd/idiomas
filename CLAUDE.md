@@ -8,7 +8,7 @@ Contexto para Claude Code. Léelo entero antes de tocar nada.
 abrirla. Estática, sin build, sin dependencias, offline. Hoy:
 
 - **Alemán** (interfaz en español) — exámenes de Momente A1.1 (Hueber). Un módulo
-  del libro = un archivo de datos: **Modul 1 (L1–3)** y **Modul 2 (L4–6)**.
+  del libro = un archivo de datos: **Modul 1 (L1–3)**, **Modul 2 (L4–6)** y **Modul 3 (L7–9)**.
 - **English** (interfaz y explicaciones **todo en inglés**, decisión del usuario) —
   perfeccionamiento C2 enfocado en **inglés australiano**: 5 mazos (Phrasal verbs,
   Aussie English, US → AU, Natural English, Speaking). Ver «Inglés» abajo.
@@ -140,7 +140,7 @@ Los scripts ya existen en `tests/` (no los necesita la app; solo para verificar)
 
 ```bash
 T=<carpeta temporal>; mkdir -p "$T" && cd "$T" && npm init -y && npm i puppeteer-core@23
-NODE_PATH="$T/node_modules" node tests/e2e.js "<ruta del proyecto>" "$T"   # M1, M2, inicio y los 5 mazos EN (~4 min); llama a e2e-ingles.js
+NODE_PATH="$T/node_modules" node tests/e2e.js "<ruta del proyecto>" "$T"   # M1–M3, inicio y los 5 mazos EN (~6 min); llama a e2e-ingles.js
 NODE_PATH="$T/node_modules" node tests/voz.js "<ruta del proyecto>"        # 🔊 con voces simuladas (de-DE, en-AU, en-US) y acentos AU/US
 NODE_PATH="$T/node_modules" node tests/live.js                              # web publicada + modo offline
 ```
@@ -237,7 +237,7 @@ no, sobre todo si la app sale del ordenador del usuario.
 
 1. **Bases** — HECHO (2026-12-06): motor/contenido separados, IDs, Progreso,
    audio, `img` opcional, PWA. Modul 1 verificado drill por drill.
-2. **Contenido** — Modul 2 HECHO. Siguientes: un archivo de datos cada uno.
+2. **Contenido** — Modul 2 HECHO. Modul 3 HECHO (2026-12-08: hobbies/können, Wochentage/Uhrzeit/am-um, Essen). Siguientes: un archivo de datos cada uno.
 3. **Pulido** — imágenes, repetición espaciada de verdad (hoy: lo fallado
    vuelve a salir antes), sincronizar progreso entre dispositivos (hoy:
    exportar/importar en la pestaña Progreso).
@@ -257,6 +257,9 @@ MODULOS['modul-02'] = {
   // genero: 'der'|'die'|'das'|null. plural/ejemplo/img/en opcionales.
   // en: cognado inglés como puente (solo si es real: Buch → book).
   // Artículos usa los que tienen genero + plural. pluralAlt: plurales también válidos.
+  // sinArticulos: true → fuera del drill de artículos (días, comidas del día…).
+  // incontable: true → el drill de artículos nunca le pone ein/eine (der Käse, das Fleisch).
+  // Si la pestaña de artículos lleva sinPluralVale: true, entran también los que no tienen plural (M3: Tee, Kaffee…).
   vocabulario: {
     'Möbel': [
       { id: 'm2.voc.moebel.tisch', de: 'der Tisch', es: 'la mesa', genero: 'der',
@@ -365,7 +368,7 @@ pronunciación AU, preparación PTE/IELTS para la visa.
 | `hueco` | Escribir lo que falta (`___`); varias respuestas válidas; vale la frase entera; «No idea» = fallo | `fuente`, `placeholder`, `sub` |
 | `producir` | Situación → lo dices → «Reveal» (respuesta + alternativas + tip) → te autoevalúas | `fuente`, `sub` |
 | `pares` | Generativo desde vocabulario con `us`: US → AU y AU → US, 4 opciones | — |
-| `articulos` | Hueco con der/den/ein/einen/kein/keinen/—, o er/es/sie. Generativo desde el vocabulario; al corregir: caso, género y regla | `modos`, `plantillas` (`___` = hueco, `{N}` sustantivo, `{Nart}` con artículo) |
+| `articulos` | Hueco con der/den/ein/einen/kein/keinen/—, o er/es/sie. Generativo desde el vocabulario; al corregir: caso, género y regla | `modos`, `plantillas` (`___` = hueco, `{N}` sustantivo, `{Nart}` con artículo **en nominativo**: no lo uses tras un verbo con Akkusativ; `cats: ['Categoría']` = solo sustantivos de esas categorías), `sinPluralVale` |
 | `plurales` | Singular → escribir plural; al fallar dice el tipo (-e, ¨er, -s…) | — |
 | `numeros` | Generativo; rangos, precios en €, y «🔊 Escuchar» (oír → cifra) | `modos`, `escuchar` |
 | `alfabeto_tabla` / `alfabeto_quiz` | Tabla (tocar = oír) y quiz | — |
@@ -381,7 +384,7 @@ fallado vuelve a salir a las 2–4 preguntas y lo «flojo» de otras sesiones sa
 - **Verbos separables**: armar la frase con el prefijo al final
   (*Ich **stehe** um 7 Uhr **auf**.*). Encaja en el constructor, pero hay que
   validar la posición del prefijo.
-- **La hora**: generativo como los números, si entra.
+- **La hora**: entró en el Modul 3 y se resolvió sin drill nuevo: lista `uhrzeit` (oficial/informal) con `opciones`, y `am/um/in der` con `opciones` + `fijas`. Generativo solo si un módulo lo pide.
 
 Construye uno solo cuando el módulo lo pida. No construyas a futuro.
 

@@ -752,9 +752,13 @@ var Motor = (function () {
     return 'Nominativo (sujeto, «Das ist…»): der/die/das · ein/eine/ein · kein/keine/kein.';
   }
   DRILLS.articulos = function (el, cfg, mod) {
-    var nouns = [];
+    /* Entran los sustantivos con género. Sin plural → nunca plantillas .pl; incontable → nunca indef (ein Käse);
+       plantilla.cats → solo sustantivos de esas categorías del vocabulario. */
+    var nouns = [], catDe = {};
     Object.keys(mod.vocabulario).forEach(function (k) {
-      mod.vocabulario[k].forEach(function (c) { if (/^(der|die|das)$/.test(c.genero || '') && c.plural && !c.sinArticulos) nouns.push(c); });
+      mod.vocabulario[k].forEach(function (c) {
+        if (/^(der|die|das)$/.test(c.genero || '') && (c.plural || cfg.sinPluralVale) && !c.sinArticulos) { nouns.push(c); catDe[c.id] = k; }
+      });
     });
     var P = cfg.plantillas;
     var modos = cfg.modos;
@@ -773,6 +777,9 @@ var Motor = (function () {
     /* modo: {casos:['nom','akk'], conPron, pron (solo pronombres), solo:'trampas'} */
     function plantilla(c) {
       var cands = P.filter(function (p) {
+        if (p.pl && !c.plural) return false;
+        if (p.tipo === 'indef' && c.incontable) return false;
+        if (p.cats && p.cats.indexOf(catDe[c.id]) < 0) return false;
         if (modo.pron) return p.tipo === 'pron';
         if (p.tipo === 'pron') return !!modo.conPron;
         if (modo.casos.indexOf(p.caso) < 0) return false;

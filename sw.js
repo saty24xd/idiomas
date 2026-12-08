@@ -2,11 +2,11 @@
    Estrategia: responde al instante desde la caché y, en segundo plano, baja la
    versión nueva para la próxima vez que abras la app.
    Al publicar cambios, sube VERSION. Al añadir un módulo o archivo, añádelo a ARCHIVOS. */
-var VERSION = 'v4';
+var VERSION = 'v5';
 var CACHE = 'soltura-' + VERSION;
 var ARCHIVOS = [
   './', 'index.html', 'app.css', 'idiomas.js', 'audio.js', 'progreso.js', 'engine.js',
-  'data/de/modul-01.js', 'data/de/modul-02.js',
+  'data/de/modul-01.js', 'data/de/modul-02.js', 'data/de/modul-03.js',
   'data/en/01-phrasal.js', 'data/en/02-aussie.js', 'data/en/03-us-au.js', 'data/en/04-natural.js', 'data/en/05-speaking.js',
   'manifest.webmanifest', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png'
 ];

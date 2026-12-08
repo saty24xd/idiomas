@@ -27,7 +27,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   const tabs1 = await page.$$eval('nav button', b => b.map(x => x.textContent));
   ok(tabs1.join('|') === 'Vocabulario|Conjugar|Preguntar|du / Sie|Números|Alfabeto|Speaking|Chuleta|📈 Progreso', 'pestañas M1: ' + tabs1.join('|'));
   const mods = await page.$$eval('#mods button', b => b.map(x => x.textContent));
-  ok(mods.length === 2, 'selector de módulos: ' + mods.join(', '));
+  ok(mods.length === 3, 'selector de módulos: ' + mods.join(', '));
 
   // Vocabulario
   const chips = await page.$$eval('#voc .bar .chip', b => b.map(x => x.textContent));
@@ -299,6 +299,126 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   await tab('gram'); ok((await page.$$('#gram .card')).length === 7, 'chuleta M2: 7 tarjetas'); await shot('m2-chuleta');
   await tab('progreso'); await shot('m2-progreso');
   ok((await page.$$('#progreso .fl')).length > 0, 'M2 progreso lista fallos: ' + (await page.$$('#progreso .fl')).length);
+
+  /* ===================== MODUL 3 ===================== */
+  console.log('MODUL 3');
+  await page.$$eval('#mods button', b => b.find(x => x.dataset.m === 'modul-03').click());
+  await new Promise(r => setTimeout(r, 80));
+  ok((await txt('#h1')) === 'Repaso Alemán A1.1 — Lektionen 7–9', 'título M3');
+  const tabs3 = await page.$$eval('nav button', b => b.map(x => x.textContent));
+  ok(tabs3.join('|') === 'Vocabulario|Conjugar|Frases|Hora y Wann?|Artículos|Situaciones|Speaking|Chuleta|📈 Progreso', 'pestañas M3: ' + tabs3.join('|'));
+  const M3 = await page.evaluate(() => MODULOS['modul-03']);
+  const chips3 = await page.$$eval('#voc .bar .chip', b => b.map(x => x.textContent));
+  ok(chips3.includes('Hobbys') && chips3.includes('Comida y bebida') && chips3.includes('Todas'), 'chips vocab M3: ' + chips3.join(','));
+  await page.click('#voc .fc'); await shot('m3-voc-flip');
+
+  // Conjugar: 8 correctas (con y sin pronombre) + trampas
+  await tab('conj');
+  for (let k = 0; k < 8; k++) {
+    r = await conjAnswer('conj', M3, M3.pronombres, (pr, a) => (k % 2 ? pr.split('/')[0] + ' ' : '') + a);
+    ok(r.cls.includes('ok'), `conj M3 ${r.p} → ${r.ans}`);
+    await page.keyboard.press('Enter');
+  }
+  const chipsC3 = await page.$$eval('#conj .chip', b => b.map(x => x.textContent));
+  ok(chipsC3.includes('⚠ Trampas'), 'filtros conj M3: ' + chipsC3.join('|'));
+  await page.$$eval('#conj .chip', b => b.find(x => x.textContent === '⚠ Trampas').click());
+  for (let k = 0; k < 6; k++) {
+    r = await conjAnswer('conj', M3, M3.pronombres);
+    ok(r.cls.includes('ok') && /^(ich|du|er\/es\/sie|ihr) \+ /.test(r.p), `trampa M3 ${r.p} → ${r.ans}`);
+    await page.keyboard.press('Enter');
+  }
+  await shot('m3-conj');
+
+  // Frases: las 32, en orden correcto
+  await tab('frases');
+  for (let k = 0; k < M3.frases.length; k++) { r = await buildRight('frases'); ok(r.cls.includes('ok'), 'frase M3: ' + r.de); await page.$$eval('#frases [data-r=btn]', b => b[0].click()); }
+  // orden alternativo válido
+  {
+    let es = await txt('#frases [data-r=es]'), guard = 0;
+    while (es !== 'El lunes Julia no tiene tiempo.' && guard++ < 80) { await buildRight('frases'); await page.$$eval('#frases [data-r=btn]', b => b[0].click()); es = await txt('#frases [data-r=es]'); }
+    ok(es === 'El lunes Julia no tiene tiempo.', 'encontrada la frase con alternativa');
+    for (const w of ['Julia', 'hat', 'Am', 'Montag', 'keine', 'Zeit']) await page.$$eval('#frases [data-r=pool] .w:not(.sel)', (bs, w) => bs.find(x => x.textContent === w).click(), w);
+    await page.$$eval('#frases [data-r=btn]', b => b[0].click());
+    ok((await page.$eval('#frases [data-r=slot]', e => e.className)).includes('ok'), 'alt aceptada: «Julia hat am Montag keine Zeit»');
+  }
+  await shot('m3-frases');
+
+  // Hora y Wann?
+  await tab('zeit');
+  const cards = await page.$$('#zeit .card');
+  for (let k = 0; k < 8; k++) {
+    const q = await cards[0].$eval('[data-r=p]', e => e.textContent);
+    const it = M3.wann.find(x => x.pregunta === q);
+    const ops = await cards[0].$$eval('.opt', b => b.map(x => x.dataset.v));
+    ok(ops.join('|') === 'am|um|in der', 'wann: opciones fijas');
+    await cards[0].$$eval('.opt', (b, v) => b.find(x => x.dataset.v === v).click(), it.correcta);
+    ok((await cards[0].$eval('[data-r=f]', e => e.textContent)).startsWith('✓'), `wann: ${q} → ${it.correcta}`);
+    await new Promise(r => setTimeout(r, 1350));
+  }
+  for (let k = 0; k < 8; k++) {
+    const q = await cards[1].$eval('[data-r=p]', e => e.textContent), s = await cards[1].$eval('[data-r=s]', e => e.textContent);
+    const it = M3.uhrzeit.find(x => x.pregunta === q.trim() && x.sub === s);
+    await cards[1].$$eval('.opt', (b, v) => b.find(x => x.dataset.v === v).click(), it.correcta);
+    ok((await cards[1].$eval('[data-r=f]', e => e.textContent)).startsWith('✓'), `hora: ${q} (${s}) → ${it.correcta}`);
+    await new Promise(r => setTimeout(r, 1650));
+  }
+  // fallo en la hora: explica
+  { const q = await cards[1].$eval('[data-r=p]', e => e.textContent), s = await cards[1].$eval('[data-r=s]', e => e.textContent);
+    const it = M3.uhrzeit.find(x => x.pregunta === q.trim() && x.sub === s);
+    await cards[1].$$eval('.opt', (b, v) => b.find(x => x.dataset.v === v).click(), it.distractores[0]);
+    const fb = await cards[1].$eval('[data-r=f]', e => e.textContent);
+    ok(fb.includes(it.correcta), 'hora fallo muestra la correcta: ' + fb); }
+  await shot('m3-zeit');
+
+  // Artículos M3 (sustantivos sin plural incluidos; incontables nunca con ein)
+  await tab('art');
+  const nouns3 = Object.values(M3.vocabulario).flat().filter(c => /^(der|die|das)$/.test(c.genero) && !c.sinArticulos);
+  const modes3 = await page.$$eval('#art .chip', b => b.map(x => x.textContent));
+  let samples3 = [];
+  for (let mi = 0; mi < modes3.length; mi++) {
+    await page.$$eval('#art .chip', (b, i) => b[i].click(), mi);
+    for (let k = 0; k < 12; k++) {
+      const p = await txt('#art [data-r=p]'), s = await txt('#art [data-r=s]');
+      const caso = /Akkusativ/.test(s) ? 'akk' : 'nom';
+      const tipo = /definido \(el/.test(s) ? 'def' : /indefinido/.test(s) ? 'indef' : /negativo/.test(s) ? 'neg' : 'pron';
+      const pl = /\(plural\)/.test(s);
+      const esTxt = s.split(' · ').pop().replace(' (plural)', '').trim();
+      const noun = nouns3.find(c => c.es === esTxt);
+      const g = pl ? 'pl' : noun && noun.genero;
+      const exp = tipo === 'pron' ? { der: 'er', die: 'sie', das: 'es' }[g] : ORA[caso][tipo][g];
+      if (noun && noun.incontable && tipo === 'indef') { fails++; console.log('  ✗ FAIL incontable con indef', p); }
+      if (noun && pl && !noun.plural) { fails++; console.log('  ✗ FAIL plural sin plural', p); }
+      await page.$$eval('#art .opt', (b, v) => { const x = b.find(y => y.dataset.v === v) || b[0]; x.click(); }, exp);
+      const fb = await txt('#art [data-r=f]');
+      if (!fb.startsWith('✓')) { fails++; console.log('  ✗ FAIL artículo M3', JSON.stringify({ p, s, exp, noun: noun && noun.de, fb })); }
+      if (samples3.length < 12 && k < 3) samples3.push(`[${modes3[mi]}] ${p}  →  ${fb.split('Nominativ')[0].split('Akkusativ')[0].slice(0, 70)}`);
+      if (modes3[mi] === '⚠ Trampas') ok((caso === 'akk' && g === 'der' && !pl) || (pl && tipo !== 'def'), 'trampas M3: ' + p);
+      await new Promise(r => setTimeout(r, 30));
+      const nx = await page.$eval('#art [data-r=nx]', e => e.style.display !== 'none');
+      if (nx) await page.$eval('#art [data-r=nx] button', b => b.click());
+      else await new Promise(r => setTimeout(r, 1600));
+    }
+  }
+  console.log('    muestras M3:\n      ' + samples3.join('\n      '));
+  await shot('m3-art');
+
+  // Situaciones
+  await tab('sit');
+  for (let k = 0; k < 6; k++) {
+    const q = await txt('#sit [data-r=p]');
+    const it = M3.situaciones.find(x => q.startsWith(x.pregunta.replace(/<[^>]+>/g, '')));
+    await page.$$eval('#sit .opt', (b, v) => b.find(x => x.dataset.v === v).click(), it.correcta);
+    ok((await txt('#sit [data-r=f]')).startsWith('✓'), 'situación M3: ' + it.correcta);
+    await new Promise(r => setTimeout(r, 1700));
+  }
+  await shot('m3-sit');
+
+  await tab('speak'); ok((await page.$$('#speak .dial .ln')).length === 28, 'speaking M3: 28 líneas de diálogo'); await shot('m3-speak');
+  await tab('gram'); ok((await page.$$('#gram .card')).length === 7, 'chuleta M3: 7 tarjetas'); await shot('m3-chuleta');
+  await tab('progreso');
+  const stored3 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aleman.progreso.v1')).items).filter(x => x.startsWith('m3.')));
+  ok(['m3.verb.', 'm3.frase.', 'm3.wann.', 'm3.uhr.', 'm3.sit.', 'm3.voc.'].every(p => stored3.some(x => x.startsWith(p))), 'M3 progreso guarda ids m3.*: ' + stored3.length);
+  await shot('m3-progreso');
 
   // recarga sin #: pantalla de inicio (selector de idioma) y luego inglés
   await page.goto(url); await new Promise(r => setTimeout(r, 100));
