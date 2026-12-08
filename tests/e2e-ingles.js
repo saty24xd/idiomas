@@ -11,13 +11,13 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   console.log('INICIO');
   ok(await page.$eval('body', b => b.classList.contains('en-inicio')), 'sin # en la URL: abre en la pantalla de inicio');
   ok((await page.$$eval('#inicio .idioma', b => b.map(x => x.dataset.i))).join() === 'de,en', 'selector: alemán e inglés');
-  ok(/Seguir: Modul 2/.test(await txt('#inicio .idioma[data-i=de] .cont')), 'alemán: «Seguir» apunta al último módulo usado');
+  ok(/Seguir: Modul 3/.test(await txt('#inicio .idioma[data-i=de] .cont')), 'alemán: «Seguir» apunta al último módulo usado');
   ok(/dominados/.test(await txt('#inicio .idioma[data-i=de] .st')), 'alemán: muestra su progreso: ' + await txt('#inicio .idioma[data-i=de] .st'));
   ok(/Not started/.test(await txt('#inicio .idioma[data-i=en] .st')) && /Continue: Phrasal verbs/.test(await txt('#inicio .idioma[data-i=en] .cont')), 'inglés: sin empezar, empieza por Phrasal verbs');
   ok(await page.$eval('#nav', e => getComputedStyle(e).display === 'none'), 'inicio: sin pestañas a la vista');
   await shot('inicio');
   await click('#inicio .idioma[data-i=de]');
-  ok((await txt('#h1')).includes('4–6') && /Idiomas/.test(await txt('#cambiar')), 'entra al último módulo de alemán, con botón «Idiomas»');
+  ok((await txt('#h1')).includes('7–9') && /Idiomas/.test(await txt('#cambiar')), 'entra al último módulo de alemán, con botón «Idiomas»');
   ok(await page.evaluate(() => document.documentElement.lang) === 'es', 'alemán: interfaz en español');
   await click('#cambiar');
   ok(await page.$eval('body', b => b.classList.contains('en-inicio')), 'botón Idiomas → vuelve al inicio');
