@@ -278,6 +278,9 @@ MODULOS['modul-02'] = {
   // alt: otras frases válidas con LAS MISMAS palabras. tip: se muestra al corregir.
   frases: [ { id: 'm2.frase.…', es: 'Tengo una cita.', de: 'Ich habe einen Termin.', foco: 'akkusativ', tip: '…' } ],
 
+  // lit (opcional, en CUALQUIER ítem: vocabulario, frases, opciones, rescate): cómo lo arma el alemán,
+  // calcado en español (+ puente EN si ayuda). Ej.: es '¿Cuál es tu correo?' → lit '«¿<b>Cómo</b> es tu correo?»'.
+  // Se ve junto al español (flashcards, constructor, rescate) y en opciones tras responder. Ver regla 9.
   // Opción múltiple: cualquier lista con {id, pregunta, sub?, correcta, distractores, tip?}.
   // El nombre de la lista es libre (jaNeinDoch, duSie, situaciones…) y se elige en la pestaña con fuente:.
   situaciones: [ { id: 'm2.sit.…', pregunta: 'Terminas una llamada formal.', correcta: 'Auf Wiederhören!',
@@ -407,6 +410,13 @@ Construye uno solo cuando el módulo lo pida. No construyas a futuro.
 8. **Marca las trampas.** Cada módulo tiene 3–4 errores que casi todos cometen
    (en el Modul 1: `arbeitest`, `heißt`, `sprichst`). Dales su propio bloque
    destacado y su propio filtro en el drill.
+9. **Reprogramar: pensar como un alemán, no traducir** (pedido del usuario, 2026-12-09).
+   El español natural engaña («¿Cuál es tu correo?» → él decía *Welche ist…*, es **Wie ist…?**).
+   Todo ítem cuya estructura alemana difiera del español lleva `lit`: el calco literal
+   («¿Cómo es tu correo?», «Soy 24 años viejo», «Tengo ningún tiempo», «Me hace daño»),
+   y el inglés como puente cuando se parece más al alemán (*I can dance* = *Ich kann tanzen*,
+   *quarter past*, *made out of*). Al añadir contenido nuevo, ponle `lit` desde el principio.
+   M3 tiene además la pestaña **W-Fragen** (lista `wfragen`, repasa M1–M3).
 
 ## Diseño
 

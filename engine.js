@@ -18,7 +18,7 @@ var Motor = (function () {
       todas: 'Todas', misFallos: '★ Mis fallos', infoTarjeta: '{0} · tarjeta {1} de {2} · sentido: {3}',
       sentido0: 'español → {L}', sentido1: '{L} → español', correctasDe: '{0} de {1} correctas', racha: ' · racha {0} 🔥',
       correcto: '✓ Correcto', era: '✗ Era <b>{0}</b>', es: '✗ Es <b>{0}</b>', siguiente: 'Siguiente →', comprobar: 'Comprobar', borrar: 'Borrar',
-      correctoDos: '✗ Correcto: <b>{0}</b>', tuPusiste: 'Tú pusiste: {0}', niIdea: 'Ni idea', revelar: 'Ver respuesta', loDije: 'Me salió', casi: 'No me salió',
+      lit: '🇩🇪 se piensa:', correctoDos: '✗ Correcto: <b>{0}</b>', tuPusiste: 'Tú pusiste: {0}', niIdea: 'Ni idea', revelar: 'Ver respuesta', loDije: 'Me salió', casi: 'No me salió',
       producirSub: 'Dilo en voz alta (o piénsalo) y luego mira la respuesta.', tambien: 'También vale: ',
       fichaTit: 'Tu ficha personal — memorízala', dialogoTit: 'Guion del diálogo en pareja', leerTodo: 'Leer todo', ensayoA: 'Ensayo: soy A', ensayoB: 'Ensayo: soy B',
       ensayoNota: 'Tus líneas están tapadas: dila en voz alta y luego tócala para comprobar.', rescateTit: 'Frases de rescate — apréndetelas de memoria',
@@ -44,7 +44,7 @@ var Motor = (function () {
       todas: 'All', misFallos: '★ My misses', infoTarjeta: '{0} · card {1} of {2} · {3}',
       sentido0: 'meaning → expression', sentido1: 'expression → meaning', correctasDe: '{0} of {1} right', racha: ' · streak {0} 🔥',
       correcto: '✓ Spot on', era: '✗ It was <b>{0}</b>', es: '✗ It’s <b>{0}</b>', siguiente: 'Next →', comprobar: 'Check', borrar: 'Clear',
-      correctoDos: '✗ Answer: <b>{0}</b>', tuPusiste: 'You wrote: {0}', niIdea: 'No idea', revelar: 'Reveal', loDije: 'Nailed it', casi: 'Not quite',
+      lit: 'literally:', correctoDos: '✗ Answer: <b>{0}</b>', tuPusiste: 'You wrote: {0}', niIdea: 'No idea', revelar: 'Reveal', loDije: 'Nailed it', casi: 'Not quite',
       producirSub: 'Say it out loud (or in your head), then reveal.', tambien: 'Also fine: ',
       fichaTit: 'Your lines', dialogoTit: 'Dialogues', leerTodo: 'Read all', ensayoA: 'Rehearse: I’m A', ensayoB: 'Rehearse: I’m B',
       ensayoNota: 'Your lines are blurred: say them out loud, then tap to check.', rescateTit: 'Fillers & lifesavers',
@@ -211,6 +211,8 @@ var Motor = (function () {
   var USO = { everyday: 'everyday', casual: 'casual', crude: 'crude ⚠', dated: 'dated / cliché', regional: 'regional', formal: 'formal', work: 'workplace', slangy: 'slangy' };
   function obj(c) { return c.de != null ? c.de : c.t; }
   function sig(c) { return c.es != null ? c.es : c.def; }
+  /* lit: calco de la lógica del alemán (¿Cuál es tu correo? → «¿CÓMO es tu correo?»). Opcional en cualquier ítem. */
+  function litH(c) { return c && c.lit ? '<div class="lit">' + tx('lit') + ' ' + c.lit + '</div>' : ''; }
   function tagUso(c) { return c.uso ? '<span class="tag tag-' + c.uso + '">' + (USO[c.uso] || c.uso) + '</span>' : ''; }
   DRILLS.flashcards = function (el, cfg, mod) {
     var V = mod[cfg.fuente || 'vocabulario'], cats = Object.keys(V);
@@ -257,7 +259,7 @@ var Motor = (function () {
       var c = list[i];
       /* Con equivalente americano (us): la palabra suena australiana y la americana, americana. */
       var deH = colorize(obj(c)) + say(obj(c), c.us ? 'au' : '');
-      var sigH = '<span class="def">' + sig(c) + '</span>' + (c.us && c.us === c.def ? say(c.us, 'us') : '');
+      var sigH = '<span class="def">' + sig(c) + '</span>' + (c.us && c.us === c.def ? say(c.us, 'us') : '') + litH(c);
       var front = dir === 0 ? sigH : deH, back = dir === 0 ? deH : sigH;
       card.onclick = function (e) { if (e.target.closest('.say')) return; flip = !flip; show(); };
       card.innerHTML = (c.img ? '<img class="fcimg" src="' + esc(c.img) + '" alt="" onerror="this.remove()">' : '') +
@@ -359,7 +361,7 @@ var Motor = (function () {
     var items = mod[cfg.fuente || 'frases'].filter(function (x) { return !cfg.foco || x.foco === cfg.foco; });
     var mazo = Mazo(items, function (x) { return x.id; });
     el.innerHTML = '<div class="promptsub" data-r="es" style="font-size:15px;color:var(--ink);font-weight:600"></div>' +
-      '<div class="slot" data-r="slot"></div><div class="pool" data-r="pool"></div><div class="fb" data-r="f"></div>' +
+      '<div data-r="lit"></div><div class="slot" data-r="slot"></div><div class="pool" data-r="pool"></div><div class="fb" data-r="f"></div>' +
       '<div class="row"><button class="b" data-r="clr">' + tx('borrar') + '</button><button class="b p" data-r="btn">' + tx('comprobar') + '</button></div>' +
       '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
     var cur = null, words = [], sel = [], state = 0, punct = '', marcar = Marcador(q(el, 'sc'));
@@ -369,6 +371,7 @@ var Motor = (function () {
       var m = cur.de.match(/[.?!]$/); punct = m ? m[0] : '';
       words = (punct ? cur.de.slice(0, -1) : cur.de).split(' ');
       q(el, 'es').textContent = cur.es;
+      q(el, 'lit').innerHTML = litH(cur);
       var orden = words.map(function (w, i) { return i; }), mix = orden;
       for (var k = 0; k < 6 && words.length > 1; k++) { mix = shuffle(orden); if (mix.map(function (i) { return words[i]; }).join(' ') !== words.join(' ')) break; }
       pool.innerHTML = mix.map(function (i) { return '<button class="w" data-i="' + i + '">' + esc(words[i]) + '</button>'; }).join('');
@@ -447,7 +450,7 @@ var Motor = (function () {
       f.className = 'fb ' + (good ? 'ok' : 'bad');
       var tip = cur.tip || cfg.tip;
       f.innerHTML = (good ? tx('correcto') : (cfg.malTexto || tx('era', cur.correcta))) +
-        (cfg.decirRespuesta ? say(cur.correcta) : '') + (tip ? '<small>' + tip + '</small>' : '');
+        (cfg.decirRespuesta ? say(cur.correcta) : '') + (tip ? '<small>' + tip + '</small>' : '') + litH(cur);
       if (good) timer = avanzar(true, cfg.espera, nuevo); else nx.style.display = '';
     }
     nx.querySelector('button').onclick = nuevo;
@@ -923,7 +926,7 @@ var Motor = (function () {
     if (S.rescate) {
       h += '<div class="card"><h3 style="margin-top:0">' + (S.rescateTitulo || tx('rescateTit')) + '</h3>' +
         (S.rescateNota ? '<p class="note" style="margin-bottom:8px">' + S.rescateNota + '</p>' : '') +
-        '<table>' + S.rescate.map(function (r) { var t = r.de != null ? r.de : r.t, d = r.es != null ? r.es : r.def; return '<tr><td><b>' + t + '</b>' + say(t) + '</td><td class="pr">' + d + '</td></tr>'; }).join('') + '</table></div>';
+        '<table>' + S.rescate.map(function (r) { var t = r.de != null ? r.de : r.t, d = r.es != null ? r.es : r.def; return '<tr><td><b>' + t + '</b>' + say(t) + '</td><td class="pr">' + d + litH(r) + '</td></tr>'; }).join('') + '</table></div>';
     }
     if (S.promptIA) {
       h += '<div class="card"><h3 style="margin-top:0">' + tx('iaTit') + '</h3>' +
