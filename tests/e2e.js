@@ -306,7 +306,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   await new Promise(r => setTimeout(r, 80));
   ok((await txt('#h1')) === 'Repaso Alemán A1.1 — Lektionen 7–9', 'título M3');
   const tabs3 = await page.$$eval('nav button', b => b.map(x => x.textContent));
-  ok(tabs3.join('|') === 'Vocabulario|Conjugar|Frases|Hora y Wann?|Artículos|Situaciones|Speaking|Chuleta|📈 Progreso', 'pestañas M3: ' + tabs3.join('|'));
+  ok(tabs3.join('|') === 'Vocabulario|Conjugar|Frases|Hora y Wann?|Artículos|Situaciones|W-Fragen|Speaking|Chuleta|📈 Progreso', 'pestañas M3: ' + tabs3.join('|'));
   const M3 = await page.evaluate(() => MODULOS['modul-03']);
   const chips3 = await page.$$eval('#voc .bar .chip', b => b.map(x => x.textContent));
   ok(chips3.includes('Hobbys') && chips3.includes('Comida y bebida') && chips3.includes('Todas'), 'chips vocab M3: ' + chips3.join(','));
@@ -414,7 +414,32 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   await shot('m3-sit');
 
   await tab('speak'); ok((await page.$$('#speak .dial .ln')).length === 28, 'speaking M3: 28 líneas de diálogo'); await shot('m3-speak');
-  await tab('gram'); ok((await page.$$('#gram .card')).length === 7, 'chuleta M3: 7 tarjetas'); await shot('m3-chuleta');
+  // W-Fragen: elegir la palabra W; al acertar sale «se piensa: …»
+  await tab('wfrag');
+  for (let k = 0; k < 6; k++) {
+    const p = await page.$eval('#wfrag .prompt', e => e.innerHTML);
+    const it = M3.wfragen.find(x => x.pregunta === p);
+    ok(!!it, 'wfragen pregunta reconocida: ' + p.slice(0, 40));
+    const bs = await page.$$('#wfrag .opt');
+    let hit = null; for (const b of bs) if ((await b.evaluate(e => e.dataset.v)) === it.correcta) hit = b;
+    await hit.click(); await new Promise(r => setTimeout(r, 60));
+    ok((await page.$eval('#wfrag .fb', e => e.className)).includes('ok') && !!(await page.$('#wfrag .fb .lit')), 'wfragen ' + it.correcta + ' + se piensa');
+    await page.keyboard.press('Enter'); await new Promise(r => setTimeout(r, 60));
+  }
+  await shot('m3-wfragen');
+  // Constructor: la línea «se piensa» aparece bajo el español cuando el ítem la tiene
+  await tab('frases');
+  let vistos = 0;
+  for (let k = 0; k < 25 && !vistos; k++) {
+    const es = await page.$eval('#frases .promptsub', e => e.textContent);
+    const it = M3.frases.find(x => x.es === es);
+    const lit = await page.$('#frases .lit');
+    ok(!!lit === !!(it && it.lit), 'lit en constructor coincide con el dato: ' + es);
+    if (lit) { vistos++; await shot('m3-frases-lit'); }
+    else { await page.click('#frases .pool .w'); await page.click('#frases [data-r=btn]'); await page.click('#frases [data-r=btn]'); }
+  }
+  ok(vistos > 0, 'constructor M3 muestra «se piensa»');
+  await tab('gram'); ok((await page.$$('#gram .card')).length === 8, 'chuleta M3: 8 tarjetas'); await shot('m3-chuleta');
   await tab('progreso');
   const stored3 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aleman.progreso.v1')).items).filter(x => x.startsWith('m3.')));
   ok(['m3.verb.', 'm3.frase.', 'm3.wann.', 'm3.uhr.', 'm3.sit.', 'm3.voc.'].every(p => stored3.some(x => x.startsWith(p))), 'M3 progreso guarda ids m3.*: ' + stored3.length);

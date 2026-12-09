@@ -35,11 +35,11 @@ MODULOS['modul-02'] = {
       { id: 'm2.voc.bewerten.nicht-so', de: 'nicht so …', es: 'no tan …', genero: null, ejemplo: 'Der Tisch ist nicht so schön.' },
       { id: 'm2.voc.bewerten.nur', de: 'nur', es: 'solo', genero: null, ejemplo: 'Er kostet nur 19 Euro 99.' },
       { id: 'm2.voc.bewerten.kosten', de: 'kosten', es: 'costar', genero: null, ejemplo: 'Was kostet der Stuhl?', en: 'to cost' },
-      { id: 'm2.voc.bewerten.wie-viel-kostet', de: 'Wie viel kostet …? / Was kostet …?', es: '¿Cuánto cuesta …?', genero: null, ejemplo: 'Wie viel kostet das Sofa?' },
+      { id: 'm2.voc.bewerten.wie-viel-kostet', lit: '«¿<b>Cuánto</b> cuesta…?» o «¿<b>Qué</b> cuesta…?» (las dos valen)', de: 'Wie viel kostet …? / Was kostet …?', es: '¿Cuánto cuesta …?', genero: null, ejemplo: 'Wie viel kostet das Sofa?' },
       { id: 'm2.voc.bewerten.sonderangebot', de: 'das Sonderangebot', es: 'la oferta especial', genero: 'das', plural: 'die Sonderangebote', ejemplo: 'Das ist ein Sonderangebot.' },
-      { id: 'm2.voc.bewerten.finde-auch', de: 'Das finde ich auch.', es: 'Yo también lo creo.', genero: null, ejemplo: 'Das Bild ist schön. — Das finde ich auch.' },
-      { id: 'm2.voc.bewerten.finde-nicht', de: 'Das finde ich nicht.', es: 'Yo no lo creo.', genero: null, ejemplo: 'Das Regal ist schön. — Das finde ich nicht.' },
-      { id: 'm2.voc.bewerten.findest-du', de: 'Findest du? / Finden Sie?', es: '¿Tú crees? / ¿Usted cree?', genero: null, ejemplo: 'Der Schrank ist zu groß. — Findest du?' }
+      { id: 'm2.voc.bewerten.finde-auch', lit: '«Eso <b>encuentro</b> yo también.» (opinar = finden) · EN: I find that too', de: 'Das finde ich auch.', es: 'Yo también lo creo.', genero: null, ejemplo: 'Das Bild ist schön. — Das finde ich auch.' },
+      { id: 'm2.voc.bewerten.finde-nicht', lit: '«Eso encuentro yo <b>no</b>.» (nicht al final)', de: 'Das finde ich nicht.', es: 'Yo no lo creo.', genero: null, ejemplo: 'Das Regal ist schön. — Das finde ich nicht.' },
+      { id: 'm2.voc.bewerten.findest-du', lit: '«¿<b>Encuentras</b> tú?» · EN: You reckon?', de: 'Findest du? / Finden Sie?', es: '¿Tú crees? / ¿Usted cree?', genero: null, ejemplo: 'Der Schrank ist zu groß. — Findest du?' }
     ],
     'Objetos': [
       { id: 'm2.voc.objekte.bleistift', de: 'der Bleistift', es: 'el lápiz', genero: 'der', plural: 'die Bleistifte', ejemplo: 'Der Bleistift ist aus Holz.' },
@@ -73,7 +73,7 @@ MODULOS['modul-02'] = {
       { id: 'm2.voc.material.metall', de: 'das Metall', es: 'el metal', genero: 'das', ejemplo: 'Die Brille ist aus Metall.', en: 'metal' },
       { id: 'm2.voc.material.plastik', de: 'das Plastik', es: 'el plástico', genero: 'das', ejemplo: 'Die Flasche ist aus Plastik.', en: 'plastic' },
       { id: 'm2.voc.material.glas', de: 'das Glas', es: 'el vidrio', genero: 'das', ejemplo: 'Die Flasche ist aus Glas.', en: 'glass' },
-      { id: 'm2.voc.material.aus', de: 'aus … (Material)', es: 'de … (material)', genero: null, ejemplo: 'Es ist aus Plastik.' }
+      { id: 'm2.voc.material.aus', lit: '«<b>fuera de</b> …» · EN: made <b>out of</b> glass', de: 'aus … (Material)', es: 'de … (material)', genero: null, ejemplo: 'Es ist aus Plastik.' }
     ],
     'Oficina y tecnología': [
       { id: 'm2.voc.buero.laptop', de: 'der Laptop', es: 'la laptop', genero: 'der', plural: 'die Laptops', ejemplo: 'Ich habe einen Laptop.', en: 'laptop' },
@@ -92,21 +92,21 @@ MODULOS['modul-02'] = {
       { id: 'm2.voc.buero.tastatur', de: 'die Tastatur', es: 'el teclado', genero: 'die', plural: 'die Tastaturen', ejemplo: 'Die Tastatur ist schwarz.' }
     ],
     'Teléfono y frases': [
-      { id: 'm2.voc.frase.wie-heisst-das', de: 'Wie heißt das auf Deutsch?', es: '¿Cómo se dice eso en alemán?', genero: null, ejemplo: 'Entschuldigung, wie heißt das auf Deutsch?' },
-      { id: 'm2.voc.frase.ich-weiss-nicht', de: 'Ich weiß nicht.', es: 'No sé.', genero: null, ejemplo: 'Wie heißt das auf Deutsch? — Ich weiß nicht.' },
-      { id: 'm2.voc.frase.wie-schreibt-man', de: 'Wie schreibt man …?', es: '¿Cómo se escribe …?', genero: null, ejemplo: 'Wie schreibt man Schirm?' },
+      { id: 'm2.voc.frase.wie-heisst-das', lit: '«¿<b>Cómo se llama</b> eso en alemán?»', de: 'Wie heißt das auf Deutsch?', es: '¿Cómo se dice eso en alemán?', genero: null, ejemplo: 'Entschuldigung, wie heißt das auf Deutsch?' },
+      { id: 'm2.voc.frase.ich-weiss-nicht', lit: '«Yo sé <b>no</b>.» (nicht va detrás del verbo)', de: 'Ich weiß nicht.', es: 'No sé.', genero: null, ejemplo: 'Wie heißt das auf Deutsch? — Ich weiß nicht.' },
+      { id: 'm2.voc.frase.wie-schreibt-man', lit: '«¿Cómo escribe <b>uno</b> …?» (man = uno) · EN: How does one write …?', de: 'Wie schreibt man …?', es: '¿Cómo se escribe …?', genero: null, ejemplo: 'Wie schreibt man Schirm?' },
       { id: 'm2.voc.frase.was-ist-das', de: 'Was ist das?', es: '¿Qué es eso?', genero: null, ejemplo: 'Was ist das? — Das ist ein Feuerzeug.' },
       { id: 'm2.voc.frase.ist-das-ein', de: 'Ist das ein/eine …?', es: '¿Es eso un/una …?', genero: null, ejemplo: 'Ist das eine Kamera? — Nein, das ist keine Kamera.' },
-      { id: 'm2.voc.frase.email-adresse', de: 'Wie ist deine E-Mail-Adresse?', es: '¿Cuál es tu correo electrónico?', genero: null, ejemplo: 'M-A-R-I-A Unterstrich 87 ät gmail Punkt com.' },
+      { id: 'm2.voc.frase.email-adresse', lit: '«¿<b>Cómo</b> es tu correo?» (datos: correo, contraseña… → <b>Wie</b> ist…?)', de: 'Wie ist deine E-Mail-Adresse?', es: '¿Cuál es tu correo electrónico?', genero: null, ejemplo: 'M-A-R-I-A Unterstrich 87 ät gmail Punkt com.' },
       { id: 'm2.voc.frase.unterstrich', de: 'Unterstrich · Punkt · ät', es: '_ guion bajo · . punto · @ arroba', genero: null, ejemplo: 'maria_87@gmail.com' },
       { id: 'm2.voc.frase.danke', de: 'Dankeschön. / Vielen Dank.', es: 'Muchas gracias.', genero: null, ejemplo: 'Vielen Dank! — Bitteschön.' },
-      { id: 'm2.voc.frase.bitte', de: 'Bitteschön. / Sehr gern. / Kein Problem.', es: 'De nada. / Con gusto. / No hay problema.', genero: null, ejemplo: 'Danke! — Kein Problem.' },
+      { id: 'm2.voc.frase.bitte', lit: '«Por favor-bonito» · «Muy con gusto» · «<b>Ningún</b> problema» (EN: no problem)', de: 'Bitteschön. / Sehr gern. / Kein Problem.', es: 'De nada. / Con gusto. / No hay problema.', genero: null, ejemplo: 'Danke! — Kein Problem.' },
       { id: 'm2.voc.frase.einen-moment', de: 'Einen Moment bitte.', es: 'Un momento, por favor.', genero: null, ejemplo: 'Einen Moment bitte. Herr Klein ist leider nicht da.' },
-      { id: 'm2.voc.frase.was-kann-ich-tun', de: 'Was kann ich für Sie tun?', es: '¿En qué puedo ayudarle?', genero: null, ejemplo: 'Guten Tag, Frau Weber. Was kann ich für Sie tun?' },
-      { id: 'm2.voc.frase.ist-da', de: 'Ist Herr / Frau … da?', es: '¿Está el señor / la señora …?', genero: null, ejemplo: 'Guten Tag! Ist Frau Weber da?' },
-      { id: 'm2.voc.frase.leider-nicht-da', de: '… ist leider nicht da.', es: 'Lamentablemente … no está.', genero: null, ejemplo: 'Herr Klein ist leider nicht da.' },
-      { id: 'm2.voc.frase.hier-ist', de: 'Hier ist … / Mein Name ist …', es: 'Habla … / Mi nombre es … (al teléfono)', genero: null, ejemplo: 'Hallo, hier ist Sebastián.' },
-      { id: 'm2.voc.frase.auf-wiederhoeren', de: 'Auf Wiederhören!', es: 'Adiós (¡solo por teléfono!)', genero: null, ejemplo: 'Vielen Dank. Auf Wiederhören!' }
+      { id: 'm2.voc.frase.was-kann-ich-tun', lit: '«¿<b>Qué</b> puedo hacer por usted?»', de: 'Was kann ich für Sie tun?', es: '¿En qué puedo ayudarle?', genero: null, ejemplo: 'Guten Tag, Frau Weber. Was kann ich für Sie tun?' },
+      { id: 'm2.voc.frase.ist-da', lit: '«¿Está el señor … <b>ahí</b>?» (da al final) · EN: Is Mr … there?', de: 'Ist Herr / Frau … da?', es: '¿Está el señor / la señora …?', genero: null, ejemplo: 'Guten Tag! Ist Frau Weber da?' },
+      { id: 'm2.voc.frase.leider-nicht-da', lit: '«… está lamentablemente <b>no ahí</b>.»', de: '… ist leider nicht da.', es: 'Lamentablemente … no está.', genero: null, ejemplo: 'Herr Klein ist leider nicht da.' },
+      { id: 'm2.voc.frase.hier-ist', lit: '«Aquí <b>es</b> …» · EN: It\'s … / This is … (al teléfono)', de: 'Hier ist … / Mein Name ist …', es: 'Habla … / Mi nombre es … (al teléfono)', genero: null, ejemplo: 'Hallo, hier ist Sebastián.' },
+      { id: 'm2.voc.frase.auf-wiederhoeren', lit: '«¡Hasta volver a <b>oírnos</b>!» (Wieder-sehen = vernos)', de: 'Auf Wiederhören!', es: 'Adiós (¡solo por teléfono!)', genero: null, ejemplo: 'Vielen Dank. Auf Wiederhören!' }
     ]
   },
 
@@ -125,30 +125,30 @@ MODULOS['modul-02'] = {
   /* ---------- Constructor de frases ---------- */
   frases: [
     { id: 'm2.frase.wie-viel-kostet-der-stuhl', es: '¿Cuánto cuesta la silla?', de: 'Wie viel kostet der Stuhl?', foco: 'preise' },
-    { id: 'm2.frase.was-kostet-das-sofa', es: '¿Cuánto cuesta el sofá?', de: 'Was kostet das Sofa?', foco: 'preise' },
-    { id: 'm2.frase.er-kostet-nur', es: '(La silla) cuesta solo 19,99 €.', de: 'Er kostet nur 19 Euro 99.', foco: 'preise', tip: 'der Stuhl → er. El pronombre sigue al artículo.' },
-    { id: 'm2.frase.sonderangebot', es: 'Es una oferta especial.', de: 'Das ist ein Sonderangebot.', foco: 'preise' },
+    { id: 'm2.frase.was-kostet-das-sofa', lit: '«¿<b>Qué</b> cuesta el sofá?» (Was kostet = Wie viel kostet)', es: '¿Cuánto cuesta el sofá?', de: 'Was kostet das Sofa?', foco: 'preise' },
+    { id: 'm2.frase.er-kostet-nur', lit: '«<b>Él</b> cuesta solo 19,99 €» (der Stuhl → <b>er</b>: las cosas son él/ella/ello)', es: '(La silla) cuesta solo 19,99 €.', de: 'Er kostet nur 19 Euro 99.', foco: 'preise', tip: 'der Stuhl → er. El pronombre sigue al artículo.' },
+    { id: 'm2.frase.sonderangebot', lit: '«<b>Eso</b> es una oferta especial.»', es: 'Es una oferta especial.', de: 'Das ist ein Sonderangebot.', foco: 'preise' },
     { id: 'm2.frase.stuhl-wirklich-schoen', es: 'La silla es realmente bonita.', de: 'Der Stuhl ist wirklich schön.', foco: 'bewerten' },
     { id: 'm2.frase.schrank-zu-gross', es: 'El armario es demasiado grande.', de: 'Der Schrank ist zu groß.', foco: 'bewerten', tip: 'zu = demasiado (algo negativo). sehr = muy.' },
-    { id: 'm2.frase.ich-finde-zimmer-schoen', es: 'Creo que la habitación es bonita.', de: 'Ich finde, das Zimmer ist schön.', foco: 'bewerten' },
-    { id: 'm2.frase.das-finde-ich-auch', es: 'Yo también lo creo.', de: 'Das finde ich auch.', foco: 'bewerten', tip: 'El verbo va 2.º: Das (1) finde (2) ich auch.' },
-    { id: 'm2.frase.das-finde-ich-nicht', es: 'Yo no lo creo.', de: 'Das finde ich nicht.', foco: 'bewerten' },
-    { id: 'm2.frase.wie-heisst-das-auf-deutsch', es: '¿Cómo se dice eso en alemán?', de: 'Wie heißt das auf Deutsch?', foco: 'woerter' },
-    { id: 'm2.frase.wie-schreibt-man-schirm', es: '¿Cómo se escribe «Schirm»?', de: 'Wie schreibt man Schirm?', foco: 'woerter' },
+    { id: 'm2.frase.ich-finde-zimmer-schoen', lit: '«<b>Encuentro</b>, la habitación es bonita.» (opinar = finden, sin «que»)', es: 'Creo que la habitación es bonita.', de: 'Ich finde, das Zimmer ist schön.', foco: 'bewerten' },
+    { id: 'm2.frase.das-finde-ich-auch', lit: '«Eso <b>encuentro</b> yo también.» · EN: I find that too', es: 'Yo también lo creo.', de: 'Das finde ich auch.', foco: 'bewerten', tip: 'El verbo va 2.º: Das (1) finde (2) ich auch.' },
+    { id: 'm2.frase.das-finde-ich-nicht', lit: '«Eso encuentro yo <b>no</b>.»', es: 'Yo no lo creo.', de: 'Das finde ich nicht.', foco: 'bewerten' },
+    { id: 'm2.frase.wie-heisst-das-auf-deutsch', lit: '«¿<b>Cómo se llama</b> eso en alemán?»', es: '¿Cómo se dice eso en alemán?', de: 'Wie heißt das auf Deutsch?', foco: 'woerter' },
+    { id: 'm2.frase.wie-schreibt-man-schirm', lit: '«¿Cómo escribe <b>uno</b> «Schirm»?» (man = uno)', es: '¿Cómo se escribe «Schirm»?', de: 'Wie schreibt man Schirm?', foco: 'woerter' },
     { id: 'm2.frase.ist-das-ein-schluessel', es: '¿Es eso una llave?', de: 'Ist das ein Schlüssel?', foco: 'woerter' },
-    { id: 'm2.frase.keine-kamera', es: 'No, no es una cámara.', de: 'Nein, das ist keine Kamera.', foco: 'woerter', tip: 'Con sustantivo se niega con kein/keine, no con nicht.' },
-    { id: 'm2.frase.flasche-aus-glas', es: 'La botella es de vidrio.', de: 'Die Flasche ist aus Glas.', foco: 'material', tip: 'Material = aus (no von).' },
-    { id: 'm2.frase.siehst-du-die-lampe', es: '¿Ves la lámpara?', de: 'Siehst du die Lampe?', foco: 'akkusativ' },
+    { id: 'm2.frase.keine-kamera', lit: '«No, eso es <b>ninguna</b> cámara.» (no es un/una → <b>kein/keine</b>)', es: 'No, no es una cámara.', de: 'Nein, das ist keine Kamera.', foco: 'woerter', tip: 'Con sustantivo se niega con kein/keine, no con nicht.' },
+    { id: 'm2.frase.flasche-aus-glas', lit: '«La botella es <b>fuera de</b> vidrio.» · EN: made out of glass', es: 'La botella es de vidrio.', de: 'Die Flasche ist aus Glas.', foco: 'material', tip: 'Material = aus (no von).' },
+    { id: 'm2.frase.siehst-du-die-lampe', lit: '«¿<b>Ves tú</b> la lámpara?» (verbo 1.º + pronombre)', es: '¿Ves la lámpara?', de: 'Siehst du die Lampe?', foco: 'akkusativ' },
     { id: 'm2.frase.er-sieht-ein-bild', es: 'Él ve un cuadro.', de: 'Er sieht ein Bild.', foco: 'akkusativ' },
     { id: 'm2.frase.ich-habe-einen-termin', es: 'Tengo una cita.', de: 'Ich habe einen Termin.', foco: 'akkusativ', tip: 'der Termin → Akkusativ: einen Termin.' },
-    { id: 'm2.frase.keinen-drucker', es: 'No tengo impresora.', de: 'Ich habe keinen Drucker.', foco: 'akkusativ', tip: 'der Drucker → Akkusativ negativo: keinen.' },
-    { id: 'm2.frase.das-sind-termine', es: 'Son citas.', de: 'Das sind Termine.', foco: 'plural', tip: 'Plural indefinido: sin artículo.' },
+    { id: 'm2.frase.keinen-drucker', lit: '«Tengo <b>ninguna</b> impresora.» (no tengo un X → habe <b>kein</b> X) · EN: I\'ve got no printer', es: 'No tengo impresora.', de: 'Ich habe keinen Drucker.', foco: 'akkusativ', tip: 'der Drucker → Akkusativ negativo: keinen.' },
+    { id: 'm2.frase.das-sind-termine', lit: '«<b>Eso son</b> citas.»', es: 'Son citas.', de: 'Das sind Termine.', foco: 'plural', tip: 'Plural indefinido: sin artículo.' },
     { id: 'm2.frase.ich-packe-laptop', es: 'Meto una laptop en mi cartera.', de: 'Ich packe einen Laptop in meine Tasche.', foco: 'akkusativ' },
-    { id: 'm2.frase.email-adresse', es: '¿Cuál es tu correo electrónico?', de: 'Wie ist deine E-Mail-Adresse?', foco: 'telefon' },
+    { id: 'm2.frase.email-adresse', lit: '«¿<b>Cómo</b> es tu correo?» (datos: correo, contraseña… → <b>Wie</b> ist…?)', es: '¿Cuál es tu correo electrónico?', de: 'Wie ist deine E-Mail-Adresse?', foco: 'telefon' },
     { id: 'm2.frase.einen-moment-bitte', es: 'Un momento, por favor.', de: 'Einen Moment bitte.', foco: 'telefon' },
-    { id: 'm2.frase.ist-frau-weber-da', es: '¿Está la señora Weber?', de: 'Ist Frau Weber da?', foco: 'telefon' },
-    { id: 'm2.frase.was-kann-ich-fuer-sie-tun', es: '¿En qué puedo ayudarle?', de: 'Was kann ich für Sie tun?', foco: 'telefon' },
-    { id: 'm2.frase.leider-nicht-da', es: 'El señor Klein lamentablemente no está.', de: 'Herr Klein ist leider nicht da.', foco: 'telefon' }
+    { id: 'm2.frase.ist-frau-weber-da', lit: '«¿Está la señora Weber <b>ahí</b>?» (da al final)', es: '¿Está la señora Weber?', de: 'Ist Frau Weber da?', foco: 'telefon' },
+    { id: 'm2.frase.was-kann-ich-fuer-sie-tun', lit: '«¿<b>Qué</b> puedo hacer por usted?»', es: '¿En qué puedo ayudarle?', de: 'Was kann ich für Sie tun?', foco: 'telefon' },
+    { id: 'm2.frase.leider-nicht-da', lit: '«El señor Klein está lamentablemente <b>no ahí</b>.»', es: 'El señor Klein lamentablemente no está.', de: 'Herr Klein ist leider nicht da.', foco: 'telefon' }
   ],
 
   /* ---------- Opción múltiple: situaciones ---------- */
@@ -228,13 +228,13 @@ MODULOS['modul-02'] = {
     ],
     rescateNota: 'Si te quedas en blanco, estas te salvan y además <b>suman puntos</b>.',
     rescate: [
-      { de: 'Wie bitte? / Noch einmal, bitte.', es: '¿Cómo? / Otra vez, por favor.' },
-      { de: 'Entschuldigung, wie heißt das auf Deutsch?', es: 'Perdón, ¿cómo se dice eso en alemán?' },
-      { de: 'Ich weiß nicht.', es: 'No sé.' },
-      { de: 'Wie schreibt man das?', es: '¿Cómo se escribe?' },
+      { de: 'Wie bitte? / Noch einmal, bitte.', lit: '«¿Cómo, por favor? / <b>Todavía una vez</b>, por favor.» · EN: once more', es: '¿Cómo? / Otra vez, por favor.' },
+      { de: 'Entschuldigung, wie heißt das auf Deutsch?', lit: '«Perdón, ¿<b>cómo se llama</b> eso en alemán?»', es: 'Perdón, ¿cómo se dice eso en alemán?' },
+      { de: 'Ich weiß nicht.', lit: '«Yo sé <b>no</b>.»', es: 'No sé.' },
+      { de: 'Wie schreibt man das?', lit: '«¿Cómo escribe <b>uno</b> eso?» (man = uno)', es: '¿Cómo se escribe?' },
       { de: 'Einen Moment bitte.', es: 'Un momento, por favor.' },
-      { de: 'Vielen Dank! — Bitteschön. / Kein Problem.', es: '¡Muchas gracias! — De nada. / No hay problema.' },
-      { de: 'Findest du? / Finden Sie?', es: '¿Tú crees? / ¿Usted cree?' }
+      { de: 'Vielen Dank! — Bitteschön. / Kein Problem.', lit: '«¡Muchas gracias! — Por favor-bonito. / <b>Ningún</b> problema.»', es: '¡Muchas gracias! — De nada. / No hay problema.' },
+      { de: 'Findest du? / Finden Sie?', lit: '«¿<b>Encuentras</b> tú?» · EN: You reckon?', es: '¿Tú crees? / ¿Usted cree?' }
     ],
     promptIA: 'Eres mi profesor de alemán. Estoy en nivel A1.1 (Momente A1.1, Lektionen 4-6). Mañana tengo un examen.\n\nTemas permitidos SOLO: muebles (Bett, Bild, Stuhl, Lampe, Sessel, Sofa, Tisch, Schrank, Teppich, Regal, Zimmer), precios y opinar (Wie viel kostet...? zu teuer, sehr schön, Das finde ich auch/nicht, Findest du?), objetos (Bleistift, Brille, Buch, Kamera, Flasche, Kette, Kugelschreiber, Schlüssel, Tasche, Uhr, Handy, Feuerzeug, Geldbeutel, Taschentuch, Schirm), colores y materiales (aus Holz/Papier/Metall/Plastik/Glas), oficina y tecnología (Laptop, E-Mail, Nachricht, Passwort, Termin, Drucker, Maus, Computer, Stift, Kalender, Bildschirm, Tablet, Visitenkarte, Tastatur), preguntar palabras (Wie heißt das auf Deutsch? Wie schreibt man...?), dictar un e-mail, llamadas de teléfono (Ist Herr ... da? Einen Moment bitte. Auf Wiederhören), números hasta 1.000.000 y precios.\n\nGramática: artículo definido, indefinido y negativo (der/ein/kein) en Nominativ y Akkusativ, plural de los sustantivos, pronombres er/es/sie, verbo sehen (du siehst, er sieht).\n\nNO uses nada fuera de ese nivel: nada de Perfekt, nada de Dativ, nada de modales.\n\nHaz esto: hazme una pregunta a la vez y espera mi respuesta. Muchas preguntas deben obligarme a usar el Akkusativ (Was hast du in deiner Tasche? Hast du einen Drucker?) y el plural. Corrige cada error mío inmediatamente, explícame el porqué en español en una línea (sobre todo el artículo: caso y género), y sigue. De vez en cuando haz un roleplay corto: tienda de muebles o llamada de teléfono. Empieza ya.'
   },
