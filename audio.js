@@ -37,10 +37,22 @@ var Voz = (function () {
     return c;
   }
 
+  /* Calidad de la voz: 2 premium, 1 enhanced, 0 básica. Mira el nombre Y el voiceURI: en Safari
+     del iPhone las dos versiones pueden llamarse igual («Evan») y solo el URI las distingue
+     (com.apple.voice.compact.en-US.Evan = robótica / com.apple.voice.enhanced.en-US.Evan = buena). */
+  function calidad(v) {
+    var s = (v.name || '') + ' ' + (v.voiceURI || '');
+    return /premium/i.test(s) ? 2 : /enhanced|erweitert|verbessert|mejorad/i.test(s) ? 1 : 0;
+  }
+  function etiqueta(v) {
+    var n = v.name || '', q = calidad(v);
+    return n + (q && !/\(/.test(n) ? (q === 2 ? ' (Premium)' : ' (Enhanced)') : '');
+  }
+
   function puntos(v, c) {
-    var n = v.name || '', p = 0;
-    if (/premium/i.test(n)) p += 40;
-    else if (/enhanced|erweitert|verbessert|mejorad/i.test(n)) p += 30;
+    var n = v.name || '', p = 0, q = calidad(v);
+    if (q === 2) p += 40;
+    else if (q === 1) p += 30;
     if (c.preferida && c.preferida.test(v.lang)) p += 50;
     else if (c.cercana && c.cercana.test(v.lang)) p += 15;
     if (c.favorita && c.favorita.test(n)) p += 25;
@@ -152,12 +164,12 @@ var Voz = (function () {
       var c = conf(), vs = candidatas;
       if (idi.acentos) { var suyas = vs.filter(function (v) { return c.preferida.test(v.lang); }); if (suyas.length) vs = suyas; }
       return vs.map(function (v) {
-        return { id: v.voiceURI || v.name, nombre: v.name + (v.lang ? ' · ' + v.lang : ''), preferida: !!(c.preferida && c.preferida.test(v.lang)) };
+        return { id: v.voiceURI || v.name, nombre: etiqueta(v) + (v.lang ? ' · ' + v.lang : ''), preferida: !!(c.preferida && c.preferida.test(v.lang)) };
       });
     },
     /* id de la voz en uso ('' si es la automática, SISTEMA si es la del sistema). */
     get elegida() { return leerLS(conf().claveVoz) || ''; },
-    get actual() { return voz ? voz.name : ''; },
+    get actual() { return voz ? etiqueta(voz) : ''; },
     get actualLang() { return voz ? voz.lang : ''; },
     fijar: function (id) { escribirLS(conf().claveVoz, id); elegir(); },
     alCambiar: function (f) { avisar.push(f); }
