@@ -80,6 +80,27 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   const de = await p.evaluate(() => window.__dichos.slice(-1)[0]);
   console.log('alemán → dijo:', JSON.stringify(de), de.voz === 'Anna' && de.lang === 'de-DE' ? 'OK' : 'MAL');
   console.log('sin selector de acento en alemán:', await p.$eval('#acento', e => e.children.length === 0 && getComputedStyle(e).display === 'none') ? 'OK' : 'MAL');
+  // iPhone: las dos versiones de Evan se llaman igual; solo el voiceURI dice cuál es la buena
+  const p3 = await b.newPage();
+  p3.on('pageerror', e => errs.push(e.message));
+  await p3.evaluateOnNewDocument(() => {
+    window.__dichos = [];
+    const voces = [
+      { lang: 'en-AU', name: 'Lee', voiceURI: 'com.apple.voice.enhanced.en-AU.Lee', localService: true },
+      { lang: 'en-US', name: 'Evan', voiceURI: 'com.apple.voice.compact.en-US.Evan', localService: true },
+      { lang: 'en-US', name: 'Evan', voiceURI: 'com.apple.voice.enhanced.en-US.Evan', localService: true },
+      { lang: 'en-US', name: 'Samantha', voiceURI: 'com.apple.voice.compact.en-US.Samantha', localService: true }];
+    const ss = { getVoices: () => voces, cancel() {}, speak(u) { window.__dichos.push({ t: u.text, lang: u.lang, uri: u.voice && u.voice.voiceURI }); }, addEventListener() {} };
+    Object.defineProperty(window, 'speechSynthesis', { value: ss });
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  });
+  await p3.goto(url + '#en-01-phrasal/cards'); await p3.reload(); await new Promise(r => setTimeout(r, 400));
+  await p3.click('#cards .fc .say');
+  const ios = await p3.evaluate(() => window.__dichos.slice(-1)[0]);
+  console.log((ios.uri === 'com.apple.voice.enhanced.en-US.Evan' ? 'OK  ' : 'MAL ') + 'iPhone: elige Evan ENHANCED aunque se llamen igual: ' + JSON.stringify(ios));
+  await p3.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
+  const opts3 = await p3.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
+  console.log((/Evan \(Enhanced\) · en-US/.test(opts3) && /Evan · en-US/.test(opts3) ? 'OK  ' : 'MAL ') + 'iPhone: el selector distingue las dos: ' + opts3);
   console.log('errores:', errs);
   await b.close();
 })();
