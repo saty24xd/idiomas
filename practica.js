@@ -630,7 +630,7 @@
     var clave = IDI(), I = Indice.de(clave);
     var todos = I.orden.filter(function (id) { return I.idx[id].tipo === 'dict'; });
     var mods = {}; todos.forEach(function (id) { var e = I.idx[id]; var k = e.historia ? '__hist' : e.mod; (mods[k] = mods[k] || []).push(id); });
-    var chips = [['__todas', tx('dictTodas')]].concat(Object.keys(mods).filter(function (k) { return k !== '__hist'; }).sort().map(function (k) { return [k, MODULOS[k].nombreCorto.replace(/ ·.*/, '')]; }));
+    var chips = [['__todas', tx('dictTodas')]].concat(Object.keys(mods).filter(function (k) { return k !== '__hist'; }).sort().map(function (k) { return [k, MODULOS[k].nombreCorto]; }));
     if (mods.__hist) chips.push(['__hist', tx('dictHist')]);
     chips.push(['__fallos', tx('dictFallos')]);
     var sel = '__todas', mazo = null;

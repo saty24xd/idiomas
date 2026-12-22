@@ -7,9 +7,9 @@
 MODULOS['modul-04'] = {
   idioma: 'de',
   prefijo: 'm4',
-  nombreCorto: 'Modul 4 · L10–12',
-  titulo: 'Alemán A1.1 — Lektionen 10–12',
-  subtitulo: 'Momente A1.1 · Modul 4 · viajar, el pasado, fiestas · verbos separables, Perfekt con haben y sein, war/hatte',
+  nombreCorto: '4 · De viaje',
+  titulo: 'De viaje y en pasado',
+  subtitulo: 'Moverte por la ciudad y el aeropuerto, contar lo que hiciste, fiestas y meses · verbos separables, Perfekt, war/hatte.',
   lecciones: ['Lektion 10 — Am Flughafen / unterwegs', 'Lektion 11 — Ich habe gestern …', 'Lektion 12 — Reisen und Feste'],
   pronombres: ['ich', 'du', 'er/es/sie', 'wir', 'ihr', 'sie/Sie'],
 

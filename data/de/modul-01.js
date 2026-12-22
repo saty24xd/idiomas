@@ -5,9 +5,9 @@
 MODULOS['modul-01'] = {
   idioma: 'de',
   prefijo: 'm1',
-  nombreCorto: 'Modul 1 · L1–3',
-  titulo: 'Repaso Alemán A1.1 — Lektionen 1–3',
-  subtitulo: 'Momente A1.1 · Modul 1 · vocabulario, gramática y speaking',
+  nombreCorto: '1 · Conocerse',
+  titulo: 'Conocerse',
+  subtitulo: 'Saludar, presentarte, de dónde eres, familia, trabajo, números y abecedario.',
   lecciones: ['Lektion 1', 'Lektion 2', 'Lektion 3'],
   pronombres: ['ich', 'du', 'er/sie', 'wir', 'ihr', 'sie/Sie'],
 

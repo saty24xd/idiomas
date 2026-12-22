@@ -42,7 +42,7 @@ module.exports = async ({ page, ok, txt, shot, url }) => {
 
   // ---------- Modul 4: todas las pestañas con contenido ----------
   await page.goto(url + '#modul-04/voc'); await page.reload(); await sleep(150);
-  ok((await txt('#h1')).includes('10–12'), 'título M4: ' + await txt('#h1'));
+  ok((await txt('#h1')) === 'De viaje y en pasado', 'título M4: ' + await txt('#h1'));
   const t4 = await page.$$eval('nav button', b => b.map(x => x.dataset.t));
   ok(t4.length === 11, 'M4: 11 pestañas: ' + t4.join('|'));
   for (const t of t4) {

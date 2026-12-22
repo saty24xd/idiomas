@@ -28,7 +28,7 @@ var Motor = (function () {
       vistos: 'vistos', dominados: 'dominados', enProceso: 'en proceso', flojos: 'flojos',
       progNota: 'Ítems con datos: ~{0} + los generativos. «Dominado» = 3 seguidas bien. «Flojo» = fallado y aún sin 2 aciertos seguidos.',
       masFallas: 'Lo que más fallas', masFallasNota: 'Los ejercicios ya te los sacan antes. Repásalos aquí en voz alta.', nadaFlojo: 'Nada flojo todavía. ¡Sigue!',
-      vozTit: '🔊 Voz ({L})', vozNota: 'Vale para todos los módulos de este idioma. Si instalas una voz nueva en el iPhone, cierra y vuelve a abrir la app para que aparezca aquí.',
+      vozTit: '🔊 Voz ({L})', vozNota: 'Vale para todo este idioma. Si instalas una voz nueva en el iPhone, cierra y vuelve a abrir la app para que aparezca aquí.',
       probar: '🔊 Probar', vozAuto: 'Automática (la mejor que haya)', vozSistema: 'La predeterminada del sistema',
       sinVoces: 'Este dispositivo no tiene voces en {L}. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → {L}.',
       usandoSistema: 'Usando la voz que el sistema tenga por defecto.', suena: 'Ahora suena: <b>{0}</b> · {1} voz(es) disponibles.',
@@ -38,7 +38,7 @@ var Motor = (function () {
       importado: 'Importado: {0} ítems actualizados.', importMal: 'Ese texto no es un progreso exportado válido.', borrarSeguro: '¿Borrar todo tu progreso de este módulo?',
       progreso: '📈 Progreso', drillDesc: 'Drill desconocido: ', idiomas: 'Idiomas',
       grabar: '🎙 Grabarme', grabando: '⏹ Parar', grabarOtra: '🎙 Grabar otra vez', sinMic: 'Sin acceso al micrófono: dilo en voz alta igual.',
-      progTitHub: 'Tu progreso en alemán (todos los módulos)', pendientesHoy: '{0} para repasar hoy'
+      progTitHub: 'Tu progreso en alemán (todo)', pendientesHoy: '{0} para repasar hoy'
     },
     en: {
       escuchar: 'Listen', otraVez: 'Again', laSabia: 'Knew it', voltear: 'Flip', cambiarSentido: 'Switch direction',

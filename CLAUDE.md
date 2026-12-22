@@ -146,6 +146,15 @@ fuentes/modul-01/original-index.html → la app original del Modul 1, de referen
   la tabla de textos en `TX` (engine.js).
 - Textos de la interfaz: nunca literales en los drills; usa `tx('clave')` (tablas `TX.es` / `TX.en`).
 
+### Nombres visibles: nada de libro ni de jerga (pedido del usuario, 2026-12-22)
+
+El libro (Momente, A1.1, Modul, Lektion) es **interno**: va en comentarios, ids (`m4.*`) y
+claves (`modul-04`), nunca en lo que ve. Vendrán más libros y niveles. Cada módulo es una
+**unidad** con numeración continua entre libros y nombre propio por tema:
+`nombreCorto: '4 · De viaje'`, `titulo: 'De viaje y en pasado'`, `subtitulo` = qué aprendes, en
+llano. El A1.2 sigue en 5, 6… En el hub, `modulos: 'unidades 1–4'` y en historias `modulo: '4'`.
+Tarjeta del inicio: `IDIOMAS.de.nivel = 'De cero a hablarlo'` (sin nivel ni editorial).
+
 ### Añadir un módulo de alemán
 
 1. Lee las capturas de `fuentes/modul-0N/` y crea `data/de/modul-0N.js` con el
@@ -285,9 +294,9 @@ no, sobre todo si la app sale del ordenador del usuario.
 ```js
 MODULOS['modul-02'] = {
   prefijo: 'm2',                       // prefijo de TODOS los ids del módulo
-  nombreCorto: 'Modul 2 · L4–6',       // botón del selector de módulo
-  titulo: 'Repaso Alemán A1.1 — Lektionen 4–6',
-  subtitulo: 'Momente A1.1 · Modul 2 · …',
+  nombreCorto: '2 · Casa y cosas',     // botón del selector: «N · tema» (ver «Nombres» abajo)
+  titulo: 'Casa, cosas y oficina',
+  subtitulo: 'Muebles y precios, objetos y colores, la oficina · el Akkusativ y el plural.',
   lecciones: ['Lektion 4 — …', '…'],
   pronombres: ['ich','du','er/es/sie','wir','ihr','sie/Sie'],  // etiquetas del drill de conjugación
 

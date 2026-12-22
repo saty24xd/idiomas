@@ -23,7 +23,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
 
   /* ===================== MODUL 1 ===================== */
   console.log('MODUL 1');
-  ok((await txt('#h1')) === 'Repaso Alemán A1.1 — Lektionen 1–3', 'título M1');
+  ok((await txt('#h1')) === 'Conocerse', 'título M1');
   const tabs1 = await page.$$eval('nav button', b => b.map(x => x.textContent));
   ok(tabs1.join('|') === 'Vocabulario|Conjugar|Preguntar|du / Sie|Números|Alfabeto|Speaking|Chuleta|📈 Progreso', 'pestañas M1: ' + tabs1.join('|'));
   const mods = await page.$$eval('#mods button', b => b.map(x => x.textContent));
@@ -163,7 +163,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   console.log('MODUL 2');
   await page.$$eval('#mods button', b => b.find(x => x.dataset.m === 'modul-02').click());
   await new Promise(r => setTimeout(r, 80));
-  ok((await txt('#h1')) === 'Repaso Alemán A1.1 — Lektionen 4–6', 'título M2');
+  ok((await txt('#h1')) === 'Casa, cosas y oficina', 'título M2');
   const tabs2 = await page.$$eval('nav button', b => b.map(x => x.textContent));
   console.log('    pestañas:', tabs2.join(' | '));
   const M2 = await page.evaluate(() => MODULOS['modul-02']);
@@ -304,7 +304,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   console.log('MODUL 3');
   await page.$$eval('#mods button', b => b.find(x => x.dataset.m === 'modul-03').click());
   await new Promise(r => setTimeout(r, 80));
-  ok((await txt('#h1')) === 'Repaso Alemán A1.1 — Lektionen 7–9', 'título M3');
+  ok((await txt('#h1')) === 'Tiempo libre y comida', 'título M3');
   const tabs3 = await page.$$eval('nav button', b => b.map(x => x.textContent));
   ok(tabs3.join('|') === 'Vocabulario|Conjugar|Frases|Hora y Wann?|Artículos|Situaciones|W-Fragen|Speaking|Chuleta|📈 Progreso', 'pestañas M3: ' + tabs3.join('|'));
   const M3 = await page.evaluate(() => MODULOS['modul-03']);

@@ -13,7 +13,7 @@ MODULOS['de-00-hoy'] = {
   prefijosExtra: ['hg'],             // preguntas y dictados de las historias (hg.*): cuentan en Hoy y en el progreso
   nombreCorto: '☀️ Hoy',
   titulo: 'Alemán — tu repaso de hoy',
-  subtitulo: 'Todo lo de Momente A1.1 (M1–M4) mezclado: repaso espaciado, gramática por patrones, escuchar y hablar.',
+  subtitulo: 'Todo lo que llevas, mezclado: repaso espaciado, gramática, escuchar y hablar.',
 
   /* ---------------- Gramática por patrones ----------------
      diagrama: filas [posición 1, verbo (2.º), medio, final]. '' = vacío.
@@ -21,7 +21,7 @@ MODULOS['de-00-hoy'] = {
                  escribe {es, de, alt?} · di {pregunta, sub?, respuesta, alt?}. Todos con tip/lit opcionales.
      desde: [{mod, lista, foco?}] o [{mod, verbos:'trampas'|'grupo:<g>'}] → ítems de los módulos que también cuentan. */
   muster: [
-    { id: 'v2', icono: '2', titulo: 'El verbo va en posición 2', modulos: 'M1–M4',
+    { id: 'v2', icono: '2', titulo: 'El verbo va en posición 2', modulos: 'unidades 1–4',
       regla: 'En una frase normal o una pregunta con W, el verbo conjugado es <b>siempre el 2.º elemento</b>. Si empiezas por otra cosa (tiempo, lugar, dann…), el sujeto se pasa <b>detrás</b> del verbo.',
       diagrama: [['Ich', 'habe', 'am Montag keine Zeit.', ''], ['Am Montag', 'habe', 'ich keine Zeit.', ''], ['Wann', 'hast', 'du Zeit?', ''], ['Dann', 'nehme', 'ich einen Tee.', '']],
       ejemplos: [
@@ -43,7 +43,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-03', lista: 'frases', foco: 'position2' }] },
 
-    { id: 'v1', icono: '?', titulo: 'Pregunta sí/no: el verbo primero', modulos: 'M1–M4',
+    { id: 'v1', icono: '?', titulo: 'Pregunta sí/no: el verbo primero', modulos: 'unidades 1–4',
       regla: 'Si la respuesta es «ja / nein», la pregunta <b>empieza por el verbo</b> y el sujeto va justo detrás. Nada de «¿Tú tienes…?»: es «¿<b>Tienes tú</b>…?». A una pregunta negativa se responde «sí» con <b>Doch</b>.',
       diagrama: [['', 'Hast', 'du Geschwister?', ''], ['', 'Sprichst', 'du Englisch?', ''], ['', 'Kannst', 'du', 'schwimmen?'], ['', 'Hast', 'du gestern', 'aufgeräumt?']],
       ejemplos: [
@@ -65,7 +65,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-01', lista: 'jaNeinDoch' }] },
 
-    { id: 'konj', icono: '-st', titulo: 'El verbo cambia con la persona', modulos: 'M1–M4',
+    { id: 'konj', icono: '-st', titulo: 'El verbo cambia con la persona', modulos: 'unidades 1–4',
       regla: 'ich -<b>e</b> · du -<b>st</b> · er/es/sie -<b>t</b> · wir -<b>en</b> · ihr -<b>t</b> · sie/Sie -<b>en</b>. Las trampas: raíz en -t/-d (du arbeit<b>e</b>st), raíz en -s/-ß/-z (du heiß<b>t</b>), cambio de vocal solo en du y er (sprichst, fährt), y los modales con ich = er (ich kann, er kann).',
       diagrama: [['ich', 'arbeite', '', ''], ['du', 'arbeitest', '', ''], ['er', 'spricht', '', ''], ['ich / er', 'kann', '', '']],
       ejemplos: [
@@ -86,7 +86,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-01', verbos: 'trampas' }, { mod: 'modul-02', verbos: 'trampas' }, { mod: 'modul-03', verbos: 'trampas' }, { mod: 'modul-04', verbos: 'trampas' }] },
 
-    { id: 'art', icono: 'der', titulo: 'El artículo es parte de la palabra', modulos: 'M1–M3',
+    { id: 'art', icono: 'der', titulo: 'El artículo es parte de la palabra', modulos: 'unidades 1–3',
       regla: 'Cada sustantivo trae su género: <b class="der">der</b> · <b class="die">die</b> · <b class="das">das</b>. Indefinido: <b>ein / eine / ein</b>. Negativo: <b>kein / keine / kein</b>. Plural: siempre <b>die</b>, sin «ein». Y el pronombre sigue al artículo: der Tisch → <b>er</b>.',
       diagrama: [['Das', 'ist', 'ein Tisch.', ''], ['Der Tisch', 'ist', 'groß.', ''], ['Er', 'kostet', '50 Euro.', ''], ['Das', 'sind', 'Stühle.', '']],
       ejemplos: [
@@ -107,7 +107,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-02', lista: 'frases', foco: 'woerter' }] },
 
-    { id: 'akk', icono: 'den', titulo: 'Akkusativ: solo el masculino cambia', modulos: 'M2–M4',
+    { id: 'akk', icono: 'den', titulo: 'Akkusativ: solo el masculino cambia', modulos: 'unidades 2–4',
       regla: 'Lo que «tienes, quieres, comes, compras, tomas» (el objeto) va en Akkusativ. Solo cambia el <b class="der">masculino</b>: der → <b>den</b>, ein → <b>einen</b>, kein → <b>keinen</b>. Femenino, neutro y plural se quedan igual.',
       diagrama: [['Ich', 'habe', 'einen Termin.', ''], ['Ich', 'mag', 'keinen Käse.', ''], ['Ich', 'nehme', 'den Zug.', ''], ['Ich', 'möchte', 'eine Suppe.', '']],
       ejemplos: [
@@ -129,7 +129,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-02', lista: 'frases', foco: 'akkusativ' }] },
 
-    { id: 'kein', icono: '✗', titulo: 'nicht o kein', modulos: 'M1–M4',
+    { id: 'kein', icono: '✗', titulo: 'nicht o kein', modulos: 'unidades 1–4',
       regla: 'Para negar un <b>sustantivo</b> que llevaría «ein» o ningún artículo → <b>kein</b> (keine, keinen). Para todo lo demás (verbos, adjetivos, «der/die/das» + sustantivo, nombres) → <b>nicht</b>.',
       diagrama: [['Ich', 'habe', 'keine Zeit.', ''], ['Ich', 'arbeite', 'nicht.', ''], ['Das', 'ist', 'nicht teuer.', ''], ['Ich', 'kann', 'nicht', 'kommen.']],
       ejemplos: [
@@ -150,7 +150,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [] },
 
-    { id: 'modal', icono: '⇥', titulo: 'Modal + infinitivo al final', modulos: 'M3–M4',
+    { id: 'modal', icono: '⇥', titulo: 'Modal + infinitivo al final', modulos: 'unidades 3–4',
       regla: 'Con <b>können, möchte, mögen</b>: el modal va en posición 2 (conjugado) y el otro verbo va <b>al final, sin conjugar</b>. Es una «pinza» (Satzklammer). Con separables, el verbo va al final <b>junto</b>: abholen.',
       diagrama: [['Ich', 'kann', 'gut', 'tanzen.'], ['Wer', 'kann', 'toll', 'malen?'], ['', 'Kannst', 'du mich', 'abholen?'], ['Wir', 'möchten', 'ins Kino', 'gehen.']],
       ejemplos: [
@@ -171,7 +171,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-03', lista: 'frases', foco: 'modal' }] },
 
-    { id: 'trenn', icono: '↷', titulo: 'Verbos separables: el prefijo al final', modulos: 'M4',
+    { id: 'trenn', icono: '↷', titulo: 'Verbos separables: el prefijo al final', modulos: 'unidad 4',
       regla: 'ab|holen, an|kommen, ein|kaufen, an|rufen…: el verbo se conjuga en posición 2 y el <b>prefijo salta al final</b>. Como un phrasal verb inglés con la partícula lejos: <i>pick (you) up</i>.',
       diagrama: [['Ich', 'hole', 'dich am Bahnhof', 'ab.'], ['Wann', 'kommst', 'du in Hamburg', 'an?'], ['', 'Rufst', 'du mich nochmal', 'an?'], ['Am Samstag', 'kaufe', 'ich', 'ein.']],
       ejemplos: [
@@ -191,7 +191,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-04', lista: 'frases', foco: 'trennbar' }, { mod: 'modul-04', verbos: 'grupo:trennbar' }] },
 
-    { id: 'perf', icono: '⟲', titulo: 'Perfekt: el pasado hablado', modulos: 'M4',
+    { id: 'perf', icono: '⟲', titulo: 'Perfekt: el pasado hablado', modulos: 'unidad 4',
       regla: 'Para contar lo que pasó: <b>haben</b> conjugado en posición 2 + <b>participio al final</b>. Participio: ge…t (gemacht), ge…en (gelesen), separables con ge en medio (eingekauft), -ieren sin ge (telefoniert). «ayer leí / he leído / leía» = ich habe … gelesen.',
       diagrama: [['Ich', 'habe', 'gestern Zeitung', 'gelesen.'], ['Was', 'hast', 'du gestern', 'gemacht?'], ['', 'Habt', 'ihr gestern', 'aufgeräumt?'], ['Am Morgen', 'habe', 'ich lange', 'geschlafen.']],
       ejemplos: [
@@ -214,7 +214,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-04', lista: 'frases', foco: 'perfekt' }, { mod: 'modul-04', lista: 'huecos' }] },
 
-    { id: 'perfs', icono: '→', titulo: 'Perfekt con sein: moverse', modulos: 'M4',
+    { id: 'perfs', icono: '→', titulo: 'Perfekt con sein: moverse', modulos: 'unidad 4',
       regla: 'Si el verbo es <b>moverse de A a B</b> (gehen, fahren, fliegen, laufen, kommen, ankommen) → <b>sein</b> + participio. ⚠ También <b>bleiben</b> (quedarse), <b>passieren</b> y <b>sein</b> mismo. Todo lo demás → haben.',
       diagrama: [['Ich', 'bin', 'nach Wien', 'gefahren.'], ['Wann', 'bist', 'du', 'angekommen?'], ['Wir', 'sind', 'lange dort', 'geblieben.'], ['Was', 'ist', '', 'passiert?']],
       ejemplos: [
@@ -234,7 +234,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-04', lista: 'frases', foco: 'perfekt-sein' }, { mod: 'modul-04', lista: 'hilfsverb' }] },
 
-    { id: 'praet', icono: 'war', titulo: 'war / hatte', modulos: 'M4',
+    { id: 'praet', icono: 'war', titulo: 'war / hatte', modulos: 'unidad 4',
       regla: 'Con <b>sein</b> y <b>haben</b> el pasado no se hace con Perfekt sino con una sola palabra: <b>war</b> (fui / estuve / era) y <b>hatte</b> (tuve / tenía). ich = er, sin -t.',
       diagrama: [['Die Reise', 'war', 'schön.', ''], ['Ich', 'hatte', 'Glück mit dem Wetter.', ''], ['Wo', 'warst', 'du im Sommer?', ''], ['Wir', 'hatten', 'viel Spaß.', '']],
       ejemplos: [
@@ -253,7 +253,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-04', lista: 'praet' }, { mod: 'modul-04', lista: 'frases', foco: 'praeteritum' }, { mod: 'modul-04', verbos: 'grupo:praet' }] },
 
-    { id: 'zeit', icono: '🕒', titulo: 'Wann? am · um · im · von…bis · seit', modulos: 'M3–M4',
+    { id: 'zeit', icono: '🕒', titulo: 'Wann? am · um · im · von…bis · seit', modulos: 'unidades 3–4',
       regla: '<b>am</b> + día / parte del día (⚠ <b>in der</b> Nacht) · <b>um</b> + hora · <b>im</b> + mes / estación · <b>von … bis</b> = de … a · <b>ab</b> = a partir de · <b>seit</b> = desde (y sigue). Destino: <b>nach</b> + ciudad/país, ⚠ <b>in die</b> Schweiz/Türkei.',
       diagrama: [['Am Montag', 'habe', 'ich um vier Zeit.', ''], ['Im Januar', 'habe', 'ich Geburtstag.', ''], ['Das Fest', 'gibt', 'es seit 1977.', ''], ['Ich', 'fliege', 'nach Österreich.', '']],
       ejemplos: [
@@ -273,7 +273,7 @@ MODULOS['de-00-hoy'] = {
       ],
       desde: [{ mod: 'modul-03', lista: 'wann' }, { mod: 'modul-04', lista: 'praep' }, { mod: 'modul-04', lista: 'frases', foco: 'zeit' }] },
 
-    { id: 'wfrage', icono: 'W', titulo: 'La palabra W: no la traduzcas', modulos: 'M1–M3',
+    { id: 'wfrage', icono: 'W', titulo: 'La palabra W: no la traduzcas', modulos: 'unidades 1–3',
       regla: '«¿Cuál es tu correo?» = <b>Wie</b> ist…? · «¿Cuántos años tienes?» = <b>Wie alt</b> bist du? · «¿Cuál es tu comida favorita?» = <b>Was</b> ist…? · <b>Welche</b> solo con sustantivo detrás (Welche Sprachen…?).',
       diagrama: [['Wie', 'ist', 'deine E-Mail-Adresse?', ''], ['Wie alt', 'bist', 'du?', ''], ['Was', 'ist', 'dein Lieblingsessen?', ''], ['Welche Sprachen', 'sprichst', 'du?', '']],
       ejemplos: [
@@ -295,7 +295,7 @@ MODULOS['de-00-hoy'] = {
      p: clave de personajes (voz f/m). Los ids de las líneas sirven para el dictado (<id>.dict). */
   personajes: { L: { nombre: 'Lena', voz: 'f' }, T: { nombre: 'Tomás', voz: 'm' }, V: { nombre: 'Verkäuferin', voz: 'f' }, D: { nombre: 'Durchsage', voz: 'm' } },
   historias: [
-    { id: 'hg.01', titulo: 'Im Deutschkurs', modulo: 'M1', nota: 'Lena y Tomás se conocen el primer día del curso.',
+    { id: 'hg.01', titulo: 'Im Deutschkurs', modulo: '1', nota: 'Lena y Tomás se conocen el primer día del curso.',
       lineas: [
         { p: 'L', de: 'Hallo! Ich bin Lena. Wie heißt du?', es: '¡Hola! Soy Lena. ¿Cómo te llamas?' },
         { p: 'T', de: 'Hallo, Lena! Ich heiße Tomás.', es: '¡Hola, Lena! Me llamo Tomás.' },
@@ -315,7 +315,7 @@ MODULOS['de-00-hoy'] = {
         { id: 'hg.01.q3', pregunta: '¿Qué hermanos tiene Tomás?', correcta: 'dos hermanas', distractores: ['dos hermanos', 'ninguno'] },
         { id: 'hg.01.q4', pregunta: '¿Y Lena?', correcta: 'no tiene hermanos', distractores: ['tiene una hermana', 'tiene dos hermanos'] }
       ] },
-    { id: 'hg.02', titulo: 'Im Möbelgeschäft', modulo: 'M2', nota: 'Tomás busca muebles para su cuarto en Hamburgo.',
+    { id: 'hg.02', titulo: 'Im Möbelgeschäft', modulo: '2', nota: 'Tomás busca muebles para su cuarto en Hamburgo.',
       lineas: [
         { p: 'T', de: 'Entschuldigung, was kostet der Tisch?', es: 'Disculpe, ¿cuánto cuesta la mesa?' },
         { p: 'V', de: 'Der Tisch kostet neunundachtzig Euro.', es: 'La mesa cuesta 89 euros.' },
@@ -333,7 +333,7 @@ MODULOS['de-00-hoy'] = {
         { id: 'hg.02.q3', pregunta: '¿Qué se lleva Tomás?', correcta: 'la silla', distractores: ['la mesa', 'la lámpara'] },
         { id: 'hg.02.q4', pregunta: '¿Por qué no compra la lámpara?', correcta: 'no le parece bonita', distractores: ['es muy cara', 'no hay lámparas'] }
       ] },
-    { id: 'hg.03', titulo: 'Kino am Samstag?', modulo: 'M3', nota: 'Lena quiere quedar con Tomás.',
+    { id: 'hg.03', titulo: 'Kino am Samstag?', modulo: '3', nota: 'Lena quiere quedar con Tomás.',
       lineas: [
         { p: 'L', de: 'Hallo Tomás! Was machst du am Samstag?', es: '¡Hola, Tomás! ¿Qué haces el sábado?' },
         { p: 'T', de: 'Das weiß ich noch nicht. Warum?', es: 'Todavía no lo sé. ¿Por qué?' },
@@ -351,7 +351,7 @@ MODULOS['de-00-hoy'] = {
         { id: 'hg.03.q3', pregunta: '¿Cuándo quedan al final?', correcta: 'el domingo a las tres', distractores: ['el sábado a las tres', 'el domingo a las siete y media'] },
         { id: 'hg.03.q4', pregunta: '¿Qué toma Lena?', correcta: 'té', distractores: ['café', 'jugo'] }
       ] },
-    { id: 'hg.04', titulo: 'Am Flughafen', modulo: 'M4', nota: 'Tomás vuelve de viaje y Lena lo recoge. Atento al aviso del final.',
+    { id: 'hg.04', titulo: 'Am Flughafen', modulo: '4', nota: 'Tomás vuelve de viaje y Lena lo recoge. Atento al aviso del final.',
       lineas: [
         { p: 'T', de: 'Hallo Lena! Ich bin jetzt in Amsterdam.', es: '¡Hola, Lena! Ya estoy en Ámsterdam.' },
         { p: 'L', de: 'Hallo Tomás! Wann kommst du in Hamburg an?', es: '¡Hola, Tomás! ¿Cuándo llegas a Hamburgo?' },
@@ -370,7 +370,7 @@ MODULOS['de-00-hoy'] = {
         { id: 'hg.04.q3', pregunta: 'Al final, ¿a qué hora aterriza el avión?', correcta: '9:50', distractores: ['9:10', '9:15'] },
         { id: 'hg.04.q4', pregunta: '¿Cuánto retraso tienen?', correcta: '40 minutos', distractores: ['14 minutos', '50 minutos'] }
       ] },
-    { id: 'hg.05', titulo: 'Was hast du gestern gemacht?', modulo: 'M4', nota: 'Lena y Tomás se cuentan su día de ayer. Todo en Perfekt.',
+    { id: 'hg.05', titulo: 'Was hast du gestern gemacht?', modulo: '4', nota: 'Lena y Tomás se cuentan su día de ayer. Todo en Perfekt.',
       lineas: [
         { p: 'L', de: 'Tomás, was hast du gestern gemacht?', es: 'Tomás, ¿qué hiciste ayer?' },
         { p: 'T', de: 'Am Morgen habe ich lange geschlafen. Dann habe ich spät gefrühstückt.', es: 'En la mañana dormí hasta tarde. Luego desayuné tarde.' },
@@ -388,7 +388,7 @@ MODULOS['de-00-hoy'] = {
         { id: 'hg.05.q3', pregunta: '¿Cuándo hizo la tarea?', correcta: 'de 6 a 7', distractores: ['de 5 a 6', 'en la mañana'] },
         { id: 'hg.05.q4', pregunta: '¿Qué hizo Lena después del trabajo?', correcta: 'dio un paseo', distractores: ['hizo las compras', 'durmió'] }
       ] },
-    { id: 'hg.06', titulo: 'Die Reise', modulo: 'M4', nota: 'Tomás cuenta su viaje de verano. Perfekt con sein, war y hatte.',
+    { id: 'hg.06', titulo: 'Die Reise', modulo: '4', nota: 'Tomás cuenta su viaje de verano. Perfekt con sein, war y hatte.',
       lineas: [
         { p: 'L', de: 'Wo warst du im Sommer, Tomás?', es: '¿Dónde estuviste en verano, Tomás?' },
         { p: 'T', de: 'Ich war in Österreich. Ich bin mit Freunden nach Bregenz gefahren.', es: 'Estuve en Austria. Fui con amigos a Bregenz.' },
