@@ -35,45 +35,45 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   console.log('chip Escuchar visible:', chipVis, '· dijo al entrar:', JSON.stringify(d));
   await p.click('#zahl [data-r=inp]'); await p.keyboard.type(d.t); await p.keyboard.press('Enter');
   console.log('escuchar → escribir cifra:', await p.$eval('#zahl [data-r=f]', e => e.textContent));
-  // Inglés: voz australiana aunque haya una americana Premium; idioma en-AU; velocidad nativa
-  await p.goto(url + '#en-02-aussie/cards'); await p.reload(); await new Promise(r => setTimeout(r, 600));
+  // Inglés: por defecto americano (Evan Enhanced gana a Samantha Premium por ser la favorita); velocidad nativa
+  await p.goto(url + '#en-01-phrasal/cards'); await p.reload(); await new Promise(r => setTimeout(r, 600));
   await p.click('#cards .fc .say');
   const en = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  console.log('inglés → dijo:', JSON.stringify(en), en.voz === 'Karen (Enhanced)' && en.lang === 'en-AU' && en.rate === 1 ? 'OK' : 'MAL');
-  await p.evaluate(() => document.querySelector('nav button[data-t=listen]').click());
-  const oir = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  console.log('Listen habla sola al entrar:', JSON.stringify(oir));
-  await p.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
-  console.log('selector de voz EN:', await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | ')));
+  console.log('inglés → dijo:', JSON.stringify(en), en.voz === 'Evan (Enhanced)' && en.lang === 'en-US' && en.rate === 1 ? 'OK' : 'MAL');
   const ok = (c, m) => console.log((c ? 'OK  ' : 'MAL ') + m);
-  const optsAU = await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
-  ok(!/Grandpa|Bad News|Samantha|Evan/.test(optsAU) && /Karen/.test(optsAU), 'AU: solo voces australianas, sin las de broma');
-  // Acento US: botón en la cabecera
-  ok(await p.$$eval('#acento button', b => b.length) === 2, 'selector de acento visible en inglés');
-  await p.click('#acento button[data-a=us]');
-  let d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'cambiar a US dice la prueba con Evan: ' + JSON.stringify(d2));
+  ok(await p.$eval('#acento button.on', b => b.dataset.a) === 'us' && await p.$$eval('#acento button', b => b.map(x => x.dataset.a).join()) === 'us,au', 'selector de acento: US primero y activo por defecto');
+  await p.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
   const optsUS = await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
-  ok(/Evan/.test(optsUS) && /Samantha/.test(optsUS) && !/Karen|Grandpa/.test(optsUS), 'Progress con US: lista voces americanas → ' + optsUS);
+  console.log('selector de voz EN:', optsUS);
+  ok(/Evan/.test(optsUS) && /Samantha/.test(optsUS) && !/Karen|Grandpa|Bad News/.test(optsUS), 'US: solo voces americanas, sin las de broma');
   ok(/American/.test(await p.$eval('#progreso [data-r=voztit]', e => e.textContent)), 'título de la voz dice American');
+  // Listen (mazo extra Aussie) con US activo: suena americana
+  await p.goto(url + '#en-02-aussie/cards'); await p.reload(); await new Promise(r => setTimeout(r, 600));
   await p.evaluate(() => document.querySelector('nav button[data-t=listen]').click());
   await p.evaluate(() => document.querySelector('#listen .bigsay').click());
+  let d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
+  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'Listen con US: ' + JSON.stringify(d2));
+  // Cambiar a AU
+  await p.click('#acento button[data-a=au]');
   d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'Listen en US: ' + JSON.stringify(d2));
-  // US → AU: cada palabra con su acento aunque el activo sea US
+  ok(d2.lang === 'en-AU' && d2.voz === 'Karen (Enhanced)', 'cambiar a AU dice la prueba con Karen: ' + JSON.stringify(d2));
+  await p.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
+  const optsAU = await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
+  ok(!/Grandpa|Bad News|Samantha|Evan/.test(optsAU) && /Karen/.test(optsAU), 'AU: solo voces australianas → ' + optsAU);
+  // AU ↔ US: cada palabra con su acento aunque el activo sea AU
   await p.goto(url + '#en-03-us-au/match'); await p.reload(); await new Promise(r => setTimeout(r, 600));
-  ok(await p.$eval('#acento button.on', b => b.dataset.a) === 'us', 'el acento elegido se recuerda');
-  await p.evaluate(() => document.querySelector('#match .chip[data-k="1"]').click());
-  await p.evaluate(() => document.querySelector('#match [data-r=p] .say').click());
-  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-AU' && d2.voz === 'Karen (Enhanced)', 'palabra 🇦🇺 suena australiana con US activo: ' + JSON.stringify(d2));
+  ok(await p.$eval('#acento button.on', b => b.dataset.a) === 'au', 'el acento elegido se recuerda');
   await p.evaluate(() => document.querySelector('#match .chip[data-k="0"]').click());
   await p.evaluate(() => document.querySelector('#match [data-r=p] .say').click());
   d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'palabra 🇺🇸 suena americana: ' + JSON.stringify(d2));
-  await p.click('#acento button[data-a=au]');
+  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'palabra 🇺🇸 suena americana con AU activo: ' + JSON.stringify(d2));
+  await p.evaluate(() => document.querySelector('#match .chip[data-k="1"]').click());
+  await p.evaluate(() => document.querySelector('#match [data-r=p] .say').click());
   d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-AU' && d2.voz === 'Karen (Enhanced)', 'volver a AU: ' + JSON.stringify(d2));
+  ok(d2.lang === 'en-AU' && d2.voz === 'Karen (Enhanced)', 'palabra 🇦🇺 suena australiana: ' + JSON.stringify(d2));
+  await p.click('#acento button[data-a=us]');
+  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
+  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'volver a US: ' + JSON.stringify(d2));
   // y el alemán sigue con su voz
   await p.goto(url + '#modul-01/voc'); await p.reload(); await new Promise(r => setTimeout(r, 600));
   await p.click('#voc .fc'); await p.click('#voc .fc .say');

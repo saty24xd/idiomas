@@ -11,13 +11,13 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   console.log('INICIO');
   ok(await page.$eval('body', b => b.classList.contains('en-inicio')), 'sin # en la URL: abre en la pantalla de inicio');
   ok((await page.$$eval('#inicio .idioma', b => b.map(x => x.dataset.i))).join() === 'de,en', 'selector: alemán e inglés');
-  ok(/Seguir: Modul 3/.test(await txt('#inicio .idioma[data-i=de] .cont')), 'alemán: «Seguir» apunta al último módulo usado');
-  ok(/dominados/.test(await txt('#inicio .idioma[data-i=de] .st')), 'alemán: muestra su progreso: ' + await txt('#inicio .idioma[data-i=de] .st'));
+  ok(/Seguir: ☀️ Hoy/.test(await txt('#inicio .idioma[data-i=de] .cont')), 'alemán: «Seguir» apunta al centro ☀️ Hoy');
+  ok(/para repasar hoy/.test(await txt('#inicio .idioma[data-i=de] .st')), 'alemán: muestra lo pendiente de hoy: ' + await txt('#inicio .idioma[data-i=de] .st'));
   ok(/Not started/.test(await txt('#inicio .idioma[data-i=en] .st')) && /Continue: Phrasal verbs/.test(await txt('#inicio .idioma[data-i=en] .cont')), 'inglés: sin empezar, empieza por Phrasal verbs');
   ok(await page.$eval('#nav', e => getComputedStyle(e).display === 'none'), 'inicio: sin pestañas a la vista');
   await shot('inicio');
   await click('#inicio .idioma[data-i=de]');
-  ok((await txt('#h1')).includes('7–9') && /Idiomas/.test(await txt('#cambiar')), 'entra al último módulo de alemán, con botón «Idiomas»');
+  ok(/repaso de hoy/.test(await txt('#h1')) && /Idiomas/.test(await txt('#cambiar')), 'entra al centro «Hoy» del alemán, con botón «Idiomas»');
   ok(await page.evaluate(() => document.documentElement.lang) === 'es', 'alemán: interfaz en español');
   await click('#cambiar');
   ok(await page.$eval('body', b => b.classList.contains('en-inicio')), 'botón Idiomas → vuelve al inicio');
@@ -27,7 +27,7 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   console.log('INGLÉS');
   ok(await page.evaluate(() => document.documentElement.lang) === 'en', 'interfaz en inglés (html lang=en)');
   const mods = await page.$$eval('#mods button', b => b.map(x => x.textContent));
-  ok(mods.join('|') === 'Phrasal verbs|Aussie English|US → AU|Natural English|Speaking', 'mazos: ' + mods.join(' | '));
+  ok(mods.join('|') === 'Phrasal verbs|Natural English|Speaking|Extra · Aussie|Extra · AU ↔ US', 'mazos: ' + mods.join(' | '));
   ok((await txt('#h1')) === 'Phrasal verbs', 'abre en Phrasal verbs');
 
   // Datos: ids únicos, con el prefijo del mazo; opciones bien formadas; huecos con un solo ___
@@ -58,7 +58,7 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   const front = await txt('#cards .fc .q');
   const todas = Object.values(PV.vocabulario).flat();
   ok(todas.some(c => front.startsWith(c.t)), 'tarjeta: delante va la expresión: ' + front);
-  await click('#cards .fc');
+  await page.click('#cards .fc', { offset: { x: 12, y: 12 } }); await sleep(60);   // esquina: no caer en el 🔊
   const back = await txt('#cards .fc .a');
   const c0 = todas.find(c => front.startsWith(c.t));
   ok(back === c0.def, 'voltear: el significado detrás');
@@ -141,7 +141,7 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   await shot('en-oz-listen');
   await tab('culture'); ok((await page.$$('#culture .card')).length === 7, 'cultura: 7 tarjetas');
 
-  // --- US → AU ---
+  // --- AU ↔ US (extra) ---
   await mod('en-03-us-au');
   const US = await data('en-03-us-au');
   const all = Object.values(US.vocabulario).flat();
@@ -193,15 +193,15 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   // --- Progreso en inglés ---
   await tab('progreso');
   const pr = await txt('#progreso');
-  ok(/Your progress in this deck/.test(pr) && /mastered/.test(pr) && /Aussie voice/.test(pr), 'Progress en inglés');
-  if (hayVoz) ok(/Now speaking/.test(pr) && (/en-AU/.test(pr) || /Not an Australian voice/.test(pr)), 'voz: dice cuál suena y avisa si no es australiana');
-  else ok(/No English voices/.test(pr), 'sin voces: explica cómo instalar la australiana');
+  ok(/Your progress in this deck/.test(pr) && /mastered/.test(pr) && /American voice/.test(pr), 'Progress en inglés');
+  if (hayVoz) ok(/Now speaking/.test(pr) && (/en-US/.test(pr) || /Not an American voice/.test(pr)), 'voz: dice cuál suena y avisa si no es americana');
+  else ok(/No English voices/.test(pr), 'sin voces: explica cómo instalar la americana');
   await shot('en-progreso');
 
   // Hash directo a un mazo inglés y vuelta al inicio con progreso
   await page.goto(url + '#en-02-aussie/listen'); await page.reload(); await sleep(100);
   ok((await txt('#h1')) === 'Aussie English' && await page.$eval('#listen', e => e.classList.contains('on')), 'URL #en-02-aussie/listen abre esa pestaña');
   await page.goto(url); await sleep(100);
-  ok(/mastered/.test(await txt('#inicio .idioma[data-i=en] .st')) && /Continue: Aussie English/.test(await txt('#inicio .idioma[data-i=en] .cont')), 'inicio: inglés muestra progreso y el último mazo');
+  ok(/mastered/.test(await txt('#inicio .idioma[data-i=en] .st')) && /Continue: Extra · Aussie/.test(await txt('#inicio .idioma[data-i=en] .cont')), 'inicio: inglés muestra progreso y el último mazo');
   await shot('inicio-2');
 };

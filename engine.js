@@ -36,7 +36,9 @@ var Motor = (function () {
       pasarNota: 'Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada). Incluye todos los idiomas.',
       exportar: 'Exportar', importar: 'Importar', pegaAqui: 'Pega aquí el texto exportado', importarEste: 'Importar este texto', borrarMod: 'Borrar progreso de este módulo',
       importado: 'Importado: {0} ítems actualizados.', importMal: 'Ese texto no es un progreso exportado válido.', borrarSeguro: '¿Borrar todo tu progreso de este módulo?',
-      progreso: '📈 Progreso', drillDesc: 'Drill desconocido: ', idiomas: 'Idiomas'
+      progreso: '📈 Progreso', drillDesc: 'Drill desconocido: ', idiomas: 'Idiomas',
+      grabar: '🎙 Grabarme', grabando: '⏹ Parar', grabarOtra: '🎙 Grabar otra vez', sinMic: 'Sin acceso al micrófono: dilo en voz alta igual.',
+      progTitHub: 'Tu progreso en alemán (todos los módulos)', pendientesHoy: '{0} para repasar hoy'
     },
     en: {
       escuchar: 'Listen', otraVez: 'Again', laSabia: 'Knew it', voltear: 'Flip', cambiarSentido: 'Switch direction',
@@ -56,18 +58,21 @@ var Motor = (function () {
       masFallas: 'What you miss most', masFallasNota: 'The drills already bring these back sooner. Run through them out loud.', nadaFlojo: 'Nothing shaky yet. Keep going!',
       vozTit: '🔊 Voice ({L})', vozNota: 'Applies to every English deck. If you install a new voice on the iPhone, close and reopen the app to see it here.',
       vozTitAc: '🔊 {0} voice', vozNotaAc: 'Used whenever the accent switch at the top is on {0}. Each accent keeps its own voice. If you install a new voice on the iPhone, close and reopen the app to see it here.',
-      probar: '🔊 Test', vozAuto: 'Automatic (best available, Aussie first)', vozAutoAc: 'Automatic (best {0} voice)', vozSistema: 'System default',
+      probar: '🔊 Test', vozAuto: 'Automatic (best available, American first)', vozAutoAc: 'Automatic (best {0} voice)', vozSistema: 'System default',
       acento: 'Accent',
-      sinVoces: 'No English voices on this device. On the iPhone: Settings → Accessibility → Spoken Content → Voices → English → English (Australia).',
+      sinVoces: 'No English voices on this device. On the iPhone: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
       usandoSistema: 'Using the system’s default voice.', suena: 'Now speaking: <b>{0}</b> · {1} voice(s) available.',
-      vozNoPreferida: '⚠ Not an Australian voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (Australia) → Lee or Karen (Enhanced/Premium).',
+      vozNoPreferida: '⚠ Not an American voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
       pasarTit: 'Move progress between iPhone and laptop',
       pasarNota: 'Each device keeps its own. To move it: <b>Export</b> on one, copy the text, then paste it into <b>Import</b> on the other (it merges, nothing is lost). Covers every language.',
       exportar: 'Export', importar: 'Import', pegaAqui: 'Paste the exported text here', importarEste: 'Import this text', borrarMod: 'Reset progress for this deck',
       importado: 'Imported: {0} items updated.', importMal: 'That text isn’t a valid progress export.', borrarSeguro: 'Reset all your progress in this deck?',
-      progreso: '📈 Progress', drillDesc: 'Unknown drill: ', idiomas: 'Languages'
+      progreso: '📈 Progress', drillDesc: 'Unknown drill: ', idiomas: 'Languages',
+      grabar: '🎙 Record me', grabando: '⏹ Stop', grabarOtra: '🎙 Record again', sinMic: 'No microphone access: say it out loud anyway.'
     }
   };
+  /* Otros archivos (practica.js) añaden sus textos aquí: Motor.textos('es', {...}). */
+  function textos(lang, obj) { TX[lang] = TX[lang] || {}; for (var k in obj) TX[lang][k] = obj[k]; }
   function tx(k) {
     var s = (TX[IDI.ui] || TX.es)[k];
     if (s == null) s = TX.es[k] != null ? TX.es[k] : k;
@@ -263,6 +268,7 @@ var Motor = (function () {
       var front = dir === 0 ? sigH : deH, back = dir === 0 ? deH : sigH;
       card.onclick = function (e) { if (e.target.closest('.say')) return; flip = !flip; show(); };
       card.innerHTML = (c.img ? '<img class="fcimg" src="' + esc(c.img) + '" alt="" onerror="this.remove()">' : '') +
+        (c.emo ? '<div class="emo" aria-hidden="true">' + c.emo + '</div>' : '') +
         '<div class="q' + (dir === 0 && !esDe() ? ' qdef' : '') + '">' + front + '</div>' +
         (flip
           ? '<div class="a' + (dir === 1 && !esDe() ? ' adef' : '') + '">' + back + '</div>' + tagUso(c) +
@@ -302,7 +308,8 @@ var Motor = (function () {
     var VB = mod.verbos, PR = mod.pronombres || ['ich', 'du', 'er/sie', 'wir', 'ihr', 'sie/Sie'];
     var KEY = ['ich', 'du', 'er', 'wir', 'ihr', 'sie'];
     var verbos = Object.keys(VB);
-    var sets = [['Todos', verbos]];
+    /* soloGrupos: sin «Todos»; empieza por el primer grupo (p. ej. M4 «Separables» sin war/hatte). */
+    var sets = cfg.soloGrupos ? [] : [['Todos', verbos]];
     (cfg.grupos || []).forEach(function (g) { sets.push([g[0], verbos.filter(function (v) { return VB[v].grupo === g[1]; })]); });
     var hayTr = verbos.some(function (v) { return VB[v].trampas; });
     if (hayTr) sets.push(['⚠ Trampas', 'T']);
@@ -313,7 +320,7 @@ var Motor = (function () {
       return out;
     }
     var idDe = function (c) { return VB[c.v].id + '.' + KEY[c.i]; };
-    var mazo = Mazo(combos(verbos), idDe);
+    var mazo = Mazo(combos(sets[0][1]), idDe);
     el.innerHTML = '<div class="bar" data-r="bar"></div><div class="prompt" data-r="p"></div><div class="promptsub" data-r="s"></div>' +
       inputHtml(cfg.placeholder || 'bist  /  du bist') + keysHtml() +
       '<div class="fb" data-r="f"></div><div class="row"><button class="b p" data-r="btn">' + tx('comprobar') + '</button></div>' +
@@ -512,14 +519,18 @@ var Motor = (function () {
     var items = mod[cfg.fuente || 'producir'];
     var mazo = Mazo(items, function (x) { return x.id; });
     el.innerHTML = '<div class="prompt frase" data-r="p"></div><div class="promptsub" data-r="s"></div>' +
+      (cfg.grabar ? '<div data-r="gr"></div>' : '') +
       '<div class="resp" data-r="r" style="display:none"></div>' +
       '<div class="row" data-r="r1"><button class="b p" data-r="rev">' + tx('revelar') + '</button></div>' +
       '<div class="row" data-r="r2" style="display:none"><button class="b r" data-r="mal">' + tx('casi') + '</button><button class="b g" data-r="bien">' + tx('loDije') + '</button></div>' +
       '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
-    var cur = null, state = 0, marcar = Marcador(q(el, 'sc')), r = q(el, 'r');
+    var cur = null, state = 0, marcar = Marcador(q(el, 'sc')), r = q(el, 'r'), veces = 0;
     function nuevo() {
       state = 0; cur = mazo.siguiente();
-      q(el, 'p').innerHTML = cur.pregunta;
+      /* decirPregunta: la pregunta está en el idioma que estudias → 🔊, y suena sola desde la 2.ª. */
+      q(el, 'p').innerHTML = cur.pregunta + (cfg.decirPregunta ? say(cur.pregunta) : '');
+      if (cfg.decirPregunta && veces++) Voz.hablar(sinHtml(cur.pregunta));
+      if (cfg.grabar) grabadora(q(el, 'gr'));
       q(el, 's').innerHTML = cur.sub || cfg.sub || tx('producirSub');
       r.style.display = 'none'; r.innerHTML = '';
       q(el, 'r1').style.display = ''; q(el, 'r2').style.display = 'none';
@@ -547,6 +558,31 @@ var Motor = (function () {
     });
     nuevo();
   };
+
+  /* ---------- Grabadora: grabarte y escucharte (solo https + navegador con micrófono) ----------
+     Para hablar en voz alta de verdad: grabas tu respuesta, la oyes y la comparas con el modelo.
+     Sin soporte (file://, navegador viejo) no se muestra nada. */
+  var puedeGrabar = function () { return !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); };
+  function grabadora(host) {
+    if (!host) return;
+    if (!puedeGrabar()) { host.innerHTML = ''; return; }
+    host.innerHTML = '<div class="grab"><button type="button" class="b" data-r="g">' + tx('grabar') + '</button><audio data-r="au" controls style="display:none"></audio></div>';
+    var b = q(host, 'g'), au = q(host, 'au'), rec = null, trozos = [], stream = null;
+    b.onclick = function () {
+      if (rec && rec.state === 'recording') { rec.stop(); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        stream = s; trozos = [];
+        rec = new MediaRecorder(s);
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) trozos.push(e.data); };
+        rec.onstop = function () {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          au.src = URL.createObjectURL(new Blob(trozos, { type: rec.mimeType || 'audio/mp4' }));
+          au.style.display = ''; b.textContent = tx('grabarOtra'); b.classList.remove('rec');
+        };
+        rec.start(); b.textContent = tx('grabando'); b.classList.add('rec');
+      }, function () { host.innerHTML = '<p class="note">' + tx('sinMic') + '</p>'; });
+    };
+  }
 
   /* ---------- Pares: equivalencias de vocabulario (generativo) ----------
      Usa los ítems de mod.vocabulario que tengan campo 'us' (equivalente americano).
@@ -975,15 +1011,22 @@ var Motor = (function () {
     });
     return n;
   }
+  /* Prefijos de ids de todos los módulos de un idioma (para el centro «Hoy»). */
+  function prefijosDe(clave) {
+    var ps = [];
+    modulosDe(clave).forEach(function (k) { var m = MODULOS[k]; ps.push(m.prefijo); (m.prefijosExtra || []).forEach(function (p) { ps.push(p); }); });
+    return ps;
+  }
   DRILLS.progreso = function (el, cfg, mod) {
+    var pref = mod.hub ? prefijosDe(IDI.clave) : mod.prefijo;
     function pintar() {
-      var r = Progreso.resumen(mod.prefijo), fl = Progreso.fallados(mod.prefijo, 25);
+      var r = Progreso.resumen(pref), fl = Progreso.fallados(pref, 25);
       el.innerHTML =
-        '<div class="card"><h2>' + tx('progTit') + '</h2>' +
+        '<div class="card"><h2>' + tx(mod.hub ? 'progTitHub' : 'progTit') + '</h2>' +
         (Progreso.persistente ? '' : '<div class="warn">' + tx('noGuarda') + '</div>') +
         '<div class="stats"><div><b>' + r.vistos + '</b><span>' + tx('vistos') + '</span></div><div><b style="color:var(--ok)">' + r.dominados + '</b><span>' + tx('dominados') + '</span></div>' +
         '<div><b>' + r.proceso + '</b><span>' + tx('enProceso') + '</span></div><div><b style="color:var(--bad)">' + r.flojos + '</b><span>' + tx('flojos') + '</span></div></div>' +
-        '<p class="note" style="margin:6px 0 0">' + tx('progNota', contarItems(mod)) + '</p></div>' +
+        '<p class="note" style="margin:6px 0 0">' + tx('progNota', mod.hub && Motor.Indice ? Motor.Indice.tamano(IDI.clave) : contarItems(mod)) + '</p></div>' +
         '<div class="card"><h2>' + tx('masFallas') + '</h2>' +
         (fl.length ? '<p class="note">' + tx('masFallasNota') + '</p>' + fl.map(function (x) {
           var e = x.etiqueta || { de: x.id, es: '' };
@@ -999,7 +1042,7 @@ var Motor = (function () {
         '<div class="row"><button class="b" data-r="ex">' + tx('exportar') + '</button><button class="b" data-r="im">' + tx('importar') + '</button></div>' +
         '<textarea class="t" data-r="ta" style="display:none"></textarea>' +
         '<div class="row" data-r="okrow" style="display:none"><button class="b p" data-r="ok">' + tx('importarEste') + '</button></div>' +
-        '<div class="row"><button class="b r" data-r="del">' + tx('borrarMod') + '</button></div></div>';
+        (mod.hub ? '' : '<div class="row"><button class="b r" data-r="del">' + tx('borrarMod') + '</button></div>') + '</div>';
       pintarVoz();
       q(el, 'voz').onchange = function () { Voz.fijar(this.value); pintarVoz(); Voz.hablar(Voz.conf.prueba); };
       q(el, 'probar').onclick = function () { Voz.hablar(Voz.conf.prueba); };
@@ -1013,7 +1056,7 @@ var Motor = (function () {
         try { var n = Progreso.importar(ta.value); alert(tx('importado', n)); pintar(); }
         catch (e) { alert(tx('importMal')); }
       };
-      q(el, 'del').onclick = function () { if (confirm(tx('borrarSeguro'))) { Progreso.borrar(mod.prefijo); pintar(); } };
+      if (q(el, 'del')) q(el, 'del').onclick = function () { if (confirm(tx('borrarSeguro'))) { Progreso.borrar(mod.prefijo); pintar(); } };
     }
     function pintarVoz() {
       var sel = q(el, 'voz'), info = q(el, 'vozinfo'); if (!sel || !el.isConnected) return;
@@ -1039,11 +1082,17 @@ var Motor = (function () {
   function guardarPref(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function leerPref(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var idiomaDe = function (mod) { return IDIOMAS[mod.idioma || 'de'] || IDIOMAS.de; };
-  function modulosDe(clave) { return Object.keys(MODULOS).sort().filter(function (k) { return idiomaDe(MODULOS[k]).clave === clave; }); }
+  /* Orden: por clave, salvo que el módulo declare orden (número; sin él = 0). Los mazos extra (orden: 1) van al final. */
+  function modulosDe(clave) {
+    return Object.keys(MODULOS).sort(function (a, b) { return ((MODULOS[a].orden || 0) - (MODULOS[b].orden || 0)) || (a < b ? -1 : a > b ? 1 : 0); })
+      .filter(function (k) { return idiomaDe(MODULOS[k]).clave === clave; });
+  }
   function ultimoModulo(clave) {
     var keys = modulosDe(clave), pref = leerPref(IDIOMAS[clave].claveModulo);
     return keys.indexOf(pref) >= 0 ? pref : IDIOMAS[clave].inicial === 'primero' ? keys[0] : keys[keys.length - 1];
   }
+
+  function hubDe(clave) { return modulosDe(clave).filter(function (k) { return MODULOS[k].hub; })[0] || null; }
 
   function usarIdioma(idi) {
     IDI = idi;
@@ -1130,11 +1179,13 @@ var Motor = (function () {
     el.innerHTML = '<div class="hero"><img src="assets/icon-192.png" alt=""><h1>Soltura</h1><p>¿Qué toca hoy?</p></div>' +
       idiomas.map(function (k) {
         var idi = IDIOMAS[k], r = { vistos: 0, dominados: 0, flojos: 0 };
-        modulosDe(k).forEach(function (m) { var x = Progreso.resumen(MODULOS[m].prefijo); r.vistos += x.vistos; r.dominados += x.dominados; r.flojos += x.flojos; });
-        var ult = MODULOS[ultimoModulo(k)];
+        r = Progreso.resumen(prefijosDe(k));
+        var hub = hubDe(k), ult = MODULOS[hub || ultimoModulo(k)];
         var en = idi.ui === 'en';
-        var stats = r.vistos
-          ? r.dominados + (en ? ' mastered' : ' dominados') + (r.flojos ? ' · <span class="bad">' + r.flojos + (en ? ' shaky' : ' flojos') + '</span>' : '')
+        var pend = hub && Motor.Indice ? Motor.Indice.pendientes(k).length : 0;
+        var stats = hub && r.vistos ? '<span class="pend">' + tx('pendientesHoy', pend) + '</span>' + (r.flojos ? ' · <span class="bad">' + r.flojos + (r.flojos === 1 ? ' flojo' : ' flojos') + '</span>' : '')
+          : r.vistos
+          ? r.dominados + (en ? ' mastered' : ' dominados') + (r.flojos ? ' · <span class="bad">' + r.flojos + (en ? ' shaky' : r.flojos === 1 ? ' flojo' : ' flojos') + '</span>' : '')
           : (en ? 'Not started yet' : 'Sin empezar');
         return '<button class="idioma" data-i="' + k + '">' + idi.emblema +
           '<span class="txt"><b>' + (en ? idi.nativo : idi.nombre) + '</b><span class="niv">' + idi.nivel + '</span>' +
@@ -1142,7 +1193,7 @@ var Motor = (function () {
           '<span class="cont">' + (en ? 'Continue: ' : 'Seguir: ') + esc(ult.nombreCorto || ult.titulo) + '</span></span><span class="flecha">›</span></button>';
       }).join('');
     el.querySelectorAll('.idioma').forEach(function (b) {
-      b.onclick = function () { var k = b.dataset.i; usarIdioma(IDIOMAS[k]); renderModulo(ultimoModulo(k)); };
+      b.onclick = function () { var k = b.dataset.i; usarIdioma(IDIOMAS[k]); renderModulo(hubDe(k) || ultimoModulo(k)); };
     });
     window.scrollTo(0, 0);
   }
@@ -1158,8 +1209,11 @@ var Motor = (function () {
   }
 
   return {
-    iniciar: iniciar, inicio: inicio, DRILLS: DRILLS,
+    iniciar: iniciar, inicio: inicio, DRILLS: DRILLS, textos: textos, Indice: null,
     get idioma() { return IDI; },
-    util: { norm: norm, normResp: normResp, stripP: stripP, num2de: num2de, numPartes: numPartes, normNum: normNum, colorize: colorize, clasePlural: clasePlural, say: say, tx: tx }
+    modulosDe: modulosDe, prefijosDe: prefijosDe,
+    util: { norm: norm, normResp: normResp, stripP: stripP, num2de: num2de, numPartes: numPartes, normNum: normNum, colorize: colorize, colorPl: colorPl, clasePlural: clasePlural, say: say, tx: tx,
+            q: q, esc: esc, shuffle: shuffle, pick: pick, sinHtml: sinHtml, cap: cap, litH: litH, keysHtml: keysHtml, inputHtml: inputHtml, tieneUmlautDe: tieneUmlautDe,
+            Marcador: Marcador, Mazo: Mazo, onKey: onKey, grabadora: grabadora, puedeGrabar: puedeGrabar }
   };
 })();

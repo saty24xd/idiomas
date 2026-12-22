@@ -5,9 +5,10 @@
 MODULOS['en-02-aussie'] = {
   idioma: 'en',
   prefijo: 'au.oz',
-  nombreCorto: 'Aussie English',
+  orden: 1,                 // extra: después de los mazos de inglés americano
+  nombreCorto: 'Extra · Aussie',
   titulo: 'Aussie English',
-  subtitulo: 'Slang, culture, and all the stuff nobody explains.',
+  subtitulo: 'Extra, for understanding Aussies: slang, culture, and all the stuff nobody explains. You don’t need to use it.',
 
   vocabulario: {
     'Everyday': [

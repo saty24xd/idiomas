@@ -88,14 +88,53 @@ var Voz = (function () {
     var v = otro ? mejor(c, ordenar(c)) : voz;
     var u = new SpeechSynthesisUtterance(texto);
     u.lang = c.lang;
-    u.rate = rate || (lento ? Math.min(0.6, c.rate * 0.7) : c.rate);
+    u.rate = rate || (lento ? Math.min(0.6, c.rate * 0.7) : c.rate * multVel());
     if (v && leerLS(c.claveVoz) !== SISTEMA) u.voice = v;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
 
+  /* Velocidad general del idioma (🐢 lento / normal / 🐇 rápido), por dispositivo.
+     Multiplica el rate del idioma: alemán 0.85 → 0.64 / 0.85 / 1.02. */
+  var VEL = { lento: 0.75, normal: 1, rapido: 1.2 };
+  function claveVel() { return 'soltura.vel.' + (idi.clave || 'de'); }
+  function nivelVel() { var v = leerLS(claveVel()); return VEL[v] ? v : 'normal'; }
+  function multVel() { return VEL[nivelVel()]; }
+
+  /* Diálogo con dos voces: lineas [{texto, voz:'f'|'m'}]. Busca una voz femenina y otra masculina
+     del idioma (por nombre: Anna, Helena… / Markus, Yannick, Viktor…); si solo hay una, la segunda
+     suena más grave. o.alLinea(i) al empezar cada línea, o.alFin() al terminar. */
+  var FEM = /\b(anna|helena|petra|marlene|vicki|katja|hedda|ilse|amelie|amélie|elke|eva|katharina|sara|nora|karen|catherine|samantha|ava|allison|susan|zoe|nicky|serena|kate)\b/i;
+  var MASC = /\b(markus|yannick|viktor|martin|hans|stefan|klaus|conrad|killian|jonas|florian|bernd|thomas|daniel|evan|aaron|lee|tom|alex|fred|arthur|gordon|nathan|oliver|rishi)\b/i;
+  function dialogo(lineas, o) {
+    if (!soporta || !lineas.length) return;
+    o = o || {};
+    var c = conf(), principal = voz, sis = leerLS(c.claveVoz) === SISTEMA;
+    var pick = function (re) { return candidatas.filter(function (v) { return re.test(v.name || ''); })[0] || null; };
+    var vf = principal && FEM.test(principal.name) ? principal : pick(FEM);
+    var vm = principal && MASC.test(principal.name) ? principal : pick(MASC);
+    var otra = candidatas.filter(function (v) { return v !== principal; })[0] || null;
+    if (!vf && !vm) { vf = principal; vm = otra || principal; }
+    else if (!vf) vf = vm === principal ? (otra || vm) : principal;
+    else if (!vm) vm = vf === principal ? (otra || vf) : principal;
+    speechSynthesis.cancel();
+    lineas.forEach(function (l, i) {
+      var u = new SpeechSynthesisUtterance(l.texto);
+      var v = l.voz === 'm' ? vm : vf;
+      u.lang = c.lang; u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
+      if (v && !sis) u.voice = v;
+      if (vf === vm && l.voz === 'm') u.pitch = 0.75;
+      u.onstart = function () { if (o.alLinea) o.alLinea(i); };
+      if (i === lineas.length - 1) u.onend = function () { if (o.alFin) o.alFin(); };
+      speechSynthesis.speak(u);
+    });
+  }
+
   return {
-    hablar: hablar,
+    hablar: hablar, dialogo: dialogo,
+    parar: function () { if (soporta) speechSynthesis.cancel(); },
+    get velocidad() { return nivelVel(); },
+    ponerVelocidad: function (k) { if (VEL[k]) escribirLS(claveVel(), k === 'normal' ? '' : k); },
     usar: function (nuevo) { if (nuevo && nuevo !== idi) { idi = nuevo; elegir(); } },
     get idioma() { return idi; },
     get disponible() { return !!voz; },

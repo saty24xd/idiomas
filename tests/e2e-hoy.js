@@ -1,0 +1,115 @@
+// Centro «☀️ Hoy» del alemán + Modul 4. Lo llama e2e.js (misma página, mismo ok/txt/shot).
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+module.exports = async ({ page, ok, txt, shot, url }) => {
+  console.log('MODUL 4 + ☀️ HOY');
+
+  // ---------- datos: ids únicos y con su prefijo, en todos los módulos de alemán ----------
+  const datos = await page.evaluate(() => {
+    const dups = [], malPref = [], visto = {};
+    Object.keys(MODULOS).filter(k => MODULOS[k].idioma === 'de').forEach(k => {
+      const m = MODULOS[k], pref = [m.prefijo].concat(m.prefijosExtra || []);
+      (function walk(o) {
+        if (Array.isArray(o)) return o.forEach(walk);
+        if (!o || typeof o !== 'object') return;
+        if (typeof o.id === 'string' && !(o.regla && o.items)) {   // los patrones (v2, perf…) no son ítems
+          if (visto[o.id]) dups.push(o.id); visto[o.id] = 1;
+          if (!pref.some(p => o.id.startsWith(p + '.'))) malPref.push(k + ':' + o.id);
+        }
+        Object.keys(o).forEach(x => { if (x !== 'pestanas') walk(o[x]); });
+      })(m);
+    });
+    const pats = Motor.Indice.patrones('de').map(x => ({ id: x.p.id, n: x.ids.length, propios: x.p.items.length, desde: (x.p.desde || []).length }));
+    const hub = MODULOS['de-00-hoy'];
+    const desdeRoto = [];
+    hub.muster.forEach(p => [].concat(p.desde || []).forEach(d => {
+      const m = MODULOS[d.mod];
+      if (!m) return desdeRoto.push(p.id + '→' + d.mod);
+      if (d.lista && !(m[d.lista] || []).some(x => !d.foco || x.foco === d.foco)) desdeRoto.push(p.id + '→' + d.mod + '.' + d.lista + (d.foco ? '/' + d.foco : ''));
+    }));
+    const histMal = hub.historias.filter(h => !h.lineas.every(l => hub.personajes[l.p]) || !h.preguntas.length).map(h => h.id);
+    const sinLit = hub.muster.filter(p => !p.ejemplos.every(e => e.lit)).map(p => p.id);
+    return { dups, malPref, pats, desdeRoto, histMal, sinLit, tam: Motor.Indice.tamano('de'), mods: Motor.modulosDe('de') };
+  });
+  ok(datos.dups.length === 0, 'alemán: ids únicos ' + datos.dups.slice(0, 5).join(', '));
+  ok(datos.malPref.length === 0, 'alemán: cada id lleva el prefijo de su módulo ' + datos.malPref.slice(0, 5).join(', '));
+  ok(datos.mods.join(',') === 'de-00-hoy,modul-01,modul-02,modul-03,modul-04', 'módulos de alemán: ' + datos.mods.join(','));
+  ok(datos.tam > 1000, 'índice global: ' + datos.tam + ' ítems');
+  ok(datos.pats.length === 13 && datos.pats.every(p => p.n >= 8 && p.n > p.propios - 1), 'patrones: los 13 tienen ≥ 8 ítems y resuelven sus «desde»: ' + datos.pats.map(p => p.id + ':' + p.n).join(' '));
+  ok(datos.desdeRoto.length === 0, 'patrones: todo «desde» apunta a una lista/foco que existe ' + datos.desdeRoto.join(', '));
+  ok(datos.histMal.length === 0, 'historias: personajes válidos y con preguntas ' + datos.histMal.join(','));
+  ok(datos.sinLit.length === 0, 'patrones: todo ejemplo lleva lit ' + datos.sinLit.join(','));
+
+  // ---------- Modul 4: todas las pestañas con contenido ----------
+  await page.goto(url + '#modul-04/voc'); await page.reload(); await sleep(150);
+  ok((await txt('#h1')).includes('10–12'), 'título M4: ' + await txt('#h1'));
+  const t4 = await page.$$eval('nav button', b => b.map(x => x.dataset.t));
+  ok(t4.length === 11, 'M4: 11 pestañas: ' + t4.join('|'));
+  for (const t of t4) {
+    await page.click(`nav button[data-t="${t}"]`); await sleep(80);
+    const n = await page.$eval('#' + t, e => e.innerText.trim().length).catch(() => 0);
+    ok(n > 40, 'M4 pestaña ' + t + ' con contenido (' + n + ' car.)');
+  }
+  await page.click('nav button[data-t="voc"]'); await sleep(60);
+  ok(!!(await page.$('#voc .emo')), 'M4: las flashcards muestran emoji');
+  await page.click('nav button[data-t="trenn"]'); await sleep(60);
+  ok(!/Todos/.test(await txt('#trenn') || ''), 'M4 Separables: sin «Todos» (no mezcla war/hatte)');
+  await shot('m4-trenn');
+
+  // ---------- inicio: tarjeta del alemán abre el centro Hoy ----------
+  await page.goto(url); await sleep(120);
+  ok(/para repasar hoy/.test(await txt('#inicio .idioma[data-i=de] .st')), 'inicio: «N para repasar hoy»');
+  await page.click('#inicio .idioma[data-i=de]'); await sleep(150);
+  ok(/repaso de hoy/.test(await txt('#h1')), 'el alemán abre ☀️ Hoy');
+  const th = await page.$$eval('nav button', b => b.map(x => x.dataset.t));
+  ok(th.join('|') === 'hoy|gram|oir|hablar|progreso', 'pestañas del centro: ' + th.join('|'));
+  ok(/chequeo/i.test(await txt('#hoy')), 'Hoy ofrece el chequeo de gramática');
+  await shot('hoy-portada');
+
+  // ---------- una sesión de Hoy entera ----------
+  const plan = await page.evaluate(() => Motor.practica.armarHoy('de').lista.length);
+  ok(plan >= 12 && plan <= 30, 'plan de hoy: ' + plan + ' ítems');
+  await page.click('#hoy [data-r=go]'); await sleep(100);
+  let pasos = 0, atasco = '';
+  for (; pasos < 80; pasos++) {
+    if (await page.$('#hoy .hoy') || !(await page.$('#hoy [data-r=t]'))) break;
+    const inp = await page.$('#hoy input.t:not([readonly])');
+    if (inp) { await inp.type('Ich habe keine Zeit'); await page.keyboard.press('Enter'); await sleep(40); const nx = await page.$('#hoy [data-r=nx]'); if (nx) await nx.click(); await sleep(40); continue; }
+    const opt = await page.$('#hoy .opt:not([disabled])');
+    if (opt) { await opt.click(); await sleep(900); const nx = await page.$('#hoy [data-r=nx]'); if (nx) await nx.click(); await sleep(40); continue; }
+    const w = await page.$$('#hoy .pool .w');
+    if (w.length) { for (const b of w) await b.click(); await page.click('#hoy [data-r=ok]'); await sleep(40); const nx = await page.$('#hoy [data-r=nx]'); if (nx) await nx.click(); await sleep(40); continue; }
+    const rev = await page.$('#hoy [data-r=rev]');
+    if (rev) { await rev.click(); await sleep(40); await page.click('#hoy [data-r=bien]'); await sleep(40); continue; }
+    const nx = await page.$('#hoy [data-r=nx]'); if (nx) { await nx.click(); await sleep(40); continue; }
+    atasco = (await txt('#hoy')).slice(0, 150); break;
+  }
+  ok(!atasco && /bien/.test(await txt('#hoy')), 'la sesión de Hoy llega al final (' + pasos + ' pasos) ' + atasco);
+  await shot('hoy-fin');
+  const reg = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aleman.progreso.v1')).items).length);
+  ok(reg >= 12, 'la sesión registró ' + reg + ' ítems');
+
+  // ---------- gramática, escuchar, hablar ----------
+  await page.click('nav button[data-t=gram]'); await sleep(80);
+  ok((await page.$$('#gram .patcard')).length === 13, 'Gramática: 13 patrones');
+  await page.click('#gram .patcard[data-p=perf]'); await sleep(80);
+  ok(!!(await page.$('#gram .sk')), 'patrón Perfekt: con diagrama');
+  await page.click('nav button[data-t=oir]'); await sleep(80);
+  ok((await page.$$('#oir button[data-h]')).length >= 6, 'Escuchar: chips de las historias');
+  await page.click('#oir [data-r=play]'); await sleep(150);
+  ok(!/Parar/.test(await txt('#oir [data-r=play]') || ''), 'historia sin voz: no se queda en «Parar»');
+  await page.click('nav button[data-t=hablar]'); await sleep(80);
+  ok((await txt('#hablar')).length > 40, 'Hablar con contenido');
+
+  // ---------- migración: progreso viejo (sin i/n) vuelve como pendiente ----------
+  await page.evaluate(() => {
+    const u = Date.now() - 20 * 86400000;
+    localStorage.setItem('aleman.progreso.v1', JSON.stringify({ v: 1, items: {
+      'm1.verb.arbeiten.du': { a: 1, f: 2, r: 0, u }, 'm2.verb.sehen.du': { a: 3, f: 0, r: 3, u }, 'm3.verb.koennen.ich': { a: 1, f: 0, r: 1, u } } }));
+  });
+  await page.goto(url); await page.reload(); await sleep(150);
+  const st = await txt('#inicio .idioma[data-i=de] .st');
+  ok(/^3 para repasar hoy · 1 flojo$/.test(st), 'progreso de antes: los 3 ítems viejos vuelven como pendientes: ' + st);
+  const ven = await page.evaluate(() => Motor.Indice.pendientes('de'));
+  ok(ven[0] === 'm1.verb.arbeiten.du', 'pendientes: primero lo flojo: ' + ven.join(','));
+};

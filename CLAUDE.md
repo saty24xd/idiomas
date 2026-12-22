@@ -1,4 +1,4 @@
-# Soltura — app de repaso de idiomas (alemán + inglés australiano)
+# Soltura — app de repaso de idiomas (alemán + inglés americano)
 
 Contexto para Claude Code. Léelo entero antes de tocar nada.
 
@@ -7,19 +7,41 @@ Contexto para Claude Code. Léelo entero antes de tocar nada.
 **Soltura** (antes «Repaso Alemán»): una sola app con **selector de idioma** al
 abrirla. Estática, sin build, sin dependencias, offline. Hoy:
 
-- **Alemán** (interfaz en español) — exámenes de Momente A1.1 (Hueber). Un módulo
-  del libro = un archivo de datos: **Modul 1 (L1–3)**, **Modul 2 (L4–6)** y **Modul 3 (L7–9)**.
+- **Alemán** (interfaz en español) — Momente A1 (Hueber). Un módulo del libro = un archivo
+  de datos: **Modul 1 (L1–3)**, **2 (L4–6)**, **3 (L7–9)**, **4 (L10–12)**. Encima, el centro
+  **☀️ Hoy** (`data/de/00-hoy.js` + `practica.js`): sesión diaria mezclada con repetición
+  espaciada, gramática por patrones, escucha y producción. Ver «Reenfoque: dominar» abajo.
 - **English** (interfaz y explicaciones **todo en inglés**, decisión del usuario) —
-  perfeccionamiento C2 enfocado en **inglés australiano**: 5 mazos (Phrasal verbs,
-  Aussie English, US → AU, Natural English, Speaking). Ver «Inglés» abajo.
-  Se puede **escuchar con acento 🇦🇺 Aussie o 🇺🇸 American** (selector en la cabecera, ver «Acentos»).
+  perfeccionamiento C2 en **inglés americano** (desde 2026-12-22; antes australiano):
+  Phrasal verbs, Natural English, Speaking + dos mazos **extra** para entender a los
+  australianos (Aussie, AU ↔ US). Ver «Inglés» abajo.
+  Se escucha en **🇺🇸 American** por defecto, o 🇦🇺 Aussie (selector en la cabecera, ver «Acentos»).
 - **A futuro (solo anotado, no construir hasta que lo pida):** portugués e indonesio.
 
 Lo de abajo sobre exámenes, libro y fotos es del **alemán**.
 
 El usuario es hispanohablante (inglés C2: se pueden usar cognados EN como
-puente), estudia alemán desde cero y usa esto la noche antes del examen. Cada
-minuto cuenta: la app tiene que ir al grano. Divertida, pero no superficial.
+puente) y estudia alemán desde cero. Aprobó el A1.1 (dic. 2026) pero sentía que la app
+servía para aprobar, no para dominar: el A1.2 empieza el **2027-01-11**. La app tiene
+que ir al grano. Divertida, pero no superficial.
+
+## Reenfoque: dominar, no aprobar (2026-12-22)
+
+Lo más flojo según él: **gramática** y **escucha**; y no se atreve a hablar sin apuntes. Por eso:
+
+- **☀️ Hoy** es la puerta del alemán (la tarjeta del inicio abre ahí). Cada día: el patrón
+  de gramática más flojo (4) + lo que toca repasar (hasta 12) + algo nuevo si falta (≤ 8,
+  rotando módulos) + 3 dictados + 1 «di en voz alta». Racha en `Progreso.meta('racha')`.
+- **🔍 Chequeo** (3 preguntas por patrón): el diagnóstico; su resultado ordena los patrones.
+- **Gramática por patrones** (`muster` en 00-hoy.js): 13 patrones (V2, Satzklammer, Akk,
+  trennbar, Perfekt…). Cada uno: regla, diagrama de posiciones (`.sk`), ejemplos con `lit`,
+  trampa y sus ítems: propios (`mu.<pat>.*`) + los que ya existen en los módulos (`desde`).
+  Escalera elige → orden → escribe → di.
+- **Escuchar**: mini-historias a dos voces (`historias`, ids `hg.*`) con velocidad
+  🐢/normal/🐇, preguntas, y **dictado** de cualquier frase de cualquier módulo.
+- **Hablar**: situación en alemán → lo dices → 🎙 te grabas y te escuchas → modelo.
+- **Toda la gramática nueva del A1.2** entra así: datos en `modul-0N.js` + su patrón en
+  `00-hoy.js` (nuevo o ampliando uno con `desde`). Si no, no aparece en Hoy.
 
 ## Cómo se usa
 
@@ -71,7 +93,7 @@ en Soltura, 📈 Progreso → Importar. Luego ya puede borrar el viejo.
   Contenido leído → Voces → Alemán (p. ej. Anna) / Inglés → **Inglés (Australia)** / **Inglés
   (EE. UU.) → Evan (Mejorada)** (la que usa para el acento US). Reabrir la app.
 - **Suena una voz que no quiero (p. ej. Anna en vez de Viktor Enhanced):** la app NO usa la
-  voz elegida en Ajustes; elige la mejor (acento preferido de-DE / en-AU primero, luego
+  voz elegida en Ajustes; elige la mejor (acento preferido de-DE / en-US primero, luego
   Premium > Enhanced) o la fijada en 📈 Progreso → 🔊 Voz (una por idioma y acento, por dispositivo).
   En inglés, si la que suena no es del acento elegido, Progress lo avisa. Tras instalar una voz,
   cerrar y reabrir la app. El selector solo ofrece voces del acento activo y oculta las de
@@ -91,8 +113,11 @@ index.html            → shell: barra (Soltura + «Idiomas»), #inicio, cabecer
 app.css               → estilos (variables en :root)
 idiomas.js            → IDIOMAS: registro de idiomas (voz, teclas, idioma de interfaz, emblema)
 engine.js             → motor, drills genéricos, textos de interfaz es/en (TX). SIN contenido
-progreso.js           → Progreso.registrar / fallados / resumen (Base 2). Un solo almacén para todos los idiomas
-audio.js              → Voz: hablar(texto, rate, acento) con la voz del sistema del idioma/acento activo (Base 3)
+practica.js           → Índice global de ítems + tarea(un ítem cualquiera) + correr(sesión) + drills
+                        sesion (☀️ Hoy), chequeo, muster, historias, dictado, ia. Va DESPUÉS de engine.js
+progreso.js           → Progreso.registrar / fallados / resumen / vencidos / meta (Base 2, con repetición espaciada)
+audio.js              → Voz: hablar(texto, rate, acento), dialogo(lineas) a dos voces, velocidad (Base 3)
+data/de/00-hoy.js     → alemán: el centro ☀️ Hoy (hub: muster, historias, hablar). Sin vocabulario propio
 data/de/modul-0N.js   → alemán: un archivo por módulo del libro (MODULOS['modul-0N'])
 data/en/0N-*.js       → inglés: un archivo por mazo (MODULOS['en-0N-…'])
 assets/img/           → imágenes opcionales del vocabulario (Base 4)
@@ -112,7 +137,9 @@ fuentes/modul-01/original-index.html → la app original del Modul 1, de referen
   Con `#modul-02/voc` o `#en-02-aussie/listen` abre directo ese módulo/pestaña.
 - Cada módulo declara `idioma: 'de' | 'en'`. El selector de módulos muestra solo los
   del idioma activo. Último módulo por idioma: `IDIOMAS.xx.claveModulo` en localStorage.
-  La 1.ª vez: alemán abre el último módulo (el examen); inglés, el primer mazo (`inicial`).
+  La 1.ª vez: alemán abre el último módulo (o su hub ☀️ Hoy si existe: un módulo con `hub: true`,
+  y la tarjeta muestra «N para repasar hoy»); inglés, el primer mazo (`inicial`).
+- Orden del selector: por clave, salvo `orden` (número, por defecto 0; los mazos extra del inglés llevan 1).
 - **Añadir un idioma** (pt, id…): entrada en `idiomas.js` (lang, regex de voces, acento
   preferido, teclas especiales, `ui` = idioma de la interfaz, emblema SVG) + sus archivos
   `data/<xx>/` + líneas en `index.html` y `sw.js`. Si su interfaz no es es/en, añadir
@@ -140,7 +167,7 @@ Los scripts ya existen en `tests/` (no los necesita la app; solo para verificar)
 
 ```bash
 T=<carpeta temporal>; mkdir -p "$T" && cd "$T" && npm init -y && npm i puppeteer-core@23
-NODE_PATH="$T/node_modules" node tests/e2e.js "<ruta del proyecto>" "$T"   # M1–M3, inicio y los 5 mazos EN (~6 min); llama a e2e-ingles.js
+NODE_PATH="$T/node_modules" node tests/e2e.js "<ruta del proyecto>" "$T"   # M1–M3, M4 + ☀️ Hoy (e2e-hoy.js), inicio y los mazos EN (e2e-ingles.js), ~7 min
 NODE_PATH="$T/node_modules" node tests/voz.js "<ruta del proyecto>"        # 🔊 con voces simuladas (de-DE, en-AU, en-US) y acentos AU/US
 NODE_PATH="$T/node_modules" node tests/live.js                              # web publicada + modo offline
 ```
@@ -187,6 +214,12 @@ Progreso.resumen(modulo);         // vistos / dominados / flojos
 
 Con eso, el día que quieras repetición espaciada o una pantalla de "repasa
 tus 20 peores", se implementa en un sitio y funciona en toda la app.
+
+**Repetición espaciada (desde 2026-12-22):** cada ítem guarda `i` (intervalo en días) y `n`
+(cuándo vuelve). Acierto con el ítem vencido → 1 → 3 → ×2,3 días (máx. 120); acierto antes de
+tiempo → no crece; fallo → vuelve en 10 min. Los ítems viejos sin `i/n` se calculan solos de
+su estado. `Progreso.vencidos(prefijos)` = lo que toca hoy; `Progreso.meta(k, v)` = datos
+sueltos (chequeo, racha). Misma clave de almacén de siempre: no se pierde progreso.
 
 Persiste en `localStorage` con **try/catch obligatorio** y respaldo en memoria:
 abierto como `file://` algunos navegadores lo bloquean, y la app tiene que
@@ -237,10 +270,15 @@ no, sobre todo si la app sale del ordenador del usuario.
 
 1. **Bases** — HECHO (2026-12-06): motor/contenido separados, IDs, Progreso,
    audio, `img` opcional, PWA. Modul 1 verificado drill por drill.
-2. **Contenido** — Modul 2 HECHO. Modul 3 HECHO (2026-12-08: hobbies/können, Wochentage/Uhrzeit/am-um, Essen). Siguientes: un archivo de datos cada uno.
-3. **Pulido** — imágenes, repetición espaciada de verdad (hoy: lo fallado
-   vuelve a salir antes), sincronizar progreso entre dispositivos (hoy:
-   exportar/importar en la pestaña Progreso).
+2. **Contenido** — Modul 2 HECHO. Modul 3 HECHO (2026-12-08). Modul 4 HECHO (2026-12-22:
+   Reisen/Verkehr, trennbare Verben, Perfekt con haben/sein, war/hatte, Monate/Jahreszeiten,
+   Durchsagen; vocabulario con `emo`).
+3. **Reenfoque** — HECHO (2026-12-22): ☀️ Hoy, repetición espaciada, chequeo, patrones,
+   historias a dos voces, dictado, grabarse; inglés → americano.
+4. **Siguiente:** A1.2 (desde 2027-01-11), un `modul-0N.js` por módulo **directo en el formato
+   nuevo** (con `emo`, `lit`, frases con `foco`) + sus patrones e historias en `00-hoy.js`.
+   Pendiente opcional: `emo` en el vocabulario de M1–M3; sincronizar progreso entre
+   dispositivos (hoy: exportar/importar en la pestaña Progreso).
 
 ## Esquema de datos
 
@@ -254,7 +292,8 @@ MODULOS['modul-02'] = {
   pronombres: ['ich','du','er/es/sie','wir','ihr','sie/Sie'],  // etiquetas del drill de conjugación
 
   // Flashcards (+ fuente de los drills de artículos y plurales).
-  // genero: 'der'|'die'|'das'|null. plural/ejemplo/img/en opcionales.
+  // genero: 'der'|'die'|'das'|null. plural/ejemplo/img/en/emo opcionales.
+  // emo: emoji grande en la tarjeta (imagen sin archivos; desde M4).
   // en: cognado inglés como puente (solo si es real: Buch → book).
   // Artículos usa los que tienen genero + plural. pluralAlt: plurales también válidos.
   // sinArticulos: true → fuera del drill de artículos (días, comidas del día…).
@@ -269,6 +308,7 @@ MODULOS['modul-02'] = {
 
   // Conjugación. 6 formas; id de cada forma: id + '.' + ich|du|er|wir|ihr|sie
   // trampas: índices de las formas trampa (alimentan el filtro «⚠ Trampas»).
+  // En la pestaña, soloGrupos: true → sin set «Todos» (M4: «Separables» no mezcla war/hatte).
   verbos: {
     'sehen': { id: 'm2.verb.sehen', formas: ['sehe','siehst','sieht','sehen','seht','sehen'],
                tip: 'Cambio e→ie solo en du y er/es/sie.', grupo: 'vokalwechsel', trampas: [1,2] }
@@ -307,6 +347,31 @@ MODULOS['modul-02'] = {
 };
 ```
 
+### El hub ☀️ Hoy (`data/de/00-hoy.js`)
+
+```js
+MODULOS['de-00-hoy'] = {
+  idioma: 'de', hub: true, prefijo: 'mu',
+  prefijosExtra: ['hg'],               // otros prefijos que cuentan en su progreso (historias)
+  muster: [ { id: 'perf', icono, titulo, modulos: 'M4', regla: 'html',
+              diagrama: [ [p1, v, m, e], … ],          // posiciones: 1.ª, verbo, medio, final
+              ejemplos: [ { de, es, lit } ], trampa: 'html',
+              items: [ { id: 'mu.perf.1', tipo: 'elige'|'orden'|'escribe'|'di', … } ],
+              desde: [ { mod: 'modul-04', lista: 'frases', foco: 'perfekt' } ] // o { mod, verbos: 'trampas'|'grupo:x' }
+  } ],
+  personajes: { L: { nombre: 'Lena', voz: 'f' }, T: { …, voz: 'm' } },
+  historias: [ { id: 'hg.04', modulo: 'M4', titulo, lineas: [ { p: 'L', de, es } ],
+                 preguntas: [ { id: 'hg.04.q1', pregunta, correcta, distractores } ] } ],
+  hablar: [ { id: 'mu.hab.1', pregunta (en alemán), respuesta, alt, tip } ],
+  pestanas: [ hoy (drill sesion), gram (muster), oir (historias + dictado), hablar (producir + ia) ]
+};
+```
+
+El **Índice** (`Motor.Indice`, en practica.js) convierte todo lo de todos los módulos en
+ítems que `tarea()` sabe mostrar: `sust`/`tarjeta` (vocabulario), `conj` (verbo.forma),
+`escribe` y `dict` (`<id frase>.dict`) de las frases, `elige`/`hueco`/`di` de las listas,
+y lo del hub (incluidas las líneas de historia como dictado: `hg.0N.lK.dict`).
+
 IDs de drills generativos (no los declara el módulo): `<id sustantivo>.art.<nom|akk>.<def|indef|neg>[.pl]`,
 `<id sustantivo>.pron`, `<id sustantivo>.plural`, `gen.num.N`, `gen.oir.N`, `gen.precio`, `gen.abc.X`.
 
@@ -315,21 +380,25 @@ aquí mismo.
 
 ## Inglés (data/en/) — cómo es y cómo ampliarlo
 
-Para Sebastian: C2, vivió 6 meses en Colorado y 1 año en **Newcastle (NSW)**; quiere
-sonar natural en Australia (posible emigración). No hay libro: el contenido lo escribe
-Claude. Reglas:
+Para Sebastian: C2, vivió 6 meses en Colorado y 1 año en **Newcastle (NSW)**. Desde
+2026-12-22 el foco es **inglés americano, 100%** (decisión suya: con americano le entienden
+en todas partes, aunque se mude a Australia; no quiere forzar el acento aussie). Lo
+australiano queda en dos mazos **extra**, para entender. No hay libro: el contenido lo
+escribe Claude. Reglas:
 
 1. **Todo en inglés** (enunciados, definiciones, tips). Español solo en falsos amigos
    (p. ej. «(asistí a la reunión)»).
 2. **Slang con etiqueta honesta** (`uso`): `everyday`, `casual`, `slangy`, `regional`,
    `work`, `crude` ⚠, `dated` (cliché: entenderlo, no usarlo: crikey, strewth, fair dinkum).
    Nada inventado ni de postal turística. Si dice «eso no se dice en Newcastle», se corrige o se quita.
-3. **Regional = NSW/Newcastle por defecto** (schooner, cossie, joggers, Knights/NRL), marcando
-   las variantes de otros estados.
+3. **Americano por defecto** (ortografía US: color, organize; vocabulario US: apartment, cookout,
+   mom). Lo británico/australiano, marcado como tal (`uso: 'regional'` y una nota con el
+   equivalente US). En los mazos extra (Aussie, AU ↔ US): NSW/Newcastle por defecto.
 4. Nada de `<i>` en frases que se leen en voz alta: `sinHtml` borra el contenido de `<i>`. Usa `<b>`.
 5. Repo público: nada de apellido ni datos sensibles en los diálogos.
 
-Esquema de un mazo (ids `au.<mazo>.*`, prefijo = `prefijo` del mazo; nunca renumerar):
+Esquema de un mazo (ids `au.<mazo>.*`, prefijo = `prefijo` del mazo; nunca renumerar; el
+«au» es histórico, de cuando el foco era Australia: **no lo cambies**, es la clave del progreso):
 
 ```js
 MODULOS['en-02-aussie'] = {
@@ -347,18 +416,19 @@ MODULOS['en-02-aussie'] = {
 
 Pedido por el usuario (2026-12-06): escuchar también en americano; en su iPhone usa **Evan (Enhanced)**.
 
-- `IDIOMAS.en.acentos.{au,us}`: `lang`, `preferida`, `cercana`, `favorita` (US: `/^evan/i`, +25 pts),
+- `IDIOMAS.en.acentos.{us,au}`: `lang`, `preferida`, `cercana`, `favorita` (US: `/^evan\b/i`, +25 pts),
   `claveVoz` (AU conserva `soltura.voz.en`; US `soltura.voz.en.us`), `prueba`, `aviso`. Acento activo en
-  `soltura.acento.en` (por defecto el primero, AU).
-- Cabecera (`#acento`, solo si el idioma tiene acentos): «🔊 Accent [🇦🇺 Aussie] [🇺🇸 American]». Cambiarlo
+  `soltura.acento.en.v2` (por defecto el primero, **US**; la clave cambió de `soltura.acento.en` al pasar a
+  americano, para que todos arranquen en US).
+- Cabecera (`#acento`, solo si el idioma tiene acentos): «🔊 Accent [🇺🇸 American] [🇦🇺 Aussie]». Cambiarlo
   dice la frase de prueba y vale para todos los 🔊 del inglés (incluido 🎧 Listen). Progress muestra la voz del acento activo.
 - `say(texto, 'au'|'us')` / `data-acento` fija el acento de un texto concreto: en ítems con `us`
   (mazo US → AU, flashcards y `pares`) la palabra AU suena australiana y la US, americana, sea cual sea el activo.
 
-Mazos hoy: `en-01-phrasal` (au.pv), `en-02-aussie` (au.oz), `en-03-us-au` (au.us),
-`en-04-natural` (au.nat), `en-05-speaking` (au.sp). ~450 ítems. Ideas siguientes si las
-pide: workplace/entrevistas, inglés para trámites (lease, Medicare, super, TFN), idioms,
-pronunciación AU, preparación PTE/IELTS para la visa.
+Mazos hoy: `en-01-phrasal` (au.pv), `en-04-natural` (au.nat), `en-05-speaking` (au.sp) — americano;
+`en-02-aussie` (au.oz) y `en-03-us-au` (au.us) — extra, `orden: 1` (al final del selector). ~470 ítems.
+Ideas siguientes si las pide: workplace/entrevistas, idioms americanos, pronunciación US
+(flap t, reducciones: gonna, wanna, kinda), preparación PTE/IELTS para una visa.
 
 ## Drills que ya existen (reutilízalos)
 
@@ -377,7 +447,15 @@ pronunciación AU, preparación PTE/IELTS para la visa.
 | `alfabeto_tabla` / `alfabeto_quiz` | Tabla (tocar = oír) y quiz | — |
 | `speaking` | Ficha + diálogos con modo ensayo (tapa tu rol) + rescate + prompt IA | — |
 | `chuleta` | Tarjetas de referencia | — |
-| `progreso` | Automático: resumen, lo que más fallas, exportar/importar | — |
+| `progreso` | Automático: resumen, lo que más fallas, exportar/importar. En un hub: todo el idioma | — |
+| `sesion` | ☀️ Hoy: portada (racha, nº de ítems, chequeo) y la sesión mezclada (`correr`) | — |
+| `muster` | Patrones: tarjetas con medidor → detalle (diagrama, ejemplos, trampa) → «Practicar» (escalera) | — |
+| `historias` | Mini-historia a dos voces, resalta la línea, velocidad, texto borroso, luego preguntas | — |
+| `dictado` | Oír → escribir, con diff palabra a palabra. Chips por módulo, historias, ★ fallos. Empieza con botón | — |
+| `ia` | Prompt para practicar con una IA | — |
+
+`producir` admite además `decirPregunta` (🔊 y la dice sola desde la 2.ª) y `grabar` (🎙 grabarse y
+escucharse; MediaRecorder, sin subir nada). `opciones` dice la respuesta en el hub automáticamente.
 
 Todos registran en `Progreso` y usan el mismo «mazo»: baraja sin repetir, lo
 fallado vuelve a salir a las 2–4 preguntas y lo «flojo» de otras sesiones sale primero.

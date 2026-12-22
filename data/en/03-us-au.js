@@ -1,12 +1,14 @@
-/* Inglés C2 · US → AU: desaprender el americano (vocabulario y ortografía).
+/* Inglés C2 · AU ↔ US (extra desde 2026-12-22, cuando el inglés pasó a americano): entender
+   las palabras australianas y saber su equivalente americano (vocabulario y ortografía).
    Ítems de vocabulario: t = palabra australiana, us = la americana, def = us
    (el drill «pares» usa t/us). ids: au.us.* — nunca renumerar. */
 MODULOS['en-03-us-au'] = {
   idioma: 'en',
   prefijo: 'au.us',
-  nombreCorto: 'US → AU',
-  titulo: 'US → AU',
-  subtitulo: 'Unlearning the American: the words and spelling that give you away.',
+  orden: 1,                 // extra: después de los mazos de inglés americano
+  nombreCorto: 'Extra · AU ↔ US',
+  titulo: 'AU ↔ US',
+  subtitulo: 'Extra: the Aussie words you’ll hear, and the American word you’d use.',
 
   vocabulario: {
     'Clothes & kids': [
@@ -115,8 +117,8 @@ MODULOS['en-03-us-au'] = {
   ],
 
   pestanas: [
-    { id: 'cards', nombre: 'Cards', bloques: [{ drill: 'flashcards', nota: 'Front: the Aussie word. Back: what an American would say.' }] },
+    { id: 'cards', nombre: 'Cards', bloques: [{ drill: 'flashcards', nota: 'Front: the Aussie word you’ll hear. Back: the American word you’d use.' }] },
     { id: 'match', nombre: 'Match', bloques: [{ drill: 'pares', h2: 'US ↔ AU', nota: 'Switch direction with the chips.' }] },
-    { id: 'spelling', nombre: 'Spelling', bloques: [{ drill: 'opciones', fuente: 'ortografia', h2: 'Australian spelling', nota: 'Set your phone and laptop keyboard to English (Australia) and it will flag these for you.', puntuar: true }] }
+    { id: 'spelling', nombre: 'Spelling', bloques: [{ drill: 'opciones', fuente: 'ortografia', h2: 'Australian spelling', nota: 'Just to recognize it: you write American (color, organize, center). Aussies and Brits write it this way.', puntuar: true }] }
   ]
 };

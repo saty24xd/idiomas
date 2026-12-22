@@ -27,7 +27,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   const tabs1 = await page.$$eval('nav button', b => b.map(x => x.textContent));
   ok(tabs1.join('|') === 'Vocabulario|Conjugar|Preguntar|du / Sie|Números|Alfabeto|Speaking|Chuleta|📈 Progreso', 'pestañas M1: ' + tabs1.join('|'));
   const mods = await page.$$eval('#mods button', b => b.map(x => x.textContent));
-  ok(mods.length === 3, 'selector de módulos: ' + mods.join(', '));
+  ok(mods.length === 5 && mods[0] === '☀️ Hoy', 'selector de módulos: ' + mods.join(', '));
 
   // Vocabulario
   const chips = await page.$$eval('#voc .bar .chip', b => b.map(x => x.textContent));
@@ -444,6 +444,8 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   const stored3 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aleman.progreso.v1')).items).filter(x => x.startsWith('m3.')));
   ok(['m3.verb.', 'm3.frase.', 'm3.wann.', 'm3.uhr.', 'm3.sit.', 'm3.voc.'].every(p => stored3.some(x => x.startsWith(p))), 'M3 progreso guarda ids m3.*: ' + stored3.length);
   await shot('m3-progreso');
+
+  await require('./e2e-hoy.js')({ page, ok, txt, shot, url });
 
   // recarga sin #: pantalla de inicio (selector de idioma) y luego inglés
   await page.goto(url); await new Promise(r => setTimeout(r, 100));
