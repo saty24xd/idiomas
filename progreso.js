@@ -2,12 +2,21 @@
    Progreso.registrar(id, acerto[, etiqueta])  → única vía
    Progreso.fallados(modulo[, n])               → los que más falla
    Progreso.resumen(modulo)                     → vistos / dominados / flojos
-   'modulo' puede ser la clave ('modul-02') o el prefijo de ids ('m2').
+   Progreso.vencidos(prefijos)                  → ids que toca repasar hoy (repetición espaciada)
+   'modulo' puede ser la clave ('modul-02'), el prefijo de ids ('m2') o una lista de prefijos.
    Persiste en localStorage; si el navegador lo bloquea (file://, modo privado)
-   sigue funcionando en memoria, solo que sin recordar entre sesiones. */
+   sigue funcionando en memoria, solo que sin recordar entre sesiones.
+
+   Repetición espaciada (desde 2026-12-22). Cada ítem guarda, además de a/f/r/u:
+     i = intervalo en días · n = cuándo vuelve a tocar (timestamp).
+   Acierto con el ítem vencido → el intervalo crece (1 → 3 → 7 → 16 → 35 … días, máx. 120).
+   Acierto antes de tiempo → no crece (repasar 5 veces en una tarde no vale por 5 días).
+   Fallo → intervalo 0: vuelve hoy mismo y mañana.
+   Ítems de antes de esto (sin i/n): se calculan de su estado y de cuándo se vieron. */
 var Progreso = (function () {
   'use strict';
   var KEY = 'aleman.progreso.v1';
+  var DIA = 86400000;
   var datos = { v: 1, items: {} };
   var persistente = false;
 
@@ -23,39 +32,62 @@ var Progreso = (function () {
     try { localStorage.setItem(KEY, JSON.stringify(datos)); } catch (e) { persistente = false; }
   }
 
-  /* etiqueta opcional {de, es}: para poder mostrar el ítem en "tus fallos". */
-  function registrar(id, acerto, etiqueta) {
-    if (!id) return;
-    var it = datos.items[id] || (datos.items[id] = { a: 0, f: 0, r: 0 });
-    if (acerto) { it.a++; it.r++; } else { it.f++; it.r = 0; }
-    it.u = Date.now();
-    if (etiqueta) it.e = etiqueta;
-    guardar();
-  }
-
-  function estado(id) {
-    var it = datos.items[id];
+  function estadoDe(it) {
     if (!it) return 'nuevo';
     if (it.r >= 3 || (it.f === 0 && it.a >= 2)) return 'dominado';
     if (it.f > 0 && it.r < 2) return 'flojo';
     return 'proceso';
   }
 
-  function prefijo(m) {
-    if (!m) return '';
-    if (typeof MODULOS !== 'undefined' && MODULOS[m] && MODULOS[m].prefijo) return MODULOS[m].prefijo;
-    return m;
+  /* Intervalo y vencimiento, también para ítems viejos sin i/n. */
+  function plan(it) {
+    if (it.n != null) return { i: it.i || 0, n: it.n };
+    var s = estadoDe(it), u = it.u || 0;
+    if (s === 'dominado') return { i: 3, n: u + 3 * DIA };
+    if (s === 'flojo') return { i: 0, n: u };
+    return { i: 1, n: u + DIA };
+  }
+
+  /* etiqueta opcional {de, es}: para poder mostrar el ítem en "tus fallos". */
+  function registrar(id, acerto, etiqueta) {
+    if (!id) return;
+    var nuevo = !datos.items[id];
+    var it = datos.items[id] || (datos.items[id] = { a: 0, f: 0, r: 0 });
+    var ahora = Date.now(), p = nuevo ? { i: 0, n: 0 } : plan(it);
+    if (acerto) {
+      it.a++; it.r++;
+      if (nuevo) { it.i = 2; it.n = ahora + 2 * DIA; }                 // a la primera: ya lo sabía
+      else if (p.n <= ahora + 6 * 3600000) {                            // tocaba (o casi): crece
+        var i = p.i < 1 ? 1 : p.i < 3 ? 3 : Math.min(120, Math.round(p.i * 2.3));
+        it.i = i; it.n = ahora + i * DIA;
+      } else { it.i = p.i; it.n = p.n; }                               // antes de tiempo: igual
+    } else {
+      it.f++; it.r = 0; it.i = 0; it.n = ahora + 10 * 60000;            // vuelve en 10 min y mañana
+    }
+    it.u = ahora;
+    if (etiqueta) it.e = etiqueta;
+    guardar();
+  }
+
+  function estado(id) { return estadoDe(datos.items[id]); }
+  function item(id) { var it = datos.items[id]; return it ? { a: it.a, f: it.f, r: it.r, u: it.u, i: plan(it).i, n: plan(it).n, e: it.e || null } : null; }
+
+  function prefijos(m) {
+    if (!m) return [''];
+    if (Array.isArray(m)) return m.map(function (x) { return prefijos(x)[0]; });
+    if (typeof MODULOS !== 'undefined' && MODULOS[m] && MODULOS[m].prefijo) return [MODULOS[m].prefijo];
+    return [m];
   }
   function entradas(m) {
-    var p = prefijo(m) ? prefijo(m) + '.' : '';
+    var ps = prefijos(m).map(function (p) { return p ? p + '.' : ''; });
     return Object.keys(datos.items)
-      .filter(function (id) { return !p || id.indexOf(p) === 0; })
+      .filter(function (id) { return ps.some(function (p) { return !p || id.indexOf(p) === 0; }); })
       .map(function (id) { return [id, datos.items[id]]; });
   }
 
   function fallados(m, n) {
     return entradas(m)
-      .filter(function (x) { return estado(x[0]) === 'flojo'; })
+      .filter(function (x) { return estadoDe(x[1]) === 'flojo'; })
       .sort(function (x, y) {
         var rx = x[1].f / (x[1].a + x[1].f), ry = y[1].f / (y[1].a + y[1].f);
         return (ry - rx) || (y[1].f - x[1].f);
@@ -65,13 +97,28 @@ var Progreso = (function () {
   }
 
   function resumen(m) {
-    var r = { vistos: 0, dominados: 0, flojos: 0, proceso: 0 };
+    var r = { vistos: 0, dominados: 0, flojos: 0, proceso: 0, vencidos: 0 }, ahora = Date.now();
     entradas(m).forEach(function (x) {
       r.vistos++;
-      var s = estado(x[0]);
+      var s = estadoDe(x[1]);
       if (s === 'dominado') r.dominados++; else if (s === 'flojo') r.flojos++; else r.proceso++;
+      if (plan(x[1]).n <= ahora) r.vencidos++;
     });
     return r;
+  }
+
+  /* Ítems que toca repasar: vencidos, los más atrasados y flojos primero.
+     filtro(id) opcional: solo los que el que llama sabe mostrar. */
+  function vencidos(m, filtro) {
+    var ahora = Date.now();
+    return entradas(m)
+      .filter(function (x) { return plan(x[1]).n <= ahora && (!filtro || filtro(x[0])); })
+      .map(function (x) {
+        var p = plan(x[1]), atraso = (ahora - p.n) / DIA / Math.max(1, p.i);
+        return { id: x[0], peso: atraso + (estadoDe(x[1]) === 'flojo' ? 5 : 0) + x[1].f * 0.3 };
+      })
+      .sort(function (a, b) { return b.peso - a.peso; })
+      .map(function (x) { return x.id; });
   }
 
   function exportar() { return JSON.stringify(datos); }
@@ -94,9 +141,16 @@ var Progreso = (function () {
     guardar();
   }
 
+  /* Ajustes y marcas pequeñas (racha de días, último chequeo…), en el mismo almacén. */
+  function meta(k, v) {
+    datos.meta = datos.meta || {};
+    if (arguments.length > 1) { datos.meta[k] = v; guardar(); }
+    return datos.meta[k];
+  }
+
   return {
-    registrar: registrar, fallados: fallados, resumen: resumen, estado: estado,
-    exportar: exportar, importar: importar, borrar: borrar,
+    registrar: registrar, fallados: fallados, resumen: resumen, estado: estado, item: item, vencidos: vencidos,
+    exportar: exportar, importar: importar, borrar: borrar, meta: meta,
     get persistente() { return persistente; }
   };
 })();
