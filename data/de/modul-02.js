@@ -4,9 +4,9 @@
 MODULOS['modul-02'] = {
   idioma: 'de',
   prefijo: 'm2',
-  nombreCorto: 'Modul 2 · L4–6',
-  titulo: 'Repaso Alemán A1.1 — Lektionen 4–6',
-  subtitulo: 'Momente A1.1 · Modul 2 · muebles, objetos, oficina · Akkusativ y plural',
+  nombreCorto: '2 · Casa y cosas',
+  titulo: 'Casa, cosas y oficina',
+  subtitulo: 'Muebles y precios, objetos y colores, la oficina · el Akkusativ y el plural.',
   lecciones: ['Lektion 4 — Möbel und Preise', 'Lektion 5 — Gegenstände, Farben, Material', 'Lektion 6 — Büro und Technik'],
   pronombres: ['ich', 'du', 'er/es/sie', 'wir', 'ihr', 'sie/Sie'],
 

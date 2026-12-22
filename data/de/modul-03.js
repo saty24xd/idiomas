@@ -5,9 +5,9 @@
 MODULOS['modul-03'] = {
   idioma: 'de',
   prefijo: 'm3',
-  nombreCorto: 'Modul 3 · L7–9',
-  titulo: 'Repaso Alemán A1.1 — Lektionen 7–9',
-  subtitulo: 'Momente A1.1 · Modul 3 · hobbies, citas y la hora, comida · können, am/um, verbo en posición 2',
+  nombreCorto: '3 · Tiempo libre',
+  titulo: 'Tiempo libre y comida',
+  subtitulo: 'Hobbies y lo que sabes hacer, quedar y la hora, comer y beber · können, am/um, el verbo en posición 2.',
   lecciones: ['Lektion 7 — Hobbys und Fähigkeiten', 'Lektion 8 — Freizeit, Wochentage, Uhrzeit', 'Lektion 9 — Essen und Trinken'],
   pronombres: ['ich', 'du', 'er/es/sie', 'wir', 'ihr', 'sie/Sie'],
 

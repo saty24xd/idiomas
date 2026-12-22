@@ -15,7 +15,7 @@ var IDIOMAS = (function () {
   }
   return {
     de: {
-      clave: 'de', nombre: 'Alemán', nativo: 'Deutsch', nivel: 'Momente A1 · Hueber',
+      clave: 'de', nombre: 'Alemán', nativo: 'Deutsch', nivel: 'De cero a hablarlo',
       lang: 'de-DE', voces: /^de([-_]|$)/i, preferida: /^de[-_]DE/i,
       teclas: ['ä', 'ö', 'ü', 'ß'], ui: 'es', rate: 0.85,
       prueba: 'Hallo! Ich heiße Sebastian. Wie geht es dir?',
