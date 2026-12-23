@@ -109,6 +109,10 @@ en Soltura, 📈 Progreso → Importar. Luego ya puede borrar el viejo.
   idioma: alemán e inglés a la vez sí; US y AU a la vez no. Una web **no puede** cambiar la voz de Ajustes.
   **Diálogos con la voz de Ajustes:** el usuario dice en Progress si es 👨/👩 (`soltura.vozsis.<idioma>[.<acento>]`);
   esa voz hace ese papel y la mejor de la lista del otro género (FEM/MASC) el otro; sin ella, la misma voz con
+  **Voz prestada** (`IDIOMAS.de.prestada = nl-NL`, opcional en Progreso, `soltura.vozotra.de`): la otra
+  persona del diálogo habla con la Siri de Ajustes de **neerlandés** (otro idioma = otra «ranura»). Es el
+  que mejor lee el alemán (comparado con noruego/sueco/danés/húngaro/finés/turco), pero falla u→ü, sch,
+  z, g, ä ö ü ß: solo en diálogos, nunca en dictados. Si no:
   `pitch` cambiado (las de la lista solo si son Enhanced/Premium: las básicas suenan robóticas, «Daisy Daisy»).
   **Automático en iPhone** (audio.js `sinVoz`): si la mejor voz de la lista es básica, habla sin fijar voz
   (= la de Ajustes, su Siri). Así no hace falta elegir nada; Progress lo explica (`usandoSistemaAuto`).
@@ -509,8 +513,14 @@ Construye uno solo cuando el módulo lo pida. No construyas a futuro.
    Ante la duda, acéptalo.
 2. **Corrección inmediata y con el porqué.** Al fallar, muestra la respuesta
    correcta *y* una línea explicando la regla. Un ✗ pelado no enseña nada.
-3. **Enunciados en español, contenido en alemán.** El usuario piensa en
-   español; traducir el enunciado le gasta tiempo que necesita para el alemán.
+3. **Interfaz del alemán EN ALEMÁN, explicaciones en español** (cambio pedido por el usuario,
+   2026-12-22; antes todo en español). Botones, pestañas, títulos cortos e instrucciones simples en
+   alemán A1 (`TX.deui` en engine.js/practica.js; nombres de pestañas y `h2` de los datos vía
+   `DE_NOMBRES`, sin tocar los archivos de datos). Reglas, tips, `lit`, notas y traducciones siguen
+   en español: a su nivel, explicar en alemán no enseña. Interruptor 🇩🇪/🇪🇸 en 📈 Progreso
+   (`soltura.ui.de = 'es'`; por defecto alemán). Un texto de interfaz nuevo: clave en `TX.es` y, si es
+   corto y fácil, también en `TX.deui`. Nunca literales en los drills. Un `nombre`/`h2` nuevo en español:
+   añádelo a `DE_NOMBRES`. El inglés no cambia (todo en inglés).
 4. **Artículo siempre pegado al sustantivo**, nunca la palabra sola, y con el
    color del género. Aprender `Tisch` sin `der` es aprenderlo mal.
 5. **Enter envía, Enter pasa a la siguiente.** Se estudia con el teclado.

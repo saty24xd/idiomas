@@ -15,7 +15,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   await page.goto(url + '#modul-01/voc');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('soltura.ui.de', 'es'); });   // M1–M3 se prueban con la interfaz en español (la alemana: e2e-hoy.js)
   await page.goto(url + '#modul-01/voc'); await page.reload();
   const tab = async id => { await page.click(`nav button[data-t="${id}"]`); await new Promise(r => setTimeout(r, 60)); };
   const shot = async n => page.screenshot({ path: path.join(SHOTS, n + '.png'), fullPage: false });

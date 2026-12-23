@@ -142,6 +142,9 @@ var Voz = (function () {
      voz de la lista del otro género (en iPhone, Siri solo llega por Ajustes). */
   function claveGen() { return 'soltura.vozsis.' + (idi.clave || 'de'); }
   function generoSis() { return leerLS(claveGen()) === 'f' ? 'f' : 'm'; }
+  /* ¿La otra persona usa la voz prestada de otro idioma (IDIOMAS.xx.prestada)? */
+  function clavePrestada() { return 'soltura.vozotra.' + (idi.clave || 'de'); }
+  function usaPrestada() { return !!idi.prestada && leerLS(clavePrestada()) === '1'; }
   function dialogo(lineas, o) {
     if (!soporta || !lineas.length) return;
     o = o || {};
@@ -153,8 +156,9 @@ var Voz = (function () {
       speechSynthesis.cancel();
       lineas.forEach(function (l, i) {
         var u = new SpeechSynthesisUtterance(l.texto);
-        u.lang = l.voz !== g && otraVoz ? c.lang : langSis(c); u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
-        if (l.voz !== g) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.8 : 1.2; }
+        var prest = l.voz !== g && usaPrestada();
+        u.lang = prest ? idi.prestada.lang : l.voz !== g && otraVoz ? c.lang : langSis(c); u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
+        if (l.voz !== g && !prest) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.8 : 1.2; }
         u.onstart = function () { if (o.alLinea) o.alLinea(i); };
         if (i === lineas.length - 1) u.onend = function () { if (o.alFin) o.alFin(); };
         speechSynthesis.speak(u);
@@ -196,6 +200,8 @@ var Voz = (function () {
     get acento() { return claveAcento(); },
     get generoSistema() { return generoSis(); },
     ponerGeneroSistema: function (g) { escribirLS(claveGen(), g === 'f' ? 'f' : ''); },
+    get prestada() { return usaPrestada(); },
+    ponerPrestada: function (si) { escribirLS(clavePrestada(), si ? '1' : ''); },
     /* Config efectiva del acento activo (lang, prueba, preferida, aviso…). */
     get conf() { return conf(); },
     ponerAcento: function (k) { if (idi.acentos && idi.acentos[k]) { escribirLS(idi.claveAcento, k); elegir(); } },

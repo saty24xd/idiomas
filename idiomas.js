@@ -20,6 +20,10 @@ var IDIOMAS = (function () {
       teclas: ['ä', 'ö', 'ü', 'ß'], ui: 'es', rate: 0.85,
       prueba: 'Hallo! Ich heiße Sebastian. Wie geht es dir?',
       claveVoz: 'aleman.voz', claveModulo: 'aleman.modulo', inicial: 'ultimo',
+      /* Voz «prestada» (opcional, la activa el usuario en Progreso): en los diálogos, la otra persona
+         habla con la voz de Ajustes de OTRO idioma (iPhone: una sola voz buena por idioma). El neerlandés
+         es el que mejor lee el alemán, aunque falla u→ü, sch, z, g, ä ö ü ß (pedido del usuario, 2026-12-22). */
+      prestada: { lang: 'nl-NL', nombre: 'neerlandés', bandera: '🇳🇱' },
       emblema: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1c1a17"/>' +
         '<rect x="20" y="24" width="60" height="13" rx="6.5" fill="#2563eb"/><rect x="20" y="44" width="48" height="13" rx="6.5" fill="#db2777"/>' +
         '<rect x="20" y="64" width="36" height="13" rx="6.5" fill="#059669"/><circle cx="73" cy="70.5" r="7" fill="#c8612b"/></svg>'
