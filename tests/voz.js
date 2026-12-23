@@ -152,6 +152,31 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   await p4.goto(url + '#de-00-hoy/oir'); await p4.reload(); await new Promise(r => setTimeout(r, 400));
   const dlg4 = await p4.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
   console.log((dlg4.every(x => x.voz === undefined) && (dlg4[0].pitch === 1.2 || dlg4[1].pitch === 0.8) ? 'OK  ' : 'MAL ') + 'diálogo en iPhone: nada de Anna básica; el otro papel = la de Ajustes con otro tono: ' + JSON.stringify(dlg4));
+  // Grabaciones: una línea grabada suena como audio; las demás, en vivo. Y el modo grabar lee con la voz de Ajustes.
+  const p5 = await b.newPage();
+  p5.on('pageerror', e => errs.push(e.message));
+  await p5.evaluateOnNewDocument(() => {
+    window.__dichos = []; window.__audios = [];
+    const voces = [{ lang: 'de-DE', name: 'Anna', localService: true }];
+    const ss = { getVoices: () => voces, cancel() {}, speak(u) { window.__dichos.push({ t: u.text, lang: u.lang, voz: u.voice && u.voice.name }); setTimeout(() => u.onend && u.onend(), 20); }, addEventListener() {} };
+    Object.defineProperty(window, 'speechSynthesis', { value: ss });
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+    window.Audio = function () { this.play = function () { window.__audios.push({ src: this.src, vel: this.playbackRate }); const self = this; setTimeout(() => self.onended && self.onended(), 20); return Promise.resolve(); }; this.pause = function () {}; };
+  });
+  await p5.goto(url + '#de-00-hoy/oir'); await p5.reload(); await new Promise(r => setTimeout(r, 400));
+  const g5 = await p5.evaluate(() => new Promise(res => {
+    GRABADAS.de['Hallo, ich bin Lena.'] = 'assets/audio/de/prueba.mp3';
+    window.__dichos = []; window.__audios = [];
+    Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }], { alFin: () => res({ d: window.__dichos, a: window.__audios.filter(x => !/^data:/.test(x.src)) }) });
+  }));
+  ok(g5.a.length === 1 && /prueba\.mp3$/.test(g5.a[0].src) && g5.d.length === 1 && g5.d[0].t === 'Ich bin Tomás.', 'diálogo: Lena = grabación, Tomás = en vivo: ' + JSON.stringify(g5));
+  const h5 = await p5.evaluate(() => { window.__audios = []; window.__dichos = []; Voz.hablar('Hallo, ich bin Lena.'); return { a: window.__audios, d: window.__dichos }; });
+  ok(h5.a.length === 1 && h5.d.length === 0, '🔊 de una frase grabada: suena la grabación');
+  const gr5 = await p5.evaluate(() => new Promise(res => { window.__dichos = []; Voz.grabar(['Eins.', 'Zwei.'], { pausa: 30, alFin: () => res(window.__dichos) }); }));
+  ok(gr5.length === 2 && gr5.every(x => x.voz === undefined && x.lang === 'de-DE'), 'modo grabar: lee con la voz de Ajustes, en orden: ' + JSON.stringify(gr5));
+  await p5.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
+  ok(/Grabar \(29 frases\)/.test(await p5.$eval('#progreso [data-r=grabcard]', e => e.textContent)), 'tarjeta «🎙 Voces grabadas» con 29 frases');
+
   console.log('errores:', errs);
   await b.close();
 })();

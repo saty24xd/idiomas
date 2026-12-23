@@ -107,6 +107,34 @@ var Voz = (function () {
     var n = 0, t = setInterval(function () { elegir(); if (voz || ++n > 40) clearInterval(t); }, 250);
   }
 
+  /* Grabaciones (data/<idioma>/grabaciones.js → GRABADAS[idioma][texto] = ruta del mp3): frases que el
+     usuario grabó una vez con su Siri (p. ej. la Siri alemana de mujer para Lena, que Safari no deja usar
+     en vivo). Si un texto tiene grabación, suena la grabación en vez de la voz en vivo. */
+  var SILENCIO = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+  var reproductor = null, turnoDialogo = 0;
+  function grabada(texto) {
+    var g = typeof GRABADAS !== 'undefined' && GRABADAS[idi.clave || 'de'];
+    return g && g[texto] || null;
+  }
+  function reproductorListo() { if (!reproductor && typeof Audio !== 'undefined') reproductor = new Audio(); return reproductor; }
+  /* iOS solo deja reproducir audio fuera de un toque si el mismo elemento ya sonó en un toque:
+     se «desbloquea» con un silencio, dentro del toque que empieza el diálogo. */
+  function desbloquear() { var r = reproductorListo(); if (!r) return; try { r.src = SILENCIO; var p = r.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  function tocar(src, vel, alFin, siFalla) {
+    var r = reproductorListo(); if (!r) { siFalla(); return; }
+    var hecho = false, fin = function () { if (!hecho) { hecho = true; alFin(); } };
+    r.onended = fin; r.onerror = function () { if (!hecho) { hecho = true; siFalla(); } };
+    try {
+      r.src = src; r.playbackRate = vel || 1;
+      var p = r.play(); if (p && p.catch) p.catch(function () { if (!hecho) { hecho = true; siFalla(); } });
+    } catch (e) { if (!hecho) { hecho = true; siFalla(); } }
+  }
+  function pararTodo() {
+    turnoDialogo++;
+    if (soporta) speechSynthesis.cancel();
+    if (reproductor) { try { reproductor.onended = null; reproductor.onerror = null; reproductor.pause(); } catch (e) {} }
+  }
+
   /* Tocar dos veces seguidas el mismo texto lo repite más despacio.
      acento (opcional): 'au' / 'us' para leer ese texto con ese acento, sea cual sea el activo. */
   function hablar(texto, rate, acento) {
@@ -121,8 +149,29 @@ var Voz = (function () {
     u.lang = v && sinVoz(c, v) ? langSis(c) : c.lang;
     u.rate = rate || (lento ? Math.min(0.6, c.rate * 0.7) : c.rate * multVel());
     if (v && !sinVoz(c, v)) u.voice = v;
-    speechSynthesis.cancel();
+    pararTodo();
+    var src = !otro && grabada(texto);
+    if (src) { tocar(src, rate ? rate / c.rate : lento ? 0.7 : multVel(), function () {}, function () { speechSynthesis.speak(u); }); return; }
     speechSynthesis.speak(u);
+  }
+
+  /* Modo grabación: lee los textos uno a uno con la voz de Ajustes (sin fijar voz), con pausas largas
+     entre frases para poder cortarlas después. o.alLinea(i), o.alFin(), o.pausa (ms). */
+  function grabar(textos, o) {
+    o = o || {};
+    pararTodo();
+    var turno = turnoDialogo, c = conf();
+    (function paso(i) {
+      if (turno !== turnoDialogo) return;
+      if (i >= textos.length) { if (o.alFin) o.alFin(); return; }
+      if (o.alLinea) o.alLinea(i);
+      var u = new SpeechSynthesisUtterance(textos[i]);
+      u.lang = c.lang; u.rate = c.rate;
+      var hecho = false, sig = function () { if (hecho) return; hecho = true; setTimeout(function () { paso(i + 1); }, o.pausa || 1800); };
+      u.onend = sig; u.onerror = sig;
+      setTimeout(sig, 3000 + textos[i].length * 130);    // por si onend no llega
+      speechSynthesis.speak(u);
+    })(0);
   }
 
   /* Velocidad general del idioma (🐢 lento / normal / 🐇 rápido), por dispositivo.
@@ -148,45 +197,63 @@ var Voz = (function () {
   function dialogo(lineas, o) {
     if (!soporta || !lineas.length) return;
     o = o || {};
-    var c = conf(), principal = voz, sis = sinVoz(c, voz);
+    var c = conf(), principal = voz, sis = sinVoz(c, voz), rateBase = (o.rate || c.rate) * (o.rate ? 1 : multVel());
     var pick = function (re) { return candidatas.filter(function (v) { return re.test(v.name || ''); })[0] || null; };
+    var hacer;
     if (sis) {
       var g = generoSis(), reOtra = g === 'm' ? FEM : MASC;
       var otraVoz = candidatas.filter(function (v) { return reOtra.test(v.name || '') && calidad(v) > 0; })[0] || null;
-      speechSynthesis.cancel();
-      lineas.forEach(function (l, i) {
+      hacer = function (l) {
         var u = new SpeechSynthesisUtterance(l.texto);
         var prest = l.voz !== g && usaPrestada();
-        u.lang = prest ? idi.prestada.lang : l.voz !== g && otraVoz ? c.lang : langSis(c); u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
+        u.lang = prest ? idi.prestada.lang : l.voz !== g && otraVoz ? c.lang : langSis(c); u.rate = rateBase;
         if (l.voz !== g && !prest) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.8 : 1.2; }
+        return u;
+      };
+    } else {
+      var vf = principal && FEM.test(principal.name) ? principal : pick(FEM);
+      var vm = principal && MASC.test(principal.name) ? principal : pick(MASC);
+      var otra = candidatas.filter(function (v) { return v !== principal; })[0] || null;
+      if (!vf && !vm) { vf = principal; vm = otra || principal; }
+      else if (!vf) vf = vm === principal ? (otra || vm) : principal;
+      else if (!vm) vm = vf === principal ? (otra || vf) : principal;
+      hacer = function (l) {
+        var u = new SpeechSynthesisUtterance(l.texto);
+        var v = l.voz === 'm' ? vm : vf;
+        u.lang = c.lang; u.rate = rateBase;
+        if (v) u.voice = v;
+        if (vf === vm && l.voz === 'm') u.pitch = 0.75;
+        return u;
+      };
+    }
+    pararTodo();
+    if (!lineas.some(function (l) { return grabada(l.texto); })) {
+      // Sin grabaciones: todo a la cola de una vez (lo más fiable en iOS).
+      lineas.forEach(function (l, i) {
+        var u = hacer(l);
         u.onstart = function () { if (o.alLinea) o.alLinea(i); };
         if (i === lineas.length - 1) u.onend = function () { if (o.alFin) o.alFin(); };
         speechSynthesis.speak(u);
       });
       return;
     }
-    var vf = principal && FEM.test(principal.name) ? principal : pick(FEM);
-    var vm = principal && MASC.test(principal.name) ? principal : pick(MASC);
-    var otra = candidatas.filter(function (v) { return v !== principal; })[0] || null;
-    if (!vf && !vm) { vf = principal; vm = otra || principal; }
-    else if (!vf) vf = vm === principal ? (otra || vm) : principal;
-    else if (!vm) vm = vf === principal ? (otra || vf) : principal;
-    speechSynthesis.cancel();
-    lineas.forEach(function (l, i) {
-      var u = new SpeechSynthesisUtterance(l.texto);
-      var v = l.voz === 'm' ? vm : vf;
-      u.lang = c.lang; u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
-      if (v && !sis) u.voice = v;
-      if (vf === vm && l.voz === 'm') u.pitch = 0.75;
-      u.onstart = function () { if (o.alLinea) o.alLinea(i); };
-      if (i === lineas.length - 1) u.onend = function () { if (o.alFin) o.alFin(); };
-      speechSynthesis.speak(u);
-    });
+    // Con grabaciones: línea a línea, la grabada como audio y el resto en vivo.
+    desbloquear();
+    var turno = turnoDialogo, velGrab = o.rate ? o.rate / c.rate : multVel();
+    (function paso(i) {
+      if (turno !== turnoDialogo) return;
+      if (i >= lineas.length) { if (o.alFin) o.alFin(); return; }
+      var l = lineas[i], src = grabada(l.texto), hecho = false;
+      var sig = function () { if (hecho || turno !== turnoDialogo) return; hecho = true; setTimeout(function () { paso(i + 1); }, 250); };
+      var enVivo = function () { var u = hacer(l); u.onend = sig; u.onerror = sig; speechSynthesis.speak(u); };
+      if (o.alLinea) o.alLinea(i);
+      if (src) tocar(src, velGrab, sig, enVivo); else enVivo();
+    })(0);
   }
 
   return {
-    hablar: hablar, dialogo: dialogo,
-    parar: function () { if (soporta) speechSynthesis.cancel(); },
+    hablar: hablar, dialogo: dialogo, grabar: grabar, grabada: grabada,
+    parar: pararTodo,
     get velocidad() { return nivelVel(); },
     ponerVelocidad: function (k) { if (VEL[k]) escribirLS(claveVel(), k === 'normal' ? '' : k); },
     usar: function (nuevo) { if (nuevo && nuevo !== idi) { idi = nuevo; elegir(); } },
