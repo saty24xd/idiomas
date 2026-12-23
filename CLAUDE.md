@@ -112,6 +112,11 @@ en Soltura, 📈 Progreso → Importar. Luego ya puede borrar el viejo.
   `pitch` cambiado (las de la lista solo si son Enhanced/Premium: las básicas suenan robóticas, «Daisy Daisy»).
   **Automático en iPhone** (audio.js `sinVoz`): si la mejor voz de la lista es básica, habla sin fijar voz
   (= la de Ajustes, su Siri). Así no hace falta elegir nada; Progress lo explica (`usandoSistemaAuto`).
+  En iPhone las básicas **nunca** suenan ni se ofrecen en el selector, aunque estuvieran elegidas.
+  **iOS solo usa la voz de Ajustes si el `lang` coincide con su acento**; si no, pone la básica de ese acento
+  (con Siri US marcada, un texto en-AU sonaba con Karen robótica). Por eso, hablando con la de Ajustes, el
+  `lang` es el del acento que el usuario declara en Progress («Your Settings voice accent», por defecto US;
+  `soltura.vozsis.acento.<idioma>`). El género (`soltura.vozsis.<idioma>`) es por idioma, no por acento.
   Por si alguna versión de iOS sí las expone: en Safari del iPhone
   las versiones básica y Enhanced pueden llamarse igual («Evan»): audio.js mira el `voiceURI`
   (`…compact…` / `…enhanced…` / `…premium…`) para puntuarlas y etiquetarlas (2026-12-22).
