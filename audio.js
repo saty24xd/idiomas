@@ -16,6 +16,10 @@ var Voz = (function () {
   var BASURA = /eloquence|\b(grandma|grandpa|oma|opa|rocko|shelley|sandy|flo|reed|eddy|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|bahh|junior|ralph|fred|kathy|good news|hysterical|deranged|pipe organ)\b/i;
   var idi = (typeof IDIOMAS !== 'undefined' && IDIOMAS.de) || { lang: 'de-DE', voces: /^de([-_]|$)/i, preferida: /^de[-_]DE/i, claveVoz: 'aleman.voz', rate: 0.85 };
   var voz = null, candidatas = [];
+  /* iPhone/iPad: Safari solo enseña a las webs voces básicas (robóticas); las buenas (Siri, Enhanced
+     nuevas) solo llegan como «la voz de Ajustes». Por eso, en automático, si la mejor de la lista es
+     básica, se usa la de Ajustes. */
+  var esIOS = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
   var ultimo = { t: '', at: 0 };
   var avisar = [];
 
@@ -72,6 +76,14 @@ var Voz = (function () {
     return (pref && pref !== SISTEMA && lista.filter(function (v) { return v.voiceURI === pref || v.name === pref; })[0]) || lista[0] || null;
   }
 
+  /* ¿Hablar sin fijar voz (la de Ajustes)? Si el usuario la eligió, o en automático en iOS con solo voces básicas. */
+  function sinVoz(c, v) {
+    var pref = leerLS(c.claveVoz);
+    if (pref === SISTEMA) return true;
+    if (pref && v && (v.voiceURI === pref || v.name === pref)) return false;
+    return esIOS && !!v && calidad(v) === 0;
+  }
+
   function elegir() {
     if (!soporta) return;
     candidatas = ordenar(conf());
@@ -101,7 +113,7 @@ var Voz = (function () {
     var u = new SpeechSynthesisUtterance(texto);
     u.lang = c.lang;
     u.rate = rate || (lento ? Math.min(0.6, c.rate * 0.7) : c.rate * multVel());
-    if (v && leerLS(c.claveVoz) !== SISTEMA) u.voice = v;
+    if (v && !sinVoz(c, v)) u.voice = v;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
@@ -126,15 +138,16 @@ var Voz = (function () {
   function dialogo(lineas, o) {
     if (!soporta || !lineas.length) return;
     o = o || {};
-    var c = conf(), principal = voz, sis = leerLS(c.claveVoz) === SISTEMA;
+    var c = conf(), principal = voz, sis = sinVoz(c, voz);
     var pick = function (re) { return candidatas.filter(function (v) { return re.test(v.name || ''); })[0] || null; };
     if (sis) {
-      var g = generoSis(), otraVoz = pick(g === 'm' ? FEM : MASC);
+      var g = generoSis(), reOtra = g === 'm' ? FEM : MASC;
+      var otraVoz = candidatas.filter(function (v) { return reOtra.test(v.name || '') && calidad(v) > 0; })[0] || null;
       speechSynthesis.cancel();
       lineas.forEach(function (l, i) {
         var u = new SpeechSynthesisUtterance(l.texto);
         u.lang = c.lang; u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
-        if (l.voz !== g) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.75 : 1.25; }
+        if (l.voz !== g) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.8 : 1.2; }
         u.onstart = function () { if (o.alLinea) o.alLinea(i); };
         if (i === lineas.length - 1) u.onend = function () { if (o.alFin) o.alFin(); };
         speechSynthesis.speak(u);
@@ -190,6 +203,8 @@ var Voz = (function () {
     /* id de la voz en uso ('' si es la automática, SISTEMA si es la del sistema). */
     get elegida() { return leerLS(conf().claveVoz) || ''; },
     get actual() { return voz ? etiqueta(voz) : ''; },
+    /* true si ahora mismo suena la voz de Ajustes (elegida o automática en iPhone). */
+    get usaSistema() { return !!voz && sinVoz(conf(), voz); },
     get actualLang() { return voz ? voz.lang : ''; },
     fijar: function (id) { escribirLS(conf().claveVoz, id); elegir(); },
     alCambiar: function (f) { avisar.push(f); }
