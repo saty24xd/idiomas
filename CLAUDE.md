@@ -104,7 +104,12 @@ en Soltura, 📈 Progreso → Importar. Luego ya puede borrar el viejo.
   voice» (= `__sistema__`: no fijar voz, solo `lang`), que usa la voz marcada en Ajustes → Spoken Content →
   Voices → English (una sola para todo el inglés). Como su inglés es americano: **Evan marcada en Ajustes,
   US = «iPhone Settings voice», AU = Karen**. Progress lo explica solo si no hay ninguna voz Enhanced/Premium
-  en la lista (`vozPistaSistema`). Por si alguna versión de iOS sí las expone: en Safari del iPhone
+  en la lista (`vozPistaSistema`). Sus voces buenas (2026-12-22): Siri Voice 3 (US, hombre), Siri Voice 3
+  (Australia, hombre), Siri Voice 1 (alemán, hombre), Siri Voice 3 (alemán, mujer). Una voz marcada por
+  idioma: alemán e inglés a la vez sí; US y AU a la vez no. Una web **no puede** cambiar la voz de Ajustes.
+  **Diálogos con la voz de Ajustes:** el usuario dice en Progress si es 👨/👩 (`soltura.vozsis.<idioma>[.<acento>]`);
+  esa voz hace ese papel y la mejor de la lista del otro género (FEM/MASC) el otro; sin ella, la misma voz con
+  `pitch` cambiado. Por si alguna versión de iOS sí las expone: en Safari del iPhone
   las versiones básica y Enhanced pueden llamarse igual («Evan»): audio.js mira el `voiceURI`
   (`…compact…` / `…enhanced…` / `…premium…`) para puntuarlas y etiquetarlas (2026-12-22).
 - **🔊 no suena:** quitar el **modo silencio** (interruptor lateral) y subir volumen.

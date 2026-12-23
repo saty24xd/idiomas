@@ -80,6 +80,17 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   const de = await p.evaluate(() => window.__dichos.slice(-1)[0]);
   console.log('alemán → dijo:', JSON.stringify(de), de.voz === 'Anna' && de.lang === 'de-DE' ? 'OK' : 'MAL');
   console.log('sin selector de acento en alemán:', await p.$eval('#acento', e => e.children.length === 0 && getComputedStyle(e).display === 'none') ? 'OK' : 'MAL');
+  // Voz de Ajustes (Siri) en alemán: en los diálogos hace su papel y la otra persona usa la de la lista
+  await p.goto(url + '#de-00-hoy/progreso'); await p.reload(); await new Promise(r => setTimeout(r, 600));
+  await p.select('#progreso [data-r=voz]', '__sistema__'); await new Promise(r => setTimeout(r, 100));
+  const vis2 = await p.$eval('#progreso [data-r=gensis]', e => e.style.display !== 'none');
+  const dlg = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
+  ok(vis2 && dlg[1].voz === undefined && dlg[0].voz === 'Anna', 'Ajustes = hombre: Tomás con la voz de Ajustes, Lena con Anna: ' + JSON.stringify(dlg));
+  await p.click('#progreso [data-r=gensis] [data-g=f]');
+  const dlg2 = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
+  ok(dlg2[0].voz === undefined && dlg2[1].voz === undefined, 'Ajustes = mujer: Lena con la de Ajustes; Tomás sin voz de hombre en la lista → misma voz más grave: ' + JSON.stringify(dlg2));
+  await p.select('#progreso [data-r=voz]', '');
+
   // iPhone: las dos versiones de Evan se llaman igual; solo el voiceURI dice cuál es la buena
   const p3 = await b.newPage();
   p3.on('pageerror', e => errs.push(e.message));
