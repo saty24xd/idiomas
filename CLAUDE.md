@@ -109,7 +109,10 @@ en Soltura, 📈 Progreso → Importar. Luego ya puede borrar el viejo.
   idioma: alemán e inglés a la vez sí; US y AU a la vez no. Una web **no puede** cambiar la voz de Ajustes.
   **Diálogos con la voz de Ajustes:** el usuario dice en Progress si es 👨/👩 (`soltura.vozsis.<idioma>[.<acento>]`);
   esa voz hace ese papel y la mejor de la lista del otro género (FEM/MASC) el otro; sin ella, la misma voz con
-  `pitch` cambiado. Por si alguna versión de iOS sí las expone: en Safari del iPhone
+  `pitch` cambiado (las de la lista solo si son Enhanced/Premium: las básicas suenan robóticas, «Daisy Daisy»).
+  **Automático en iPhone** (audio.js `sinVoz`): si la mejor voz de la lista es básica, habla sin fijar voz
+  (= la de Ajustes, su Siri). Así no hace falta elegir nada; Progress lo explica (`usandoSistemaAuto`).
+  Por si alguna versión de iOS sí las expone: en Safari del iPhone
   las versiones básica y Enhanced pueden llamarse igual («Evan»): audio.js mira el `voiceURI`
   (`…compact…` / `…enhanced…` / `…premium…`) para puntuarlas y etiquetarlas (2026-12-22).
 - **🔊 no suena:** quitar el **modo silencio** (interruptor lateral) y subir volumen.

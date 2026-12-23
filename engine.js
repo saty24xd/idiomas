@@ -32,6 +32,7 @@ var Motor = (function () {
       probar: '🔊 Probar', vozAuto: 'Automática (la mejor que haya)', vozSistema: 'La de Ajustes del iPhone (predeterminada del sistema)',
       sinVoces: 'Este dispositivo no tiene voces en {L}. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → {L}.',
       usandoSistema: 'Usando la voz que tengas marcada en Ajustes → Accesibilidad → Contenido leído → Voces.',
+      usandoSistemaAuto: 'Automática: en el iPhone las voces de esta lista son las básicas (robóticas), así que suena la que tengas marcada en Ajustes → Accesibilidad → Contenido leído → Voces (p. ej. una de Siri).',
       vozSisGenero: 'La voz de Ajustes es de… (en los diálogos, la otra persona habla con la mejor voz de la lista)', hombre: '👨 hombre', mujer: '👩 mujer',
       vozPistaSistema: '💡 ¿Descargaste una voz mejor (Mejorada/Premium) y no sale en la lista? Safari del iPhone no deja a las apps web verlas. Márcala en Ajustes → Accesibilidad → Contenido leído → Voces y aquí elige «La de Ajustes del iPhone».', suena: 'Ahora suena: <b>{0}</b> · {1} voz(es) disponibles.',
       vozNoPreferida: '', pasarTit: 'Pasar el progreso entre iPhone y laptop',
@@ -64,6 +65,7 @@ var Motor = (function () {
       acento: 'Accent',
       sinVoces: 'No English voices on this device. On the iPhone: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
       usandoSistema: 'Using the voice selected in Settings → Accessibility → Spoken Content → Voices.',
+      usandoSistemaAuto: 'Automatic: on the iPhone the voices in this list are the basic (robotic) ones, so it uses the voice selected in Settings → Accessibility → Spoken Content → Voices (e.g. a Siri voice).',
       vozSisGenero: 'Your Settings voice is… (in dialogues, the other person uses the best voice in the list)', hombre: '👨 male', mujer: '👩 female',
       vozPistaSistema: '💡 Downloaded a better voice (Enhanced/Premium, e.g. Evan) and it’s not in this list? iPhone Safari doesn’t let web apps see those. Select it in Settings → Accessibility → Spoken Content → Voices → English, then pick «iPhone Settings voice» here.', suena: 'Now speaking: <b>{0}</b> · {1} voice(s) available.',
       vozNoPreferida: '⚠ Not an American voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
@@ -1074,11 +1076,12 @@ var Motor = (function () {
         '<option value="' + Voz.SISTEMA + '">' + tx('vozSistema') + '</option>';
       sel.value = ele;
       if (sel.value !== ele) sel.value = '';
-      var gs = q(el, 'gensis'); gs.style.display = ele === Voz.SISTEMA ? '' : 'none';
+      var gs = q(el, 'gensis'); gs.style.display = ele === Voz.SISTEMA || Voz.usaSistema ? '' : 'none';
       gs.querySelectorAll('[data-g]').forEach(function (b) { b.classList.toggle('on', b.dataset.g === Voz.generoSistema); });
       var noPref = Voz.actual && c.preferida && !c.preferida.test(Voz.actualLang) && (c.aviso || tx('vozNoPreferida'));
       info.innerHTML = !vs.length ? tx('sinVoces')
         : ele === Voz.SISTEMA ? tx('usandoSistema')
+        : Voz.usaSistema ? tx('usandoSistemaAuto')
         : tx('suena', esc(Voz.actual), vs.length) + (noPref ? '<br>' + noPref : '') +
           (vs.some(function (v) { return v.q; }) ? '' : '<br>' + tx('vozPistaSistema'));
     }

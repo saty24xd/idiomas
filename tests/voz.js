@@ -85,7 +85,7 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   await p.select('#progreso [data-r=voz]', '__sistema__'); await new Promise(r => setTimeout(r, 100));
   const vis2 = await p.$eval('#progreso [data-r=gensis]', e => e.style.display !== 'none');
   const dlg = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
-  ok(vis2 && dlg[1].voz === undefined && dlg[0].voz === 'Anna', 'Ajustes = hombre: Tomás con la voz de Ajustes, Lena con Anna: ' + JSON.stringify(dlg));
+  ok(vis2 && dlg[1].voz === undefined && dlg[0].voz === undefined, 'Ajustes = hombre: Tomás con la de Ajustes; Lena NO con Anna básica (robótica), sino la de Ajustes más aguda: ' + JSON.stringify(dlg));
   await p.click('#progreso [data-r=gensis] [data-g=f]');
   const dlg2 = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
   ok(dlg2[0].voz === undefined && dlg2[1].voz === undefined, 'Ajustes = mujer: Lena con la de Ajustes; Tomás sin voz de hombre en la lista → misma voz más grave: ' + JSON.stringify(dlg2));
@@ -112,6 +112,31 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   await p3.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
   const opts3 = await p3.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
   console.log((/Evan \(Enhanced\) · en-US/.test(opts3) && /Evan · en-US/.test(opts3) ? 'OK  ' : 'MAL ') + 'iPhone: el selector distingue las dos: ' + opts3);
+  // iPhone con solo voces básicas: en automático usa la de Ajustes (Siri) en vez de la robótica
+  const p4 = await b.newPage();
+  p4.on('pageerror', e => errs.push(e.message));
+  await p4.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1');
+  await p4.evaluateOnNewDocument(() => {
+    window.__dichos = [];
+    const voces = [
+      { lang: 'de-DE', name: 'Anna', voiceURI: 'com.apple.voice.compact.de-DE.Anna', localService: true },
+      { lang: 'en-AU', name: 'Karen', voiceURI: 'com.apple.voice.compact.en-AU.Karen', localService: true },
+      { lang: 'en-US', name: 'Samantha', voiceURI: 'com.apple.voice.compact.en-US.Samantha', localService: true }];
+    const ss = { getVoices: () => voces, cancel() {}, speak(u) { window.__dichos.push({ t: u.text, lang: u.lang, voz: u.voice && u.voice.name, pitch: u.pitch }); }, addEventListener() {} };
+    Object.defineProperty(window, 'speechSynthesis', { value: ss });
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  });
+  await p4.goto(url + '#en-02-aussie/cards'); await p4.reload(); await new Promise(r => setTimeout(r, 400));
+  await p4.click('#acento button[data-a=au]'); await new Promise(r => setTimeout(r, 100));
+  const r4 = await p4.evaluate(() => window.__dichos.slice(-1)[0]);
+  console.log((r4.voz === undefined && r4.lang === 'en-AU' ? 'OK  ' : 'MAL ') + 'iPhone, AU automático: la de Ajustes, no Karen básica: ' + JSON.stringify(r4));
+  await p4.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
+  const info4 = await p4.$eval('#progreso [data-r=vozinfo]', e => e.textContent);
+  const gs4 = await p4.$eval('#progreso [data-r=gensis]', e => e.style.display !== 'none');
+  console.log((/basic \(robotic\)/.test(info4) && gs4 ? 'OK  ' : 'MAL ') + 'Progress lo explica y pregunta hombre/mujer: ' + info4.slice(0, 80));
+  await p4.goto(url + '#de-00-hoy/oir'); await p4.reload(); await new Promise(r => setTimeout(r, 400));
+  const dlg4 = await p4.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
+  console.log((dlg4.every(x => x.voz === undefined) && (dlg4[0].pitch === 1.2 || dlg4[1].pitch === 0.8) ? 'OK  ' : 'MAL ') + 'diálogo en iPhone: nada de Anna básica; el otro papel = la de Ajustes con otro tono: ' + JSON.stringify(dlg4));
   console.log('errores:', errs);
   await b.close();
 })();
