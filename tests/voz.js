@@ -89,6 +89,14 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   await p.click('#progreso [data-r=gensis] [data-g=f]');
   const dlg2 = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
   ok(dlg2[0].voz === undefined && dlg2[1].voz === undefined, 'Ajustes = mujer: Lena con la de Ajustes; Tomás sin voz de hombre en la lista → misma voz más grave: ' + JSON.stringify(dlg2));
+  // Voz prestada (neerlandés) para la otra persona del diálogo
+  await p.click('#progreso [data-r=gensis] [data-pr="1"]'); await new Promise(r => setTimeout(r, 60));
+  const nl = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
+  ok(nl[0].lang === 'de-DE' && nl[1].lang === 'nl-NL' && nl[1].voz === undefined, 'voz prestada: la otra persona (Tomás, porque Ajustes = mujer) con lang nl-NL: ' + JSON.stringify(nl));
+  ok(/Neerlandés/.test(await p.$eval('#progreso [data-r=prnota]', e => e.textContent)), 'explica cómo marcar la Siri neerlandesa');
+  await p.click('#progreso [data-r=gensis] [data-pr=""]'); await new Promise(r => setTimeout(r, 60));
+  const nl2 = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'a', voz: 'f' }, { texto: 'b', voz: 'm' }]); return window.__dichos; });
+  ok(nl2.every(x => x.lang === 'de-DE'), 'sin voz prestada: todo de-DE');
   await p.select('#progreso [data-r=voz]', '');
 
   // iPhone: las dos versiones de Evan se llaman igual; solo el voiceURI dice cuál es la buena

@@ -112,4 +112,26 @@ module.exports = async ({ page, ok, txt, shot, url }) => {
   ok(/^3 para repasar hoy · 1 flojo$/.test(st), 'progreso de antes: los 3 ítems viejos vuelven como pendientes: ' + st);
   const ven = await page.evaluate(() => Motor.Indice.pendientes('de'));
   ok(ven[0] === 'm1.verb.arbeiten.du', 'pendientes: primero lo flojo: ' + ven.join(','));
+
+  // ---------- interfaz en alemán (por defecto) e interruptor ----------
+  await page.evaluate(() => localStorage.removeItem('soltura.ui.de'));
+  await page.goto(url + '#modul-01/conj'); await page.reload(); await sleep(150);
+  const tabsDe = await page.$$eval('nav button', b => b.map(x => x.textContent));
+  ok(tabsDe.join('|') === 'Wortschatz|Konjugieren|Fragen|du / Sie|Zahlen|Alphabet|Sprechen|Spickzettel|📈 Fortschritt', 'interfaz DE: pestañas en alemán: ' + tabsDe.join('|'));
+  ok(/Sprachen/.test(await txt('#cambiar')) && /Konjugation/.test(await txt('#conj h2')), 'interfaz DE: botón Sprachen y título «Konjugation»');
+  await page.click('#conj [data-r=inp]'); await page.keyboard.type('xx'); await page.keyboard.press('Enter'); await sleep(40);
+  ok(/Richtig ist/.test(await txt('#conj [data-r=f]')), 'interfaz DE: corrección «Richtig ist…»: ' + (await txt('#conj [data-r=f]')).slice(0, 60));
+  await page.click('nav button[data-t=progreso]'); await sleep(60);
+  ok(/Sprache der App/.test(await txt('#progreso')), 'interruptor de idioma en Fortschritt');
+  await shot('ui-de');
+  await page.click('#progreso [data-ui=es]'); await sleep(100);
+  ok((await page.$$eval('nav button', b => b.map(x => x.textContent))).join('|').startsWith('Vocabulario|Conjugar'), 'interruptor → español al instante');
+  await page.click('#progreso [data-ui=de]'); await sleep(100);
+  ok((await page.$$eval('nav button', b => b.map(x => x.textContent)))[0] === 'Wortschatz', 'interruptor → alemán otra vez');
+  await page.goto(url + '#de-00-hoy/hoy'); await page.reload(); await sleep(150);
+  ok((await page.$$eval('nav button', b => b.map(x => x.textContent))).join('|') === '☀️ Heute|🧩 Grammatik|🎧 Hören|🗣️ Sprechen|📈 Fortschritt', 'Hoy en alemán: pestañas Heute/Grammatik/Hören/Sprechen');
+  ok(/Starten/.test(await txt('#hoy [data-r=go]')), 'Hoy: botón «Starten»');
+  await page.goto(url + '#en-01-phrasal/cards'); await page.reload(); await sleep(150);
+  ok((await page.$$eval('nav button', b => b.map(x => x.textContent)))[0] === 'Cards', 'el inglés no cambia (sigue en inglés)');
+  await page.evaluate(() => localStorage.setItem('soltura.ui.de', 'es'));
 };

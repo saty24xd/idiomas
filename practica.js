@@ -32,7 +32,23 @@
     resChequeo: 'Resultado del chequeo', resNota: 'De más flojo a más fuerte. Toca uno para verlo y practicarlo.', verPatron: 'Ver y practicar',
     escuchar: '▶ Escuchar', parar: '⏹ Parar', preguntas: 'Preguntas', historiaHecha: '✓', dictTodas: 'Todo', dictFallos: '★ Mis fallos', dictHist: 'Historias',
     sinVozDict: 'El dictado necesita una voz alemana en este dispositivo (Ajustes → Accesibilidad → Contenido leído → Voces → Alemán).',
-    vacio: 'Nada por aquí todavía.', velocidad: 'Velocidad'
+    vacio: 'Nada por aquí todavía.', velocidad: 'Velocidad', itemsMin: 'ítems · ~{0} min'
+  });
+
+  Motor.textos('deui', {
+    hoyTit: '☀️ Heute', empezar: 'Starten', seguirOtra: 'Noch eine Runde', volver: '← Zurück', pendientes: 'zu wiederholen', nuevos: 'neu', racha: 'Tage in Folge',
+    patronHoy: 'Muster von heute', chequeoTit: '🔍 Grammatik-Check', hacerChequeo: 'Check machen',
+    secRepaso: 'Wiederholen', secNuevo: 'Neu', secPatron: 'Muster: {0}', secOir: '🎧 Hören', secHablar: '🗣️ Sprechen',
+    finTit: 'Fertig für heute!', finBien: '{0} von {1} beim ersten Mal richtig.',
+    escribeDe: 'Schreib es auf Deutsch', escribeSub: 'Der ganze Satz. Groß/klein und Punkte sind egal.', pista: '💡 Tipp', pista2: '🧩 Wörter ordnen',
+    estabaBien: 'War richtig ✓', tuRespuesta: 'Du: {0}', faltaArt: 'Mit Artikel! der / die / das.', ordenaSub: 'Tippe die Wörter in der richtigen Reihenfolge.',
+    eligeSub: 'Wähle die richtige Antwort.', escribeSust: 'Schreib es auf Deutsch, mit Artikel.', piensa: 'Sag es laut (oder denk es) und schau.',
+    oye: 'Hör zu und schreib, was du hörst.', oyeOtra: '🔊 Nochmal', verTexto: 'Text zeigen', ocultarTexto: 'Text verstecken',
+    diSub: 'Antworte laut, in ganzen Sätzen.', escuchaPregunta: 'Hör die Frage', conjSub: 'Schreib das Verb in der richtigen Form.',
+    dominio: '{0}% sicher', sinPracticar: 'noch nicht geübt', flojosN: '{0} unsicher', practicar: 'Üben ({0})', ejemplos: 'Beispiele', trampa: '⚠ Achtung, Falle',
+    resChequeo: 'Ergebnis', verPatron: 'Ansehen und üben',
+    escuchar: '▶ Hören', parar: '⏹ Stopp', preguntas: 'Fragen', dictTodas: 'Alles', dictFallos: '★ Meine Fehler', dictHist: 'Geschichten',
+    vacio: 'Hier ist noch nichts.', velocidad: 'Tempo', itemsMin: 'Übungen · ~{0} Min.'
   });
 
   /* ================= normalización y diferencias ================= */
@@ -467,7 +483,7 @@
       el.innerHTML = '<div class="card hoy"><h2>' + tx('hoyTit') + (rr ? ' <span class="racha">🔥 ' + rr + ' ' + tx('racha') + '</span>' : '') + '</h2>' +
         '<p class="note">' + tx('hoyNota') + '</p>' +
         '<div class="stats3"><div><b>' + plan.rep + '</b><span>' + tx('pendientes') + '</span></div><div><b>' + plan.nuevos + '</b><span>' + tx('nuevos') + '</span></div>' +
-        '<div><b>' + plan.lista.length + '</b><span>ítems · ~' + Math.max(5, Math.round(plan.lista.length * 0.6)) + ' min</span></div></div>' +
+        '<div><b>' + plan.lista.length + '</b><span>' + tx('itemsMin', Math.max(5, Math.round(plan.lista.length * 0.6))) + '</span></div></div>' +
         (plan.pat ? '<p class="patronhoy">' + tx('patronHoy') + ': <b>' + plan.pat.p.titulo + '</b></p>' : '') +
         '<div class="row"><button class="b p big" data-r="go">' + tx('empezar') + '</button></div></div>' +
         '<div class="card"><h3 style="margin-top:0">' + tx('chequeoTit') + '</h3>' +

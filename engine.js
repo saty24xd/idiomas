@@ -34,6 +34,9 @@ var Motor = (function () {
       usandoSistema: 'Usando la voz que tengas marcada en Ajustes → Accesibilidad → Contenido leído → Voces.',
       usandoSistemaAuto: 'Automática: en el iPhone las voces de esta lista son las básicas (robóticas), así que suena la que tengas marcada en Ajustes → Accesibilidad → Contenido leído → Voces (p. ej. una de Siri).',
       vozSisGenero: 'La voz de Ajustes es de… (en los diálogos, la otra persona habla con la mejor voz de la lista)', hombre: '👨 hombre', mujer: '👩 mujer',
+      vozOtraTit: 'En los diálogos, la otra persona habla con…', vozOtraTono: '🎚 tu voz con otro tono', vozOtraPrestada: 'la Siri en {0} (prueba)',
+      vozOtraNota: 'Márcala en Ajustes → Accesibilidad → Contenido leído → Voces → Neerlandés (p. ej. una Siri de mujer). Ojo: lee el alemán con reglas del {0}: <i>Buch</i> suena «büch», <i>Schule</i> «s-chule», <i>zwei</i> con z suave. Solo se usa en los diálogos; los dictados y todo lo demás siguen con tu voz alemana.',
+      probarDialogo: '🔊 Probar un diálogo',
       vozPistaSistema: '💡 ¿Descargaste una voz mejor (Mejorada/Premium) y no sale en la lista? Safari del iPhone no deja a las apps web verlas. Márcala en Ajustes → Accesibilidad → Contenido leído → Voces y aquí elige «La de Ajustes del iPhone».', suena: 'Ahora suena: <b>{0}</b> · {1} voz(es) disponibles.',
       vozNoPreferida: '', pasarTit: 'Pasar el progreso entre iPhone y laptop',
       pasarNota: 'Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada). Incluye todos los idiomas.',
@@ -80,9 +83,49 @@ var Motor = (function () {
     }
   };
   /* Otros archivos (practica.js) añaden sus textos aquí: Motor.textos('es', {...}). */
+  TX.deui = {
+    escuchar: 'Hören', otraVez: 'Nochmal', laSabia: 'Gewusst', voltear: 'Umdrehen', cambiarSentido: 'Richtung wechseln',
+    rondaFin: 'Runde fertig!', bienDe: '{0} von {1} richtig', todas: 'Alle', misFallos: '★ Meine Fehler',
+    correctasDe: '{0} von {1} richtig', racha: ' · Serie {0} 🔥',
+    correcto: '✓ Richtig!', era: '✗ Richtig ist: <b>{0}</b>', es: '✗ Richtig ist: <b>{0}</b>', siguiente: 'Weiter →', comprobar: 'Prüfen', borrar: 'Löschen',
+    correctoDos: '✗ Richtig ist: <b>{0}</b>', tuPusiste: 'Du: {0}', niIdea: 'Keine Ahnung', revelar: 'Zeigen', loDije: 'Geschafft', casi: 'Nicht geschafft',
+    producirSub: 'Sag es laut (oder denk es) und schau dann die Antwort an.', tambien: 'Auch richtig: ',
+    leerTodo: 'Alles lesen', ensayoA: 'Üben: ich bin A', ensayoB: 'Üben: ich bin B', copiar: 'Prompt kopieren', copiado: '✓ Kopiert',
+    progTit: 'Dein Fortschritt in dieser Einheit', vistos: 'gesehen', dominados: 'sicher', enProceso: 'in Arbeit', flojos: 'unsicher',
+    masFallas: 'Deine Fehler', probar: '🔊 Testen', exportar: 'Exportieren', importar: 'Importieren',
+    progreso: '📈 Fortschritt', idiomas: 'Sprachen', grabar: '🎙 Aufnehmen', grabando: '⏹ Stopp', grabarOtra: '🎙 Nochmal aufnehmen',
+    progTitHub: 'Dein Fortschritt (alles)'
+  };
+
   function textos(lang, obj) { TX[lang] = TX[lang] || {}; for (var k in obj) TX[lang][k] = obj[k]; }
+
+  /* Interfaz del alemán EN ALEMÁN (pedido del usuario, 2026-12-22): botones, pestañas, títulos cortos
+     e instrucciones simples van en alemán A1 (vocabulario gratis). Las explicaciones (reglas, tips,
+     lit, notas) siguen en español: TX.deui solo tiene lo traducible; lo demás cae a TX.es.
+     Interruptor en 📈 Progreso; por defecto alemán. Clave: soltura.ui.de = 'es' para español. */
+  var CLAVE_UI_DE = 'soltura.ui.de';
+  function uiAleman() { try { return localStorage.getItem(CLAVE_UI_DE) !== 'es'; } catch (e) { return true; } }
+  function deUI() { return IDI.clave === 'de' && IDI.ui === 'es' && uiAleman(); }
+  /* Nombres de pestañas y títulos de bloque de los módulos (datos en español) → alemán. Lo que no
+     esté aquí se queda como está (muchos ya están en alemán: Akkusativ, Perfekt, W-Fragen…). */
+  var DE_NOMBRES = {
+    'Vocabulario': 'Wortschatz', 'Conjugar': 'Konjugieren', 'Frases': 'Sätze', 'Situaciones': 'Situationen',
+    'Artículos': 'Artikel', 'Números': 'Zahlen', 'Alfabeto': 'Alphabet', 'Preguntar': 'Fragen', 'Chuleta': 'Spickzettel',
+    'Speaking': 'Sprechen', 'Hora y Wann?': 'Uhrzeit und Wann?', 'Separables': 'Trennbare Verben',
+    '☀️ Hoy': '☀️ Heute', '🎧 Escuchar': '🎧 Hören', '🗣️ Hablar': '🗣️ Sprechen', '🧩 Gramática': '🧩 Grammatik', '🎧 Avisos': '🎧 Durchsagen',
+    '¿Qué dices?': 'Was sagst du?', 'Drill de conjugación': 'Konjugation', 'Construye la frase': 'Bau den Satz',
+    'Construye la pregunta': 'Bau die Frage', 'Construye la frase en Perfekt': 'Bau den Satz im Perfekt',
+    '¿haben o sein?': 'haben oder sein?', '¿Qué palabra W?': 'Welches W-Wort?', '¿Formal o informal?': 'Formell oder informell?',
+    'war o hatte': 'war oder hatte', 'Te preguntan en alemán': 'Man fragt dich auf Deutsch', 'Perfekt con sein': 'Perfekt mit sein',
+    'Mini-historias': 'Mini-Geschichten', 'Fechas, horarios y destinos': 'Daten, Zeiten und Ziele', 'Escribe el participio': 'Schreib das Partizip',
+    'El prefijo, al final': 'Das Präfix kommt ans Ende', 'Dictado': 'Diktat', 'Das Alphabet — cómo suena': 'Das Alphabet — wie es klingt',
+    'Cuenta tu viaje': 'Erzähl von deiner Reise', 'Conjugar war / hatte': 'war / hatte konjugieren', 'Conjugar separables': 'Trennbare Verben konjugieren',
+    'Avisos en la estación y el aeropuerto': 'Durchsagen am Bahnhof und am Flughafen'
+  };
+  function nombreUI(s) { return s && deUI() && DE_NOMBRES[s] ? DE_NOMBRES[s] : s; }
+
   function tx(k) {
-    var s = (TX[IDI.ui] || TX.es)[k];
+    var s = deUI() && TX.deui && TX.deui[k] != null ? TX.deui[k] : (TX[IDI.ui] || TX.es)[k];
     if (s == null) s = TX.es[k] != null ? TX.es[k] : k;
     s = s.replace(/\{L\}/g, IDI.ui === 'en' ? IDI.nativo : IDI.nombre.toLowerCase());
     for (var i = 1; i < arguments.length; i++) s = s.replace('{' + (i - 1) + '}', arguments[i]);
@@ -360,7 +403,7 @@ var Motor = (function () {
       inp.className = 't ' + (good ? 'ok' : 'bad'); inp.readOnly = true;
       f.className = 'fb ' + (good ? 'ok' : 'bad');
       var tip = VB[cur.v].tip;
-      f.innerHTML = (good ? '✓ Correcto' : '✗ Es <b>' + PR[cur.i] + ' ' + a + '</b>') + say(PR[cur.i].split('/')[0] + ' ' + a) + (tip ? '<small>' + tip + '</small>' : '');
+      f.innerHTML = (good ? tx('correcto') : tx('es', PR[cur.i] + ' ' + a)) + say(PR[cur.i].split('/')[0] + ' ' + a) + (tip ? '<small>' + tip + '</small>' : '');
       btn.textContent = tx('siguiente'); state = 1;
     }
     btn.onclick = go;
@@ -734,7 +777,7 @@ var Motor = (function () {
       inp.className = 't ' + (good ? 'ok' : 'bad'); inp.readOnly = true;
       f.className = 'fb ' + (good ? 'ok' : 'bad');
       var spoken = modo.tipo === 'precio' ? de : String(cur);
-      f.innerHTML = (good ? '✓ ' + de : '✗ Es <b>' + de + '</b>') + say(spoken) + (!good && pista ? '<small>' + pista + '</small>' : '');
+      f.innerHTML = (good ? '✓ ' + de : tx('es', de)) + say(spoken) + (!good && pista ? '<small>' + pista + '</small>' : '');
       btn.textContent = tx('siguiente');
     }
     btn.onclick = go;
@@ -1040,6 +1083,9 @@ var Motor = (function () {
           var e = x.etiqueta || { de: x.id, es: '' };
           return '<div class="fl"><div>' + colorize(esc(e.de)) + say(e.de) + '<small>' + esc(e.es || '') + '</small></div><div class="n">✗ ' + x.fallos + ' · ✓ ' + x.aciertos + '</div></div>';
         }).join('') : '<p class="note" style="margin:0">' + tx('nadaFlojo') + '</p>') + '</div>' +
+        (IDI.clave === 'de' && IDI.ui === 'es' ? '<div class="card"><h3 style="margin-top:0">🗣️ Sprache der App · Idioma de la app</h3>' +
+          '<p class="note">Botones, pestañas e instrucciones cortas en alemán (vocabulario gratis). Las explicaciones siguen en español.</p>' +
+          '<div class="row"><button class="chip' + (uiAleman() ? ' on' : '') + '" data-ui="de">🇩🇪 Deutsch</button><button class="chip' + (uiAleman() ? '' : ' on') + '" data-ui="es">🇪🇸 Español</button></div></div>' : '') +
         '<div class="card"><h3 style="margin-top:0" data-r="voztit">' + tx('vozTit') + '</h3>' +
         '<p class="note" data-r="voznota">' + tx('vozNota') + '</p>' +
         '<select class="t" data-r="voz"></select>' +
@@ -1048,6 +1094,9 @@ var Motor = (function () {
         '<div class="row"><button class="chip" data-g="m">' + tx('hombre') + '</button><button class="chip" data-g="f">' + tx('mujer') + '</button></div>' +
         (Voz.acentos.length ? '<p class="note" style="margin:10px 0 6px">' + tx('vozSisAcento') + '</p><div class="row">' +
           Voz.acentos.map(function (a) { return '<button class="chip" data-as="' + a.clave + '">' + a.bandera + ' ' + a.nombre + '</button>'; }).join('') + '</div>' : '') +
+        (IDI.prestada ? '<p class="note" style="margin:10px 0 6px">' + tx('vozOtraTit') + '</p><div class="row">' +
+          '<button class="chip" data-pr="">' + tx('vozOtraTono') + '</button><button class="chip" data-pr="1">' + IDI.prestada.bandera + ' ' + tx('vozOtraPrestada', IDI.prestada.nombre) + '</button></div>' +
+          '<p class="note" data-r="prnota" style="margin:6px 0 0"></p><div class="row"><button class="b" data-r="probardlg">' + tx('probarDialogo') + '</button></div>' : '') +
         '<p class="note" data-r="acnota" style="margin:8px 0 0"></p></div>' +
         '<p class="note" data-r="vozinfo" style="margin:8px 0 0"></p></div>' +
         '<div class="card"><h3 style="margin-top:0">' + tx('pasarTit') + '</h3>' +
@@ -1059,7 +1108,13 @@ var Motor = (function () {
       pintarVoz();
       q(el, 'voz').onchange = function () { Voz.fijar(this.value); pintarVoz(); Voz.hablar(Voz.conf.prueba); };
       q(el, 'probar').onclick = function () { Voz.hablar(Voz.conf.prueba); };
+      el.querySelectorAll('[data-ui]').forEach(function (b) { b.onclick = function () {
+        try { if (b.dataset.ui === 'es') localStorage.setItem(CLAVE_UI_DE, 'es'); else localStorage.removeItem(CLAVE_UI_DE); } catch (e) {}
+        document.getElementById('mods').innerHTML = ''; renderModulo(actual, 'progreso'); }; });
       q(el, 'gensis').querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { Voz.ponerGeneroSistema(b.dataset.g); pintarVoz(); }; });
+      q(el, 'gensis').querySelectorAll('[data-pr]').forEach(function (b) { b.onclick = function () { Voz.ponerPrestada(!!b.dataset.pr); pintarVoz(); }; });
+      if (q(el, 'probardlg')) q(el, 'probardlg').onclick = function () {
+        Voz.dialogo([{ texto: 'Hallo, ich bin Lena. Wie heißt du?', voz: 'f' }, { texto: 'Ich heiße Tomás. Ich komme aus Peru.', voz: 'm' }, { texto: 'Schön! Ich wohne in Hamburg.', voz: 'f' }]); };
       q(el, 'gensis').querySelectorAll('[data-as]').forEach(function (b) { b.onclick = function () { Voz.ponerAcentoSistema(b.dataset.as); pintarVoz(); Voz.hablar(Voz.conf.prueba); }; });
       var ta = q(el, 'ta');
       q(el, 'ex').onclick = function () {
@@ -1085,6 +1140,8 @@ var Motor = (function () {
       var gs = q(el, 'gensis'); gs.style.display = ele === Voz.SISTEMA || Voz.usaSistema ? '' : 'none';
       gs.querySelectorAll('[data-g]').forEach(function (b) { b.classList.toggle('on', b.dataset.g === Voz.generoSistema); });
       gs.querySelectorAll('[data-as]').forEach(function (b) { b.classList.toggle('on', b.dataset.as === Voz.acentoSistema); });
+      gs.querySelectorAll('[data-pr]').forEach(function (b) { b.classList.toggle('on', !!b.dataset.pr === Voz.prestada); });
+      if (q(el, 'prnota')) q(el, 'prnota').innerHTML = Voz.prestada ? tx('vozOtraNota', IDI.prestada.nombre) : '';
       var acs = Voz.acentos.filter(function (a) { return a.clave === Voz.acentoSistema; })[0];
       q(el, 'acnota').innerHTML = acs && Voz.acento !== Voz.acentoSistema ? tx('vozSisOtroAcento', c.bandera + ' ' + c.nombre, acs.bandera + ' ' + acs.nombre) : '';
       var noPref = Voz.actual && c.preferida && !c.preferida.test(Voz.actualLang) && (c.aviso || tx('vozNoPreferida'));
@@ -1122,7 +1179,7 @@ var Motor = (function () {
     document.documentElement.lang = idi.ui;
     document.documentElement.setAttribute('data-idioma', idi.clave);
     var mods = document.getElementById('mods'), keys = modulosDe(idi.clave);
-    mods.innerHTML = keys.length > 1 ? keys.map(function (k) { return '<button data-m="' + k + '">' + (MODULOS[k].nombreCorto || k) + '</button>'; }).join('') : '';
+    mods.innerHTML = keys.length > 1 ? keys.map(function (k) { return '<button data-m="' + k + '">' + nombreUI(MODULOS[k].nombreCorto || k) + '</button>'; }).join('') : '';
     mods.querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (b.dataset.m !== actual) renderModulo(b.dataset.m); }; });
     pintarAcento();
     var cam = document.getElementById('cambiar');
@@ -1155,7 +1212,7 @@ var Motor = (function () {
     var tabs = mod.pestanas.concat([{ id: 'progreso', nombre: tx('progreso'), bloques: [{ drill: 'progreso' }] }]);
     var nav = document.getElementById('nav'), main = document.getElementById('main');
     teclas = [];
-    nav.innerHTML = tabs.map(function (t) { return '<button data-t="' + t.id + '">' + t.nombre + '</button>'; }).join('');
+    nav.innerHTML = tabs.map(function (t) { return '<button data-t="' + t.id + '">' + nombreUI(t.nombre) + '</button>'; }).join('');
     main.innerHTML = tabs.map(function (t) { return '<section id="' + t.id + '"></section>'; }).join('');
     var iniciadas = {}, hooks = {};
     function mostrar(id) {
@@ -1171,7 +1228,7 @@ var Motor = (function () {
           var host = cont;
           if (bl.h2 || bl.h3) {
             cont.className = 'card';
-            cont.innerHTML = (bl.h2 ? '<h2>' + bl.h2 + '</h2>' : '<h3 style="margin-top:0">' + bl.h3 + '</h3>') + (bl.nota ? '<p class="note">' + bl.nota + '</p>' : '');
+            cont.innerHTML = (bl.h2 ? '<h2>' + nombreUI(bl.h2) + '</h2>' : '<h3 style="margin-top:0">' + nombreUI(bl.h3) + '</h3>') + (bl.nota ? '<p class="note">' + bl.nota + '</p>' : '');
             host = document.createElement('div'); cont.appendChild(host);
           }
           sec.appendChild(cont);
