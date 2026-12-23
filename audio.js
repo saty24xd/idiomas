@@ -164,7 +164,7 @@ var Voz = (function () {
       var c = conf(), vs = candidatas;
       if (idi.acentos) { var suyas = vs.filter(function (v) { return c.preferida.test(v.lang); }); if (suyas.length) vs = suyas; }
       return vs.map(function (v) {
-        return { id: v.voiceURI || v.name, nombre: etiqueta(v) + (v.lang ? ' · ' + v.lang : ''), preferida: !!(c.preferida && c.preferida.test(v.lang)) };
+        return { id: v.voiceURI || v.name, nombre: etiqueta(v) + (v.lang ? ' · ' + v.lang : ''), q: calidad(v), preferida: !!(c.preferida && c.preferida.test(v.lang)) };
       });
     },
     /* id de la voz en uso ('' si es la automática, SISTEMA si es la del sistema). */

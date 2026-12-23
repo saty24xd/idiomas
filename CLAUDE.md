@@ -98,9 +98,13 @@ en Soltura, 📈 Progreso → Importar. Luego ya puede borrar el viejo.
   En inglés, si la que suena no es del acento elegido, Progress lo avisa. Tras instalar una voz,
   cerrar y reabrir la app. El selector solo ofrece voces del acento activo y oculta las de
   broma/robóticas (Grandpa, Bad News, Eloquence…): el usuario se quejó de la lista larga.
-- **«Solo puedo marcar una voz inglesa en Ajustes» (Lee AU marcada, quiere Evan US):** da igual cuál
-  esté marcada. Basta con que **Evan (Enhanced) esté descargada** (☁️↓ en Ajustes → … → Voices → English
-  → Evan). Soltura usa cualquier voz descargada, por acento, y se elige en 📈 Progress. En Safari del iPhone
+- **Evan / Lee no salen en la lista de voces (confirmado en su iPhone, 2026-12-22):** Safari del iPhone
+  solo expone a las webs una lista fija (Samantha, Karen…); las voces descargadas nuevas (Evan, Lee,
+  Enhanced/Premium) **no salen** en `getVoices()`. Solo se llega a ellas con la opción «iPhone Settings
+  voice» (= `__sistema__`: no fijar voz, solo `lang`), que usa la voz marcada en Ajustes → Spoken Content →
+  Voices → English (una sola para todo el inglés). Como su inglés es americano: **Evan marcada en Ajustes,
+  US = «iPhone Settings voice», AU = Karen**. Progress lo explica solo si no hay ninguna voz Enhanced/Premium
+  en la lista (`vozPistaSistema`). Por si alguna versión de iOS sí las expone: en Safari del iPhone
   las versiones básica y Enhanced pueden llamarse igual («Evan»): audio.js mira el `voiceURI`
   (`…compact…` / `…enhanced…` / `…premium…`) para puntuarlas y etiquetarlas (2026-12-22).
 - **🔊 no suena:** quitar el **modo silencio** (interruptor lateral) y subir volumen.

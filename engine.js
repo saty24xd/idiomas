@@ -29,9 +29,10 @@ var Motor = (function () {
       progNota: 'Ítems con datos: ~{0} + los generativos. «Dominado» = 3 seguidas bien. «Flojo» = fallado y aún sin 2 aciertos seguidos.',
       masFallas: 'Lo que más fallas', masFallasNota: 'Los ejercicios ya te los sacan antes. Repásalos aquí en voz alta.', nadaFlojo: 'Nada flojo todavía. ¡Sigue!',
       vozTit: '🔊 Voz ({L})', vozNota: 'Vale para todo este idioma. Si instalas una voz nueva en el iPhone, cierra y vuelve a abrir la app para que aparezca aquí.',
-      probar: '🔊 Probar', vozAuto: 'Automática (la mejor que haya)', vozSistema: 'La predeterminada del sistema',
+      probar: '🔊 Probar', vozAuto: 'Automática (la mejor que haya)', vozSistema: 'La de Ajustes del iPhone (predeterminada del sistema)',
       sinVoces: 'Este dispositivo no tiene voces en {L}. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → {L}.',
-      usandoSistema: 'Usando la voz que el sistema tenga por defecto.', suena: 'Ahora suena: <b>{0}</b> · {1} voz(es) disponibles.',
+      usandoSistema: 'Usando la voz que tengas marcada en Ajustes → Accesibilidad → Contenido leído → Voces.',
+      vozPistaSistema: '💡 ¿Descargaste una voz mejor (Mejorada/Premium) y no sale en la lista? Safari del iPhone no deja a las apps web verlas. Márcala en Ajustes → Accesibilidad → Contenido leído → Voces y aquí elige «La de Ajustes del iPhone».', suena: 'Ahora suena: <b>{0}</b> · {1} voz(es) disponibles.',
       vozNoPreferida: '', pasarTit: 'Pasar el progreso entre iPhone y laptop',
       pasarNota: 'Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada). Incluye todos los idiomas.',
       exportar: 'Exportar', importar: 'Importar', pegaAqui: 'Pega aquí el texto exportado', importarEste: 'Importar este texto', borrarMod: 'Borrar progreso de este módulo',
@@ -58,10 +59,11 @@ var Motor = (function () {
       masFallas: 'What you miss most', masFallasNota: 'The drills already bring these back sooner. Run through them out loud.', nadaFlojo: 'Nothing shaky yet. Keep going!',
       vozTit: '🔊 Voice ({L})', vozNota: 'Applies to every English deck. If you install a new voice on the iPhone, close and reopen the app to see it here.',
       vozTitAc: '🔊 {0} voice', vozNotaAc: 'Used whenever the accent switch at the top is on {0}. Each accent keeps its own voice. If you install a new voice on the iPhone, close and reopen the app to see it here.',
-      probar: '🔊 Test', vozAuto: 'Automatic (best available, American first)', vozAutoAc: 'Automatic (best {0} voice)', vozSistema: 'System default',
+      probar: '🔊 Test', vozAuto: 'Automatic (best available, American first)', vozAutoAc: 'Automatic (best {0} voice)', vozSistema: 'iPhone Settings voice (system default)',
       acento: 'Accent',
       sinVoces: 'No English voices on this device. On the iPhone: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
-      usandoSistema: 'Using the system’s default voice.', suena: 'Now speaking: <b>{0}</b> · {1} voice(s) available.',
+      usandoSistema: 'Using the voice selected in Settings → Accessibility → Spoken Content → Voices.',
+      vozPistaSistema: '💡 Downloaded a better voice (Enhanced/Premium, e.g. Evan) and it’s not in this list? iPhone Safari doesn’t let web apps see those. Select it in Settings → Accessibility → Spoken Content → Voices → English, then pick «iPhone Settings voice» here.', suena: 'Now speaking: <b>{0}</b> · {1} voice(s) available.',
       vozNoPreferida: '⚠ Not an American voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
       pasarTit: 'Move progress between iPhone and laptop',
       pasarNota: 'Each device keeps its own. To move it: <b>Export</b> on one, copy the text, then paste it into <b>Import</b> on the other (it merges, nothing is lost). Covers every language.',
@@ -1070,7 +1072,8 @@ var Motor = (function () {
       var noPref = Voz.actual && c.preferida && !c.preferida.test(Voz.actualLang) && (c.aviso || tx('vozNoPreferida'));
       info.innerHTML = !vs.length ? tx('sinVoces')
         : ele === Voz.SISTEMA ? tx('usandoSistema')
-        : tx('suena', esc(Voz.actual), vs.length) + (noPref ? '<br>' + noPref : '');
+        : tx('suena', esc(Voz.actual), vs.length) + (noPref ? '<br>' + noPref : '') +
+          (vs.some(function (v) { return v.q; }) ? '' : '<br>' + tx('vozPistaSistema'));
     }
     Voz.alCambiar(pintarVoz);
     pintar();
