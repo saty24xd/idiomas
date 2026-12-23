@@ -32,6 +32,7 @@ var Motor = (function () {
       probar: '🔊 Probar', vozAuto: 'Automática (la mejor que haya)', vozSistema: 'La de Ajustes del iPhone (predeterminada del sistema)',
       sinVoces: 'Este dispositivo no tiene voces en {L}. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → {L}.',
       usandoSistema: 'Usando la voz que tengas marcada en Ajustes → Accesibilidad → Contenido leído → Voces.',
+      vozSisGenero: 'La voz de Ajustes es de… (en los diálogos, la otra persona habla con la mejor voz de la lista)', hombre: '👨 hombre', mujer: '👩 mujer',
       vozPistaSistema: '💡 ¿Descargaste una voz mejor (Mejorada/Premium) y no sale en la lista? Safari del iPhone no deja a las apps web verlas. Márcala en Ajustes → Accesibilidad → Contenido leído → Voces y aquí elige «La de Ajustes del iPhone».', suena: 'Ahora suena: <b>{0}</b> · {1} voz(es) disponibles.',
       vozNoPreferida: '', pasarTit: 'Pasar el progreso entre iPhone y laptop',
       pasarNota: 'Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada). Incluye todos los idiomas.',
@@ -63,6 +64,7 @@ var Motor = (function () {
       acento: 'Accent',
       sinVoces: 'No English voices on this device. On the iPhone: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
       usandoSistema: 'Using the voice selected in Settings → Accessibility → Spoken Content → Voices.',
+      vozSisGenero: 'Your Settings voice is… (in dialogues, the other person uses the best voice in the list)', hombre: '👨 male', mujer: '👩 female',
       vozPistaSistema: '💡 Downloaded a better voice (Enhanced/Premium, e.g. Evan) and it’s not in this list? iPhone Safari doesn’t let web apps see those. Select it in Settings → Accessibility → Spoken Content → Voices → English, then pick «iPhone Settings voice» here.', suena: 'Now speaking: <b>{0}</b> · {1} voice(s) available.',
       vozNoPreferida: '⚠ Not an American voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
       pasarTit: 'Move progress between iPhone and laptop',
@@ -1038,6 +1040,8 @@ var Motor = (function () {
         '<p class="note" data-r="voznota">' + tx('vozNota') + '</p>' +
         '<select class="t" data-r="voz"></select>' +
         '<div class="row"><button class="b" data-r="probar">' + tx('probar') + '</button></div>' +
+        '<div data-r="gensis" style="display:none;margin-top:10px"><p class="note" style="margin:0 0 6px">' + tx('vozSisGenero') + '</p>' +
+        '<div class="row"><button class="chip" data-g="m">' + tx('hombre') + '</button><button class="chip" data-g="f">' + tx('mujer') + '</button></div></div>' +
         '<p class="note" data-r="vozinfo" style="margin:8px 0 0"></p></div>' +
         '<div class="card"><h3 style="margin-top:0">' + tx('pasarTit') + '</h3>' +
         '<p class="note">' + tx('pasarNota') + '</p>' +
@@ -1048,6 +1052,7 @@ var Motor = (function () {
       pintarVoz();
       q(el, 'voz').onchange = function () { Voz.fijar(this.value); pintarVoz(); Voz.hablar(Voz.conf.prueba); };
       q(el, 'probar').onclick = function () { Voz.hablar(Voz.conf.prueba); };
+      q(el, 'gensis').querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { Voz.ponerGeneroSistema(b.dataset.g); pintarVoz(); }; });
       var ta = q(el, 'ta');
       q(el, 'ex').onclick = function () {
         ta.style.display = ''; q(el, 'okrow').style.display = 'none'; ta.value = Progreso.exportar(); ta.select();
@@ -1069,6 +1074,8 @@ var Motor = (function () {
         '<option value="' + Voz.SISTEMA + '">' + tx('vozSistema') + '</option>';
       sel.value = ele;
       if (sel.value !== ele) sel.value = '';
+      var gs = q(el, 'gensis'); gs.style.display = ele === Voz.SISTEMA ? '' : 'none';
+      gs.querySelectorAll('[data-g]').forEach(function (b) { b.classList.toggle('on', b.dataset.g === Voz.generoSistema); });
       var noPref = Voz.actual && c.preferida && !c.preferida.test(Voz.actualLang) && (c.aviso || tx('vozNoPreferida'));
       info.innerHTML = !vs.length ? tx('sinVoces')
         : ele === Voz.SISTEMA ? tx('usandoSistema')

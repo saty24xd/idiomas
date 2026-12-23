@@ -118,11 +118,29 @@ var Voz = (function () {
      suena más grave. o.alLinea(i) al empezar cada línea, o.alFin() al terminar. */
   var FEM = /\b(anna|helena|petra|marlene|vicki|katja|hedda|ilse|amelie|amélie|elke|eva|katharina|sara|nora|karen|catherine|samantha|ava|allison|susan|zoe|nicky|serena|kate)\b/i;
   var MASC = /\b(markus|yannick|viktor|martin|hans|stefan|klaus|conrad|killian|jonas|florian|bernd|thomas|daniel|evan|aaron|lee|tom|alex|fred|arthur|gordon|nathan|oliver|rishi)\b/i;
+  /* Con «la voz de Ajustes» (SISTEMA) la app no sabe si es de hombre o de mujer: lo dice el usuario
+     (una vez por idioma/acento). En los diálogos esa voz hace su papel y el otro lo hace la mejor
+     voz de la lista del otro género (en iPhone, Siri solo llega por Ajustes). */
+  function claveGen() { return 'soltura.vozsis.' + (idi.clave || 'de') + (idi.acentos ? '.' + claveAcento() : ''); }
+  function generoSis() { return leerLS(claveGen()) === 'f' ? 'f' : 'm'; }
   function dialogo(lineas, o) {
     if (!soporta || !lineas.length) return;
     o = o || {};
     var c = conf(), principal = voz, sis = leerLS(c.claveVoz) === SISTEMA;
     var pick = function (re) { return candidatas.filter(function (v) { return re.test(v.name || ''); })[0] || null; };
+    if (sis) {
+      var g = generoSis(), otraVoz = pick(g === 'm' ? FEM : MASC);
+      speechSynthesis.cancel();
+      lineas.forEach(function (l, i) {
+        var u = new SpeechSynthesisUtterance(l.texto);
+        u.lang = c.lang; u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
+        if (l.voz !== g) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.75 : 1.25; }
+        u.onstart = function () { if (o.alLinea) o.alLinea(i); };
+        if (i === lineas.length - 1) u.onend = function () { if (o.alFin) o.alFin(); };
+        speechSynthesis.speak(u);
+      });
+      return;
+    }
     var vf = principal && FEM.test(principal.name) ? principal : pick(FEM);
     var vm = principal && MASC.test(principal.name) ? principal : pick(MASC);
     var otra = candidatas.filter(function (v) { return v !== principal; })[0] || null;
@@ -156,6 +174,8 @@ var Voz = (function () {
       return idi.acentos ? Object.keys(idi.acentos).map(function (k) { var a = idi.acentos[k]; return { clave: k, corto: a.corto, nombre: a.nombre, bandera: a.bandera }; }) : [];
     },
     get acento() { return claveAcento(); },
+    get generoSistema() { return generoSis(); },
+    ponerGeneroSistema: function (g) { escribirLS(claveGen(), g === 'f' ? 'f' : ''); },
     /* Config efectiva del acento activo (lang, prueba, preferida, aviso…). */
     get conf() { return conf(); },
     ponerAcento: function (k) { if (idi.acentos && idi.acentos[k]) { escribirLS(idi.claveAcento, k); elegir(); } },
