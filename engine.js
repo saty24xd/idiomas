@@ -66,6 +66,8 @@ var Motor = (function () {
       sinVoces: 'No English voices on this device. On the iPhone: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
       usandoSistema: 'Using the voice selected in Settings → Accessibility → Spoken Content → Voices.',
       usandoSistemaAuto: 'Automatic: on the iPhone the voices in this list are the basic (robotic) ones, so it uses the voice selected in Settings → Accessibility → Spoken Content → Voices (e.g. a Siri voice).',
+      vozSisAcento: 'Your Settings voice accent:',
+      vozSisOtroAcento: 'The {0} accent is read with your Settings voice ({1}): good voice, but not that accent. iPhone gives web apps only ONE good English voice. For a real {0} voice: select it in Settings → Accessibility → Spoken Content → Voices → English (e.g. Siri Voice 3, Australia) and tap {0} above.',
       vozSisGenero: 'Your Settings voice is… (in dialogues, the other person uses the best voice in the list)', hombre: '👨 male', mujer: '👩 female',
       vozPistaSistema: '💡 Downloaded a better voice (Enhanced/Premium, e.g. Evan) and it’s not in this list? iPhone Safari doesn’t let web apps see those. Select it in Settings → Accessibility → Spoken Content → Voices → English, then pick «iPhone Settings voice» here.', suena: 'Now speaking: <b>{0}</b> · {1} voice(s) available.',
       vozNoPreferida: '⚠ Not an American voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
@@ -1043,7 +1045,10 @@ var Motor = (function () {
         '<select class="t" data-r="voz"></select>' +
         '<div class="row"><button class="b" data-r="probar">' + tx('probar') + '</button></div>' +
         '<div data-r="gensis" style="display:none;margin-top:10px"><p class="note" style="margin:0 0 6px">' + tx('vozSisGenero') + '</p>' +
-        '<div class="row"><button class="chip" data-g="m">' + tx('hombre') + '</button><button class="chip" data-g="f">' + tx('mujer') + '</button></div></div>' +
+        '<div class="row"><button class="chip" data-g="m">' + tx('hombre') + '</button><button class="chip" data-g="f">' + tx('mujer') + '</button></div>' +
+        (Voz.acentos.length ? '<p class="note" style="margin:10px 0 6px">' + tx('vozSisAcento') + '</p><div class="row">' +
+          Voz.acentos.map(function (a) { return '<button class="chip" data-as="' + a.clave + '">' + a.bandera + ' ' + a.nombre + '</button>'; }).join('') + '</div>' : '') +
+        '<p class="note" data-r="acnota" style="margin:8px 0 0"></p></div>' +
         '<p class="note" data-r="vozinfo" style="margin:8px 0 0"></p></div>' +
         '<div class="card"><h3 style="margin-top:0">' + tx('pasarTit') + '</h3>' +
         '<p class="note">' + tx('pasarNota') + '</p>' +
@@ -1055,6 +1060,7 @@ var Motor = (function () {
       q(el, 'voz').onchange = function () { Voz.fijar(this.value); pintarVoz(); Voz.hablar(Voz.conf.prueba); };
       q(el, 'probar').onclick = function () { Voz.hablar(Voz.conf.prueba); };
       q(el, 'gensis').querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { Voz.ponerGeneroSistema(b.dataset.g); pintarVoz(); }; });
+      q(el, 'gensis').querySelectorAll('[data-as]').forEach(function (b) { b.onclick = function () { Voz.ponerAcentoSistema(b.dataset.as); pintarVoz(); Voz.hablar(Voz.conf.prueba); }; });
       var ta = q(el, 'ta');
       q(el, 'ex').onclick = function () {
         ta.style.display = ''; q(el, 'okrow').style.display = 'none'; ta.value = Progreso.exportar(); ta.select();
@@ -1078,8 +1084,11 @@ var Motor = (function () {
       if (sel.value !== ele) sel.value = '';
       var gs = q(el, 'gensis'); gs.style.display = ele === Voz.SISTEMA || Voz.usaSistema ? '' : 'none';
       gs.querySelectorAll('[data-g]').forEach(function (b) { b.classList.toggle('on', b.dataset.g === Voz.generoSistema); });
+      gs.querySelectorAll('[data-as]').forEach(function (b) { b.classList.toggle('on', b.dataset.as === Voz.acentoSistema); });
+      var acs = Voz.acentos.filter(function (a) { return a.clave === Voz.acentoSistema; })[0];
+      q(el, 'acnota').innerHTML = acs && Voz.acento !== Voz.acentoSistema ? tx('vozSisOtroAcento', c.bandera + ' ' + c.nombre, acs.bandera + ' ' + acs.nombre) : '';
       var noPref = Voz.actual && c.preferida && !c.preferida.test(Voz.actualLang) && (c.aviso || tx('vozNoPreferida'));
-      info.innerHTML = !vs.length ? tx('sinVoces')
+      info.innerHTML = !Voz.disponible ? tx('sinVoces')
         : ele === Voz.SISTEMA ? tx('usandoSistema')
         : Voz.usaSistema ? tx('usandoSistemaAuto')
         : tx('suena', esc(Voz.actual), vs.length) + (noPref ? '<br>' + noPref : '') +

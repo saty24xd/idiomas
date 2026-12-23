@@ -80,9 +80,16 @@ var Voz = (function () {
   function sinVoz(c, v) {
     var pref = leerLS(c.claveVoz);
     if (pref === SISTEMA) return true;
-    if (pref && v && (v.voiceURI === pref || v.name === pref)) return false;
-    return esIOS && !!v && calidad(v) === 0;
+    if (esIOS && v && calidad(v) === 0) return true;      // en iPhone, las básicas nunca (aunque estén elegidas)
+    return false;
   }
+  /* La voz de Ajustes es UNA por idioma (en inglés: o la US o la AU). iOS solo la usa si el lang del
+     texto coincide con su acento; si no, pone la básica de ese acento (Karen robótica). Por eso, al
+     hablar con la de Ajustes, el lang es el del acento de la voz de Ajustes (lo dice el usuario en
+     Progress; por defecto el primero, US). */
+  function claveAcSis() { return 'soltura.vozsis.acento.' + (idi.clave || 'de'); }
+  function acentoSis() { var k = leerLS(claveAcSis()); return idi.acentos && idi.acentos[k] ? k : idi.acentos ? Object.keys(idi.acentos)[0] : ''; }
+  function langSis(c) { return idi.acentos ? idi.acentos[acentoSis()].lang : c.lang; }
 
   function elegir() {
     if (!soporta) return;
@@ -111,7 +118,7 @@ var Voz = (function () {
     var c = otro ? conf(acento) : conf();
     var v = otro ? mejor(c, ordenar(c)) : voz;
     var u = new SpeechSynthesisUtterance(texto);
-    u.lang = c.lang;
+    u.lang = v && sinVoz(c, v) ? langSis(c) : c.lang;
     u.rate = rate || (lento ? Math.min(0.6, c.rate * 0.7) : c.rate * multVel());
     if (v && !sinVoz(c, v)) u.voice = v;
     speechSynthesis.cancel();
@@ -133,7 +140,7 @@ var Voz = (function () {
   /* Con «la voz de Ajustes» (SISTEMA) la app no sabe si es de hombre o de mujer: lo dice el usuario
      (una vez por idioma/acento). En los diálogos esa voz hace su papel y el otro lo hace la mejor
      voz de la lista del otro género (en iPhone, Siri solo llega por Ajustes). */
-  function claveGen() { return 'soltura.vozsis.' + (idi.clave || 'de') + (idi.acentos ? '.' + claveAcento() : ''); }
+  function claveGen() { return 'soltura.vozsis.' + (idi.clave || 'de'); }
   function generoSis() { return leerLS(claveGen()) === 'f' ? 'f' : 'm'; }
   function dialogo(lineas, o) {
     if (!soporta || !lineas.length) return;
@@ -146,7 +153,7 @@ var Voz = (function () {
       speechSynthesis.cancel();
       lineas.forEach(function (l, i) {
         var u = new SpeechSynthesisUtterance(l.texto);
-        u.lang = c.lang; u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
+        u.lang = l.voz !== g && otraVoz ? c.lang : langSis(c); u.rate = (o.rate || c.rate) * (o.rate ? 1 : multVel());
         if (l.voz !== g) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.8 : 1.2; }
         u.onstart = function () { if (o.alLinea) o.alLinea(i); };
         if (i === lineas.length - 1) u.onend = function () { if (o.alFin) o.alFin(); };
@@ -196,6 +203,7 @@ var Voz = (function () {
     lista: function () {
       var c = conf(), vs = candidatas;
       if (idi.acentos) { var suyas = vs.filter(function (v) { return c.preferida.test(v.lang); }); if (suyas.length) vs = suyas; }
+      if (esIOS) vs = vs.filter(function (v) { return calidad(v) > 0; });
       return vs.map(function (v) {
         return { id: v.voiceURI || v.name, nombre: etiqueta(v) + (v.lang ? ' · ' + v.lang : ''), q: calidad(v), preferida: !!(c.preferida && c.preferida.test(v.lang)) };
       });
@@ -205,6 +213,8 @@ var Voz = (function () {
     get actual() { return voz ? etiqueta(voz) : ''; },
     /* true si ahora mismo suena la voz de Ajustes (elegida o automática en iPhone). */
     get usaSistema() { return !!voz && sinVoz(conf(), voz); },
+    get acentoSistema() { return acentoSis(); },
+    ponerAcentoSistema: function (k) { if (idi.acentos && idi.acentos[k]) escribirLS(claveAcSis(), k); },
     get actualLang() { return voz ? voz.lang : ''; },
     fijar: function (id) { escribirLS(conf().claveVoz, id); elegir(); },
     alCambiar: function (f) { avisar.push(f); }
