@@ -37,6 +37,11 @@ var Motor = (function () {
       vozOtraTit: 'En los diálogos, la otra persona habla con…', vozOtraTono: '🎚 tu voz con otro tono', vozOtraPrestada: 'la Siri en {0} (prueba)',
       vozOtraNota: 'Márcala en Ajustes → Accesibilidad → Contenido leído → Voces → Neerlandés (p. ej. una Siri de mujer). Ojo: lee el alemán con reglas del {0}: <i>Buch</i> suena «büch», <i>Schule</i> «s-chule», <i>zwei</i> con z suave. Solo se usa en los diálogos; los dictados y todo lo demás siguen con tu voz alemana.',
       probarDialogo: '🔊 Probar un diálogo',
+      grabTit: '🎙 Voces grabadas: Lena con tu Siri de mujer',
+      grabNota: 'Safari no deja usar en vivo dos Siri alemanas a la vez. Solución: grabas una vez a Lena con tu Siri de mujer y desde entonces suena así en las historias (y en el 🔊 y el dictado de sus frases); Tomás sigue con tu Siri de hombre en vivo.',
+      grabEstado: 'Grabadas: <b>{0} de {1}</b> frases.',
+      grabPasos: '<ol style="margin:6px 0 0;padding-left:20px"><li>Ajustes → Accesibilidad → Contenido leído → Voces → <b>Alemán</b> → marca <b>Siri Voice 3</b> (mujer).</li><li>Cierra y abre Soltura y vuelve aquí.</li><li>Activa la <b>grabación de pantalla</b> (micrófono apagado, sin modo silencio).</li><li>Toca «Grabar» y no toques nada (~{0} min). La pantalla se queda encendida sola.</li><li>Para la grabación, vuelve a marcar <b>Siri Voice 1</b> y pásale el video a Claude.</li></ol>',
+      grabBoton: '🎙 Grabar ({0} frases)', grabFaltan: '🎙 Grabar las que faltan ({0})', grabTodas: '✓ Todas grabadas. Si llegan historias nuevas, aquí aparecen las que faltan.', grabOtraVez: 'Volver a grabar todas ({0})', grabAhora: 'Grabando {0} de {1}… no toques nada', grabListo: '✓ Listo. Para la grabación de pantalla y vuelve a marcar tu Siri de hombre.', grabParar: '⏹ Cancelar',
       vozPistaSistema: '💡 ¿Descargaste una voz mejor (Mejorada/Premium) y no sale en la lista? Safari del iPhone no deja a las apps web verlas. Márcala en Ajustes → Accesibilidad → Contenido leído → Voces y aquí elige «La de Ajustes del iPhone».', suena: 'Ahora suena: <b>{0}</b> · {1} voz(es) disponibles.',
       vozNoPreferida: '', pasarTit: 'Pasar el progreso entre iPhone y laptop',
       pasarNota: 'Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada). Incluye todos los idiomas.',
@@ -122,6 +127,18 @@ var Motor = (function () {
     'Cuenta tu viaje': 'Erzähl von deiner Reise', 'Conjugar war / hatte': 'war / hatte konjugieren', 'Conjugar separables': 'Trennbare Verben konjugieren',
     'Avisos en la estación y el aeropuerto': 'Durchsagen am Bahnhof und am Flughafen'
   };
+  /* Frases de mujer de las historias del hub, en orden y sin repetir: lo que graba «🎙 Voces grabadas».
+     El MISMO orden lo usa tests/cortar-grabacion.js para nombrar los cortes: no cambiar uno sin el otro. */
+  function frasesGrabar(mod, voz) {
+    var out = [], visto = {}, P = mod.personajes || {};
+    (mod.historias || []).forEach(function (h) {
+      h.lineas.forEach(function (l, i) {
+        if ((P[l.p] || {}).voz !== voz || visto[l.de]) return;
+        visto[l.de] = 1; out.push({ id: h.id + '.l' + (i + 1), texto: l.de });
+      });
+    });
+    return out;
+  }
   function nombreUI(s) { return s && deUI() && DE_NOMBRES[s] ? DE_NOMBRES[s] : s; }
 
   function tx(k) {
@@ -1099,6 +1116,7 @@ var Motor = (function () {
           '<p class="note" data-r="prnota" style="margin:6px 0 0"></p><div class="row"><button class="b" data-r="probardlg">' + tx('probarDialogo') + '</button></div>' : '') +
         '<p class="note" data-r="acnota" style="margin:8px 0 0"></p></div>' +
         '<p class="note" data-r="vozinfo" style="margin:8px 0 0"></p></div>' +
+        (mod.hub && mod.historias ? '<div class="card" data-r="grabcard"></div>' : '') +
         '<div class="card"><h3 style="margin-top:0">' + tx('pasarTit') + '</h3>' +
         '<p class="note">' + tx('pasarNota') + '</p>' +
         '<div class="row"><button class="b" data-r="ex">' + tx('exportar') + '</button><button class="b" data-r="im">' + tx('importar') + '</button></div>' +
@@ -1106,6 +1124,7 @@ var Motor = (function () {
         '<div class="row" data-r="okrow" style="display:none"><button class="b p" data-r="ok">' + tx('importarEste') + '</button></div>' +
         (mod.hub ? '' : '<div class="row"><button class="b r" data-r="del">' + tx('borrarMod') + '</button></div>') + '</div>';
       pintarVoz();
+      if (q(el, 'grabcard')) tarjetaGrabar(q(el, 'grabcard'), mod);
       q(el, 'voz').onchange = function () { Voz.fijar(this.value); pintarVoz(); Voz.hablar(Voz.conf.prueba); };
       q(el, 'probar').onclick = function () { Voz.hablar(Voz.conf.prueba); };
       el.querySelectorAll('[data-ui]').forEach(function (b) { b.onclick = function () {
@@ -1155,6 +1174,32 @@ var Motor = (function () {
     pintar();
     return { alMostrar: pintar };
   };
+
+  /* ================= 🎙 Voces grabadas (tarjeta en el Progreso del hub) ================= */
+  function tarjetaGrabar(card, mod, todas) {
+    var total = frasesGrabar(mod, 'f'), faltan = total.filter(function (x) { return !Voz.grabada(x.texto); });
+    var hechas = total.length - faltan.length, lista = todas ? total : faltan;   // por defecto, solo las que faltan
+    var min = Math.max(1, Math.round(lista.reduce(function (n, x) { return n + 3 + x.texto.length * 0.09; }, 0) / 60));
+    var wake = null;
+    function soltarWake() { if (wake && wake.release) { try { wake.release(); } catch (e) {} } wake = null; }
+    card.innerHTML = '<h3 style="margin-top:0">' + tx('grabTit') + '</h3><p class="note">' + tx('grabNota') + '</p>' +
+      '<p class="note">' + tx('grabEstado', hechas, lista.length) + '</p>' + tx('grabPasos', min) +
+      (lista.length ? '<div class="row"><button class="b p" data-r="grab">' + tx(todas || !hechas ? 'grabBoton' : 'grabFaltan', lista.length) + '</button></div>'
+        : '<p class="fb ok">' + tx('grabTodas') + '</p><div class="row"><button class="b" data-r="otra">' + tx('grabOtraVez', total.length) + '</button></div>') +
+      '<div data-r="grabando" style="display:none;margin-top:12px"><p class="note" data-r="gcont" style="margin:0 0 6px"></p>' +
+      '<div class="guion"><div class="gl ahora"><span class="gde" data-r="gtxt" style="font-size:20px"></span></div></div>' +
+      '<div class="row"><button class="b" data-r="gstop">' + tx('grabParar') + '</button></div></div>';
+    if (q(card, 'otra')) q(card, 'otra').onclick = function () { tarjetaGrabar(card, mod, true); };
+    if (q(card, 'grab')) q(card, 'grab').onclick = function () {
+      var box = q(card, 'grabando'); box.style.display = ''; this.style.display = 'none';
+      try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {}); } catch (e) {}
+      Voz.grabar(lista.map(function (x) { return x.texto; }), {
+        alLinea: function (i) { q(card, 'gcont').textContent = tx('grabAhora', i + 1, lista.length); q(card, 'gtxt').textContent = lista[i].texto; },
+        alFin: function () { soltarWake(); q(card, 'gcont').textContent = tx('grabListo'); q(card, 'gtxt').textContent = '✓'; q(card, 'gstop').style.display = 'none'; }
+      });
+    };
+    q(card, 'gstop').onclick = function () { Voz.parar(); soltarWake(); tarjetaGrabar(card, mod); };
+  }
 
   /* ================= shell: inicio (selector de idioma), módulos, pestañas ================= */
   var actual = null;

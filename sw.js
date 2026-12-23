@@ -2,14 +2,20 @@
    Estrategia: responde al instante desde la caché y, en segundo plano, baja la
    versión nueva para la próxima vez que abras la app.
    Al publicar cambios, sube VERSION. Al añadir un módulo o archivo, añádelo a ARCHIVOS. */
-var VERSION = 'v15';
+var VERSION = 'v16';
 var CACHE = 'soltura-' + VERSION;
 var ARCHIVOS = [
   './', 'index.html', 'app.css', 'idiomas.js', 'audio.js', 'progreso.js', 'engine.js', 'practica.js',
-  'data/de/00-hoy.js', 'data/de/modul-01.js', 'data/de/modul-02.js', 'data/de/modul-03.js', 'data/de/modul-04.js',
+  'data/de/grabaciones.js', 'data/de/00-hoy.js', 'data/de/modul-01.js', 'data/de/modul-02.js', 'data/de/modul-03.js', 'data/de/modul-04.js',
   'data/en/01-phrasal.js', 'data/en/02-aussie.js', 'data/en/03-us-au.js', 'data/en/04-natural.js', 'data/en/05-speaking.js',
   'manifest.webmanifest', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png'
 ];
+
+/* Los mp3 de las grabaciones (lista en data/de/grabaciones.js) también se guardan para offline. */
+try {
+  importScripts('data/de/grabaciones.js');
+  Object.keys(GRABADAS).forEach(function (l) { Object.keys(GRABADAS[l]).forEach(function (t) { if (ARCHIVOS.indexOf(GRABADAS[l][t]) < 0) ARCHIVOS.push(GRABADAS[l][t]); }); });
+} catch (e) {}
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARCHIVOS); }).then(function () { return self.skipWaiting(); }));

@@ -146,6 +146,8 @@ audio.js              → Voz: hablar(texto, rate, acento), dialogo(lineas) a do
 data/de/00-hoy.js     → alemán: el centro ☀️ Hoy (hub: muster, historias, hablar). Sin vocabulario propio
 data/de/modul-0N.js   → alemán: un archivo por módulo del libro (MODULOS['modul-0N'])
 data/en/0N-*.js       → inglés: un archivo por mazo (MODULOS['en-0N-…'])
+data/de/grabaciones.js → mapa texto → mp3 de las voces grabadas (lo escribe tests/cortar-grabacion.js)
+assets/audio/de/      → esos mp3 (ver «🎙 Voces grabadas» en Base 3)
 assets/img/           → imágenes opcionales del vocabulario (Base 4)
 assets/icon-*.png     → iconos de la app (logo «S» en bocadillo; fuente: assets/logo.svg)
 manifest.webmanifest  → PWA
@@ -285,6 +287,24 @@ Dos detalles: las voces cargan en diferido, así que engánchate a
 esconde el botón en vez de leerlo con acento español.
 
 Grabaciones reales solo si algún día hace falta. No bloquean nada.
+
+**🎙 Voces grabadas (desde 2026-12-22):** la Siri alemana de mujer (Lena) no se puede usar
+a la vez que la de hombre (una voz de Ajustes por idioma). La solución: él **graba su propia
+Siri** una vez con la grabación de pantalla del iPhone y la PC la corta en mp3.
+
+- En la app: ☀️ → 📈 Fortschritt → tarjeta «🎙 Voces grabadas» (`tarjetaGrabar` en engine.js).
+  `Voz.grabar(textos)` lee una frase tras otra **sin fijar voz** (= la de Ajustes) con 1,8 s de
+  silencio entre medias. Por defecto **solo las que faltan**; con todo grabado, «Volver a grabar todas».
+- Qué frases: `frasesGrabar(mod,'f')` = líneas de `historias` cuyo personaje tiene `voz:'f'`, en
+  orden, sin repetir texto, id `<historia>.l<N>`. **`tests/cortar-grabacion.js` calcula la misma
+  lista en el mismo orden**: si cambias una, cambia la otra.
+- En la PC: `node tests/cortar-grabacion.js "<video>" [--probar] [--todas]` (ffmpeg). Corta por
+  silencios (prueba varios umbrales hasta que cuadra el número), normaliza volumen y escribe
+  `assets/audio/de/<id>.mp3` + `data/de/grabaciones.js` (`GRABADAS.de[texto] = ruta`; no editar a mano).
+  `--probar` solo cuenta. sw.js mete esas rutas en la caché solo (`importScripts`); subir VERSION igual.
+- `Voz.hablar` y `Voz.dialogo` usan la grabación si existe para ese texto exacto (velocidad
+  vía `playbackRate`); si no, TTS como siempre. Cambiar el texto de una línea = vuelve a faltar.
+- Historia nueva con Lena → la tarjeta dirá «Grabar las N que faltan» → otro video corto → el script.
 
 ### Base 4 — hueco para imágenes, sin imágenes todavía
 
