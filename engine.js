@@ -46,7 +46,11 @@ var Motor = (function () {
       vozNoPreferida: '', pasarTit: 'Pasar el progreso entre iPhone y laptop',
       pasarNota: 'Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada). Incluye todos los idiomas.',
       exportar: 'Exportar', importar: 'Importar', pegaAqui: 'Pega aquí el texto exportado', importarEste: 'Importar este texto', borrarMod: 'Borrar progreso de este módulo',
-      importado: 'Importado: {0} ítems actualizados.', importMal: 'Ese texto no es un progreso exportado válido.', borrarSeguro: '¿Borrar todo tu progreso de este módulo?',
+      lifeTit: 'Sesiones para Life OS', lifeBoton: 'Exportar para Life OS',
+      lifeNota: 'Cuenta como sesión terminar ☀️ Hoy, un chequeo o una práctica de patrón. Exportar copia la lista entera y no borra nada: pégala en Claude y escribe «sincroniza Soltura».',
+      lifeCuantas: 'Guardadas: {0}', lifeUltima: 'última', lifeNada: 'Todavía no hay ninguna: termina una sesión de Hoy y aparecerá aquí.',
+      lifeCopiado: '✓ Copiado. Pégalo en Claude.', lifeMano: 'No se pudo copiar solo: mantén pulsado el texto → Seleccionar todo → Copiar.',
+      importado: 'Importado: {0} ítems y {1} sesiones.', importMal: 'Ese texto no es un progreso exportado válido.', borrarSeguro: '¿Borrar todo tu progreso de este módulo?',
       progreso: '📈 Progreso', drillDesc: 'Drill desconocido: ', idiomas: 'Idiomas',
       grabar: '🎙 Grabarme', grabando: '⏹ Parar', grabarOtra: '🎙 Grabar otra vez', sinMic: 'Sin acceso al micrófono: dilo en voz alta igual.',
       progTitHub: 'Tu progreso en alemán (todo)', pendientesHoy: '{0} para repasar hoy'
@@ -82,7 +86,7 @@ var Motor = (function () {
       pasarTit: 'Move progress between iPhone and laptop',
       pasarNota: 'Each device keeps its own. To move it: <b>Export</b> on one, copy the text, then paste it into <b>Import</b> on the other (it merges, nothing is lost). Covers every language.',
       exportar: 'Export', importar: 'Import', pegaAqui: 'Paste the exported text here', importarEste: 'Import this text', borrarMod: 'Reset progress for this deck',
-      importado: 'Imported: {0} items updated.', importMal: 'That text isn’t a valid progress export.', borrarSeguro: 'Reset all your progress in this deck?',
+      importado: 'Imported: {0} items and {1} sessions.', importMal: 'That text isn’t a valid progress export.', borrarSeguro: 'Reset all your progress in this deck?',
       progreso: '📈 Progress', drillDesc: 'Unknown drill: ', idiomas: 'Languages',
       grabar: '🎙 Record me', grabando: '⏹ Stop', grabarOtra: '🎙 Record again', sinMic: 'No microphone access: say it out loud anyway.'
     }
@@ -99,7 +103,7 @@ var Motor = (function () {
     progTit: 'Dein Fortschritt in dieser Einheit', vistos: 'gesehen', dominados: 'sicher', enProceso: 'in Arbeit', flojos: 'unsicher',
     masFallas: 'Deine Fehler', probar: '🔊 Testen', exportar: 'Exportieren', importar: 'Importieren',
     progreso: '📈 Fortschritt', idiomas: 'Sprachen', grabar: '🎙 Aufnehmen', grabando: '⏹ Stopp', grabarOtra: '🎙 Nochmal aufnehmen',
-    progTitHub: 'Dein Fortschritt (alles)'
+    progTitHub: 'Dein Fortschritt (alles)', lifeTit: 'Lerneinheiten für Life OS', lifeBoton: 'Für Life OS exportieren'
   };
 
   function textos(lang, obj) { TX[lang] = TX[lang] || {}; for (var k in obj) TX[lang][k] = obj[k]; }
@@ -1117,6 +1121,7 @@ var Motor = (function () {
         '<p class="note" data-r="acnota" style="margin:8px 0 0"></p></div>' +
         '<p class="note" data-r="vozinfo" style="margin:8px 0 0"></p></div>' +
         (mod.hub && mod.historias ? '<div class="card" data-r="grabcard"></div>' : '') +
+        (mod.hub && IDI.clave === 'de' ? tarjetaLife() : '') +
         '<div class="card"><h3 style="margin-top:0">' + tx('pasarTit') + '</h3>' +
         '<p class="note">' + tx('pasarNota') + '</p>' +
         '<div class="row"><button class="b" data-r="ex">' + tx('exportar') + '</button><button class="b" data-r="im">' + tx('importar') + '</button></div>' +
@@ -1135,6 +1140,12 @@ var Motor = (function () {
       if (q(el, 'probardlg')) q(el, 'probardlg').onclick = function () {
         Voz.dialogo([{ texto: 'Hallo, ich bin Lena. Wie heißt du?', voz: 'f' }, { texto: 'Ich heiße Tomás. Ich komme aus Peru.', voz: 'm' }, { texto: 'Schön! Ich wohne in Hamburg.', voz: 'f' }]); };
       q(el, 'gensis').querySelectorAll('[data-as]').forEach(function (b) { b.onclick = function () { Voz.ponerAcentoSistema(b.dataset.as); pintarVoz(); Voz.hablar(Voz.conf.prueba); }; });
+      if (q(el, 'lex')) q(el, 'lex').onclick = function () {
+        var t = q(el, 'lta'), av = q(el, 'lav');
+        t.style.display = ''; t.value = Progreso.exportarSesiones(); t.select();
+        var mano = function () { av.textContent = tx('lifeMano'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(function () { av.textContent = tx('lifeCopiado'); }, mano); else mano();
+      };
       var ta = q(el, 'ta');
       q(el, 'ex').onclick = function () {
         ta.style.display = ''; q(el, 'okrow').style.display = 'none'; ta.value = Progreso.exportar(); ta.select();
@@ -1142,10 +1153,17 @@ var Motor = (function () {
       };
       q(el, 'im').onclick = function () { ta.style.display = ''; ta.value = ''; ta.placeholder = tx('pegaAqui'); q(el, 'okrow').style.display = ''; ta.focus(); };
       q(el, 'ok').onclick = function () {
-        try { var n = Progreso.importar(ta.value); alert(tx('importado', n)); pintar(); }
+        try { var n = Progreso.importar(ta.value); alert(tx('importado', n.items, n.sesiones)); pintar(); }
         catch (e) { alert(tx('importMal')); }
       };
       if (q(el, 'del')) q(el, 'del').onclick = function () { if (confirm(tx('borrarSeguro'))) { Progreso.borrar(mod.prefijo); pintar(); } };
+    }
+    function tarjetaLife() {
+      var ss = Progreso.sesiones(), u = ss[ss.length - 1];
+      return '<div class="card" data-r="life"><h3 style="margin-top:0">' + tx('lifeTit') + '</h3><p class="note">' + tx('lifeNota') + '</p>' +
+        '<p class="note"><b>' + tx('lifeCuantas', ss.length) + '</b>' + (u ? ' · ' + tx('lifeUltima') + ' ' + esc(u.fecha.split('-').reverse().join('/') + ' ' + u.fin.slice(11, 16) + ' · ' + u.min + ' min · ' + u.resumen) : '<br>' + tx('lifeNada')) + '</p>' +
+        '<div class="row"><button class="b p" data-r="lex"' + (u ? '' : ' disabled') + '>' + tx('lifeBoton') + '</button></div>' +
+        '<p class="note" data-r="lav" aria-live="polite" style="margin:8px 0 0"></p><textarea class="t" data-r="lta" readonly style="display:none"></textarea></div>';
     }
     function pintarVoz() {
       var sel = q(el, 'voz'), info = q(el, 'vozinfo'); if (!sel || !el.isConnected) return;

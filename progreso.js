@@ -3,6 +3,7 @@
    Progreso.fallados(modulo[, n])               → los que más falla
    Progreso.resumen(modulo)                     → vistos / dominados / flojos
    Progreso.vencidos(prefijos)                  → ids que toca repasar hoy (repetición espaciada)
+   Progreso.sesion(ms, resumen) / sesiones() / exportarSesiones() → sesiones terminadas
    'modulo' puede ser la clave ('modul-02'), el prefijo de ids ('m2') o una lista de prefijos.
    Persiste en localStorage; si el navegador lo bloquea (file://, modo privado)
    sigue funcionando en memoria, solo que sin recordar entre sesiones.
@@ -123,7 +124,28 @@ var Progreso = (function () {
 
   function exportar() { return JSON.stringify(datos); }
 
-  /* Mezcla: por cada id se queda con la versión usada más recientemente. */
+  /* ---------- Sesiones terminadas (desde 2026-12-23) ----------
+     {id, fecha 'YYYY-MM-DD', fin ISO -05:00, min, resumen}. Hora de Lima siempre (sin horario de
+     verano: -05:00 fijo), aunque el teléfono esté en otra zona. Nunca se borran al exportar. */
+  function sesiones() { return (Array.isArray(datos.sesiones) ? datos.sesiones : []).slice(); }
+  function sesion(ms, resumen) {
+    var fin = new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 19);
+    var s = { id: fin.slice(0, 10) + '-' + fin.slice(11).replace(/:/g, '') + '-' + Math.random().toString(36).slice(2, 6),
+      fecha: fin.slice(0, 10), fin: fin + '-05:00', min: Math.max(1, Math.round(ms / 60000)), resumen: resumen };
+    datos.sesiones = sesiones().concat(s);
+    guardar();
+    return s;
+  }
+  function exportarSesiones() { return JSON.stringify({ app: 'Soltura', tipo: 'sesiones', v: 1, idioma: 'de', sesiones: sesiones() }); }
+  function mezclarSesiones(otras) {
+    var mias = sesiones(), hay = {}, n = 0;
+    mias.forEach(function (s) { hay[s.id] = 1; });
+    (Array.isArray(otras) ? otras : []).forEach(function (s) { if (s && s.id && s.fecha && s.fin && !hay[s.id]) { hay[s.id] = 1; mias.push(s); n++; } });
+    if (n) datos.sesiones = mias.sort(function (a, b) { return a.fin < b.fin ? -1 : a.fin > b.fin ? 1 : 0; });
+    return n;
+  }
+
+  /* Mezcla: por cada id se queda con la versión usada más recientemente. Las sesiones se juntan por id. */
   function importar(texto) {
     var d = JSON.parse(texto);
     if (!d || !d.items) throw new Error('formato');
@@ -132,8 +154,9 @@ var Progreso = (function () {
       var x = d.items[id], y = datos.items[id];
       if (!y || (x.u || 0) > (y.u || 0)) { datos.items[id] = x; n++; }
     });
+    var ns = mezclarSesiones(d.sesiones);
     guardar();
-    return n;
+    return { items: n, sesiones: ns };
   }
 
   function borrar(m) {
@@ -151,6 +174,7 @@ var Progreso = (function () {
   return {
     registrar: registrar, fallados: fallados, resumen: resumen, estado: estado, item: item, vencidos: vencidos,
     exportar: exportar, importar: importar, borrar: borrar, meta: meta,
+    sesion: sesion, sesiones: sesiones, exportarSesiones: exportarSesiones,
     get persistente() { return persistente; }
   };
 })();
