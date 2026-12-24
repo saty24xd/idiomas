@@ -89,6 +89,28 @@ module.exports = async ({ page, ok, txt, shot, url }) => {
   const reg = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aleman.progreso.v1')).items).length);
   ok(reg >= 12, 'la sesión registró ' + reg + ' ítems');
 
+  // ---------- sesiones para Life OS ----------
+  const ses = await page.evaluate(() => Progreso.sesiones());
+  const lima = new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10);
+  ok(ses.length === 1 && ses[0].fecha === lima && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d-05:00$/.test(ses[0].fin) && ses[0].min >= 1 && /^Hoy: \d+\/\d+ bien$/.test(ses[0].resumen), 'sesión guardada: ' + JSON.stringify(ses));
+  await page.reload(); await sleep(150);
+  ok((await page.evaluate(() => Progreso.sesiones().length)) === 1, 'la sesión sigue tras recargar');
+  await page.click('nav button[data-t=progreso]'); await sleep(80);
+  await page.click('#progreso [data-r=lex]'); await sleep(80);
+  const ex = JSON.parse(await page.$eval('#progreso [data-r=lta]', e => e.value));
+  ok(ex.sesiones.length === 1 && ex.sesiones[0].id === ses[0].id && !ex.items, 'exportar para Life OS: JSON con la sesión');
+  ok((await txt('#progreso [data-r=lav]')).length > 5, 'exportar avisa del resultado: ' + await txt('#progreso [data-r=lav]'));
+  ok((await page.evaluate(() => Progreso.sesiones().length)) === 1, 'exportar no borra sesiones');
+  await shot('life-os');
+  const imp = await page.evaluate(() => {
+    const d = JSON.parse(Progreso.exportar());
+    d.sesiones.push({ id: 'x', fecha: '2026-12-01', fin: '2026-12-01T10:00:00-05:00', min: 5, resumen: 'Hoy: 1/1 bien' });
+    const t = JSON.stringify(d), a = Progreso.importar(t), b = Progreso.importar(t);
+    let mal = false; try { Progreso.importar(Progreso.exportarSesiones()); } catch (e) { mal = true; }
+    return { a: a.sesiones, b: b.sesiones, orden: Progreso.sesiones().map(s => s.id)[0], n: Progreso.sesiones().length, mal };
+  });
+  ok(imp.a === 1 && imp.b === 0 && imp.n === 2 && imp.orden === 'x' && imp.mal, 'importar junta sesiones sin duplicar: ' + JSON.stringify(imp));
+
   // ---------- gramática, escuchar, hablar ----------
   await page.click('nav button[data-t=gram]'); await sleep(80);
   ok((await page.$$('#gram .patcard')).length === 13, 'Gramática: 13 patrones');

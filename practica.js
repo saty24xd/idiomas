@@ -378,13 +378,17 @@
   function IDI() { return Motor.idioma.clave; }
 
   /* ================= correr: una serie de tareas ================= */
-  /* lista: [{id, sec}] (sec = título de sección, opcional). o.alFin(res) con {ok, n, fallados, porPatron}. */
+  /* lista: [{id, sec}] (sec = título de sección, opcional). o.alFin(res) con {ok, n, fallados, porPatron}.
+     o.sesion = nombre corto: al llegar al final se guarda como sesión terminada (Progreso.sesion).
+     Minutos = tiempo activo: entre un paso y el siguiente cuentan como mucho 3 min. */
+  var PAUSA_MAX = 3 * 60000;
   function correr(el, lista, o) {
     o = o || {};
-    var clave = IDI(), cola = lista.slice(), total = lista.length, hechos = 0, ok = 0, vueltas = {}, fallados = [], porId = {};
+    var clave = IDI(), cola = lista.slice(), total = lista.length, hechos = 0, ok = 0, vueltas = {}, fallados = [], porId = {}, activo = 0, marca = Date.now();
     el.innerHTML = '<div class="run"><div class="runbar"><span data-r="bar"></span></div><div class="runsec" data-r="sec"></div><div data-r="t"></div></div>';
     var host = q(el, 't');
     function sig() {
+      var ya = Date.now(); activo += Math.max(0, Math.min(ya - marca, PAUSA_MAX)); marca = ya;
       Voz.parar();
       if (!cola.length) return final();
       var x = cola.shift(), e = Indice.get(clave, x.id) || x.e;
@@ -402,6 +406,7 @@
     function final() {
       q(el, 'bar').style.width = '100%'; q(el, 'sec').textContent = '';
       var res = { ok: ok, n: total, fallados: fallados, porId: porId };
+      if (o.sesion && total && clave === 'de') Progreso.sesion(activo, o.sesion + ': ' + ok + '/' + total + ' bien');   // solo alemán
       if (o.alFin) o.alFin(res, host); else host.innerHTML = '<div class="card"><h2>' + tx('finTit') + '</h2><p>' + tx('finBien', ok, total) + '</p></div>';
     }
     sig();
@@ -495,6 +500,7 @@
     }
     function empezar(lista) {
       correr(el, lista, {
+        sesion: 'Hoy',
         alFin: function (res, host) {
           var n = apuntarRacha();
           host.innerHTML = '<div class="card hoy"><h2>' + tx('finTit') + ' 🔥 ' + n + '</h2><p>' + tx('finBien', res.ok, res.n) + '</p>' +
@@ -519,6 +525,7 @@
       prod.concat(eli).forEach(function (id) { if (!dePat[id]) { dePat[id] = x.p.id; lista.push({ id: id, sec: tx('secPatron', x.p.titulo) }); } });
     });
     correr(el, lista, {
+      sesion: 'Chequeo de gramática',
       alFin: function (res, host) {
         var r = {};
         Object.keys(res.porId).forEach(function (id) { var p = dePat[id]; r[p] = r[p] || [0, 0]; r[p][1]++; if (res.porId[id]) r[p][0]++; });
@@ -561,6 +568,7 @@
     q(el, 'go').onclick = function () {
       var sec = tx('secPatron', p.titulo);
       correr(el, escalera(x, 10).map(function (id) { return { id: id, sec: sec }; }), {
+        sesion: 'Patrón «' + p.titulo.replace(/<[^>]*>/g, '') + '»',
         alFin: function (res, host) {
           host.innerHTML = '<div class="card"><h2>' + tx('finTit') + '</h2><p>' + tx('finBien', res.ok, res.n) + '</p>' +
             '<div class="row"><button class="b" data-r="v">' + tx('volver') + '</button><button class="b p" data-r="m">' + tx('seguirOtra') + '</button></div></div>';

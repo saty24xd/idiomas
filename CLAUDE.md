@@ -258,6 +258,14 @@ tiempo → no crece; fallo → vuelve en 10 min. Los ítems viejos sin `i/n` se 
 su estado. `Progreso.vencidos(prefijos)` = lo que toca hoy; `Progreso.meta(k, v)` = datos
 sueltos (chequeo, racha). Misma clave de almacén de siempre: no se pierde progreso.
 
+**Sesiones terminadas (desde 2026-12-23):** `Progreso.sesiones()` → `{id, fecha, fin, min, resumen}`,
+en el mismo almacén (`datos.sesiones`). Las guarda `correr` (practica.js) solo si recibe `o.sesion`
+(nombre corto) y se llega al final: hoy ☀️ Hoy, chequeo y práctica de patrón, solo alemán. Fecha y hora
+siempre de Lima (-05:00); minutos = tiempo activo (cada pausa cuenta ≤ 3 min). 📈 Progreso del centro →
+«Exportar para Life OS» copia `{app, tipo: 'sesiones', v, idioma, sesiones}` y **no borra nada**.
+«Importar» junta sesiones por `id`. No cambiar esos campos: los lee Claude al sincronizar.
+Sin claves ni tokens en la app (repo público).
+
 Persiste en `localStorage` con **try/catch obligatorio** y respaldo en memoria:
 abierto como `file://` algunos navegadores lo bloquean, y la app tiene que
 seguir funcionando igual, solo que sin recordar entre sesiones.
