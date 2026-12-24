@@ -32,7 +32,12 @@ Lo más flojo según él: **gramática** y **escucha**; y no se atreve a hablar 
 - **☀️ Hoy** es la puerta del alemán (la tarjeta del inicio abre ahí). Cada día: el patrón
   de gramática más flojo (4) + lo que toca repasar (hasta 12) + algo nuevo si falta (≤ 8,
   rotando módulos) + 3 dictados + 1 «di en voz alta». Racha en `Progreso.meta('racha')`.
+  **Es UN diario al día** (2026-12-23; él no entendía qué era «Hoy» ni si había cumplido): pendiente →
+  a medias (sigue donde iba, `meta('diario').est`) → «✅ Diario hecho» hasta mañana. La portada dice en
+  español qué toca y por qué; al terminar, qué falló y cuándo vuelve. Más rondas = «Práctica extra»
+  (se guarda como sesión, no toca diario ni 🔥). 🔥 = días seguidos, máx. 1 por día.
 - **🔍 Chequeo** (3 preguntas por patrón): el diagnóstico; su resultado ordena los patrones.
+  Una vez hecho se muestra como «Tu diagnóstico» con lo más flojo; repetirlo es un enlace pequeño.
 - **Gramática por patrones** (`muster` en 00-hoy.js): 13 patrones (V2, Satzklammer, Akk,
   trennbar, Perfekt…). Cada uno: regla, diagrama de posiciones (`.sk`), ejemplos con `lit`,
   trampa y sus ítems: propios (`mu.<pat>.*`) + los que ya existen en los módulos (`desde`).
@@ -205,6 +210,7 @@ Los scripts ya existen en `tests/` (no los necesita la app; solo para verificar)
 ```bash
 T=<carpeta temporal>; mkdir -p "$T" && cd "$T" && npm init -y && npm i puppeteer-core@23
 NODE_PATH="$T/node_modules" node tests/e2e.js "<ruta del proyecto>" "$T"   # M1–M3, M4 + ☀️ Hoy (e2e-hoy.js), inicio y los mazos EN (e2e-ingles.js), ~7 min
+# Más rápido: las dos mitades a la vez (carpetas de capturas distintas): añadir `base` (M1–M3) o `resto` (Hoy, M4, inglés) como 3.er argumento
 NODE_PATH="$T/node_modules" node tests/voz.js "<ruta del proyecto>"        # 🔊 con voces simuladas (de-DE, en-AU, en-US) y acentos AU/US
 NODE_PATH="$T/node_modules" node tests/live.js                              # web publicada + modo offline
 ```

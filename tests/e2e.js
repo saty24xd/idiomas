@@ -3,6 +3,7 @@ const puppeteer = require('puppeteer-core');
 const path = require('path');
 const ROOT = process.argv[2];
 const SHOTS = process.argv[3];
+const PARTE = process.argv[4] || '';   // 'base' = solo M1–M3; 'resto' = Hoy + M4 + inglés; vacío = todo. Las dos partes se pueden correr a la vez.
 const url = 'file:///' + ROOT.replace(/\\/g, '/') + '/index.html';
 let fails = 0;
 const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } else console.log('  ✓', msg); };
@@ -21,6 +22,11 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   const shot = async n => page.screenshot({ path: path.join(SHOTS, n + '.png'), fullPage: false });
   const txt = sel => page.$eval(sel, e => e.textContent).catch(() => null);
 
+  base: {
+  if (PARTE === 'resto') {   // lo que M1–M3 habrían dejado: algo practicado y ya vencido
+    await page.evaluate(() => { const it = {}; ['bin', 'bist'].forEach((x, i) => { it['m1.prueba.' + i] = { a: 1, f: 0, r: 1, u: 1 }; }); it['m1.verb.arbeiten.du'] = { a: 1, f: 2, r: 0, u: 1 }; localStorage.setItem('aleman.progreso.v1', JSON.stringify({ v: 1, items: it })); });
+    await page.reload(); break base;
+  }
   /* ===================== MODUL 1 ===================== */
   console.log('MODUL 1');
   ok((await txt('#h1')) === 'Conocerse', 'título M1');
@@ -445,11 +451,14 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   ok(['m3.verb.', 'm3.frase.', 'm3.wann.', 'm3.uhr.', 'm3.sit.', 'm3.voc.'].every(p => stored3.some(x => x.startsWith(p))), 'M3 progreso guarda ids m3.*: ' + stored3.length);
   await shot('m3-progreso');
 
+  }
+  if (PARTE !== 'base') {
   await require('./e2e-hoy.js')({ page, ok, txt, shot, url });
 
   // recarga sin #: pantalla de inicio (selector de idioma) y luego inglés
   await page.goto(url); await new Promise(r => setTimeout(r, 100));
   await require('./e2e-ingles.js')({ page, ok, txt, shot, url });
+  }
 
   // localStorage bloqueado → sigue funcionando
   const p2 = await browser.newPage();

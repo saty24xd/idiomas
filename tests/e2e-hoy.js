@@ -84,10 +84,17 @@ module.exports = async ({ page, ok, txt, shot, url }) => {
     const nx = await page.$('#hoy [data-r=nx]'); if (nx) { await nx.click(); await sleep(40); continue; }
     atasco = (await txt('#hoy')).slice(0, 150); break;
   }
-  ok(!atasco && /bien/.test(await txt('#hoy')), 'la sesión de Hoy llega al final (' + pasos + ' pasos) ' + atasco);
+  ok(!atasco && /Acertaste \d+ de \d+/.test(await txt('#hoy')), 'la sesión de Hoy llega al final (' + pasos + ' pasos) ' + atasco);
   await shot('hoy-fin');
   const reg = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aleman.progreso.v1')).items).length);
   ok(reg >= 12, 'la sesión registró ' + reg + ' ítems');
+
+  // ---------- el diario es uno al día ----------
+  ok(/Diario hecho/.test(await txt('#hoy')) && !(await page.$('#hoy [data-r=go]')) && !!(await page.$('#hoy [data-r=ex]')), 'terminado: «Diario hecho», sin «Empezar», con práctica extra');
+  ok(/1 día seguido/.test(await txt('#hoy .racha')), 'racha: ' + await txt('#hoy .racha'));
+  await page.goto(url); await sleep(120);
+  ok(/Diario de hoy hecho/.test(await txt('#inicio .idioma[data-i=de] .st')), 'inicio: diario hecho');
+  await page.click('#inicio .idioma[data-i=de]'); await sleep(150);
 
   // ---------- sesiones para Life OS ----------
   const ses = await page.evaluate(() => Progreso.sesiones());

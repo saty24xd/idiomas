@@ -17,12 +17,21 @@
   var DIA = 86400000;
 
   Motor.textos('es', {
-    hoyTit: '☀️ Hoy', hoyNota: '15 minutos al día valen más que 3 horas la noche antes. Mezcla lo que toca repasar, un patrón de gramática, escuchar y hablar.',
-    empezar: 'Empezar', seguirOtra: 'Otra ronda', volver: '← Volver', pendientes: 'para repasar', nuevos: 'nuevos', racha: 'días seguidos',
-    patronHoy: 'Patrón de hoy', chequeoTit: '🔍 Chequeo de gramática', chequeoNota: '3 preguntas por patrón (~8 min). Sirve para saber qué tienes flojo de verdad; la sesión de cada día empieza por ahí.',
-    chequeoHecho: 'Último chequeo: {0}', chequeoPrimero: 'Empieza por aquí: un chequeo de 8 minutos para ver qué gramática tienes floja de verdad.',
+    hoyTit: '☀️ Tu diario de hoy',
+    empezar: 'Empezar', seguirOtra: 'Otra ronda', volver: '← Volver', racha: 'días seguidos', racha1: 'día seguido',
+    diarioPend: '<b>Pendiente.</b> {0} ejercicios, unos {1} minutos. Hoy te toca:', diarioMedias: '<b>A medias:</b> llevas {0} de {1}. Sigues donde lo dejaste.', seguirDiario: 'Seguir',
+    diarioHechoTit: '✅ Diario hecho', diarioVuelve: 'Por hoy ya cumpliste: el siguiente te toca mañana.', diarioRes: 'Acertaste {0} de {1} a la primera.',
+    traeRep: '<b>{0} de repaso</b>: cosas que ya viste y toca refrescar.', traeFlojos: '{0} las tienes flojas.',
+    traePat: '<b>{0} de gramática</b>: {1}', porChequeo: '(en tu diagnóstico: {0} de {1})', porDominio: '(vas en {0}% dominado)', porNuevo: '(aún sin practicar)',
+    traeNue: '<b>{0} nuevos</b>, que nunca has practicado.', traeOir: '<b>{0} de escuchar</b>: oyes una frase y la escribes.', traeHab: '<b>{0} de hablar</b>: respondes en voz alta y te calificas tú.',
+    rachaNota: '🔥 = días seguidos con el diario hecho. Sube como mucho 1 por día.',
+    fallosTit: 'Fallaste {0}', fallosNota: 'Vuelven en tus próximos diarios, desde mañana, hasta que las aciertes. Lo que acertaste tarda cada vez más en volver.',
+    extra: 'Práctica extra', extraNota: '¿Quieres más? Es opcional: no cambia tu diario ni el 🔥.', extraFin: 'Práctica extra terminada',
+    dxTit: '🔍 Tu diagnóstico', dxNota: 'Ya está hecho y queda guardado. El diario le da prioridad a lo que salió flojo.', dxFlojo: 'Lo más flojo:', dxVer: 'Ver resultado', dxRepetir: 'Repetir el chequeo (basta cada 3 o 4 semanas)',
+    chequeoTit: '🔍 Chequeo de gramática', chequeoNota: 'Examen corto: 3 preguntas por tema (~8 min). Se hace una vez: al terminarlo, el resultado queda guardado como tu diagnóstico y el diario le da prioridad a lo flojo. Si lo dejas a medias, se empieza de nuevo.',
+    chequeoPrimero: 'Empieza por aquí: un chequeo de 8 minutos para ver qué gramática tienes floja de verdad.',
     hacerChequeo: 'Hacer el chequeo', secRepaso: 'Repaso', secNuevo: 'Nuevo', secPatron: 'Patrón: {0}', secOir: '🎧 Escuchar', secHablar: '🗣️ Hablar',
-    finTit: '¡Listo por hoy!', finBien: '{0} de {1} bien a la primera.', finFallos: 'Lo que fallaste vuelve mañana y luego cada vez más espaciado.', finMañana: 'Mañana te esperan ~{0}.',
+    finTit: 'Práctica terminada', finBien: '{0} de {1} bien a la primera.',
     escribeDe: 'Escríbelo en alemán', escribeSub: 'La frase entera. Mayúsculas y puntos dan igual.', pista: '💡 Pista', pista2: '🧩 Ordenar palabras',
     estabaBien: 'Estaba bien ✓', tuRespuesta: 'Tú: {0}', faltaArt: '¡Con artículo! der / die / das.', ordenaSub: 'Toca las palabras en orden.',
     eligeSub: 'Elige la correcta.', escribeSust: 'Escríbelo en alemán, con su artículo.', piensa: 'Dilo en voz alta (o piénsalo) y mira.',
@@ -32,14 +41,15 @@
     resChequeo: 'Resultado del chequeo', resNota: 'De más flojo a más fuerte. Toca uno para verlo y practicarlo.', verPatron: 'Ver y practicar',
     escuchar: '▶ Escuchar', parar: '⏹ Parar', preguntas: 'Preguntas', historiaHecha: '✓', dictTodas: 'Todo', dictFallos: '★ Mis fallos', dictHist: 'Historias',
     sinVozDict: 'El dictado necesita una voz alemana en este dispositivo (Ajustes → Accesibilidad → Contenido leído → Voces → Alemán).',
-    vacio: 'Nada por aquí todavía.', velocidad: 'Velocidad', itemsMin: 'ítems · ~{0} min'
+    vacio: 'Nada por aquí todavía.', velocidad: 'Velocidad'
   });
 
   Motor.textos('deui', {
-    hoyTit: '☀️ Heute', empezar: 'Starten', seguirOtra: 'Noch eine Runde', volver: '← Zurück', pendientes: 'zu wiederholen', nuevos: 'neu', racha: 'Tage in Folge',
-    patronHoy: 'Muster von heute', chequeoTit: '🔍 Grammatik-Check', hacerChequeo: 'Check machen',
+    hoyTit: '☀️ Heute · tu diario', empezar: 'Starten', seguirOtra: 'Noch eine Runde', volver: '← Zurück', racha: 'Tage in Folge', racha1: 'Tag',
+    seguirDiario: 'Weitermachen', diarioHechoTit: '✅ Fertig! Diario hecho', extra: 'Extra üben', extraFin: 'Extra-Übung fertig', dxTit: '🔍 Deine Diagnose', dxVer: 'Ergebnis ansehen',
+    chequeoTit: '🔍 Grammatik-Check', hacerChequeo: 'Check machen',
     secRepaso: 'Wiederholen', secNuevo: 'Neu', secPatron: 'Muster: {0}', secOir: '🎧 Hören', secHablar: '🗣️ Sprechen',
-    finTit: 'Fertig für heute!', finBien: '{0} von {1} beim ersten Mal richtig.',
+    finTit: 'Übung fertig', finBien: '{0} von {1} beim ersten Mal richtig.',
     escribeDe: 'Schreib es auf Deutsch', escribeSub: 'Der ganze Satz. Groß/klein und Punkte sind egal.', pista: '💡 Tipp', pista2: '🧩 Wörter ordnen',
     estabaBien: 'War richtig ✓', tuRespuesta: 'Du: {0}', faltaArt: 'Mit Artikel! der / die / das.', ordenaSub: 'Tippe die Wörter in der richtigen Reihenfolge.',
     eligeSub: 'Wähle die richtige Antwort.', escribeSust: 'Schreib es auf Deutsch, mit Artikel.', piensa: 'Sag es laut (oder denk es) und schau.',
@@ -48,7 +58,7 @@
     dominio: '{0}% sicher', sinPracticar: 'noch nicht geübt', flojosN: '{0} unsicher', practicar: 'Üben ({0})', ejemplos: 'Beispiele', trampa: '⚠ Achtung, Falle',
     resChequeo: 'Ergebnis', verPatron: 'Ansehen und üben',
     escuchar: '▶ Hören', parar: '⏹ Stopp', preguntas: 'Fragen', dictTodas: 'Alles', dictFallos: '★ Meine Fehler', dictHist: 'Geschichten',
-    vacio: 'Hier ist noch nichts.', velocidad: 'Tempo', itemsMin: 'Übungen · ~{0} Min.'
+    vacio: 'Hier ist noch nichts.', velocidad: 'Tempo'
   });
 
   /* ================= normalización y diferencias ================= */
@@ -380,17 +390,21 @@
   /* ================= correr: una serie de tareas ================= */
   /* lista: [{id, sec}] (sec = título de sección, opcional). o.alFin(res) con {ok, n, fallados, porPatron}.
      o.sesion = nombre corto: al llegar al final se guarda como sesión terminada (Progreso.sesion).
+     o.alPaso(estado) antes de cada ejercicio, o.desde = ese estado: para dejarlo a medias y seguir luego.
      Minutos = tiempo activo: entre un paso y el siguiente cuentan como mucho 3 min. */
   var PAUSA_MAX = 3 * 60000;
   function correr(el, lista, o) {
     o = o || {};
-    var clave = IDI(), cola = lista.slice(), total = lista.length, hechos = 0, ok = 0, vueltas = {}, fallados = [], porId = {}, activo = 0, marca = Date.now();
+    var clave = IDI(), marca = Date.now(), d = o.desde ? JSON.parse(JSON.stringify(o.desde)) : {};
+    var cola = d.cola || lista.slice(), total = d.total || lista.length, hechos = d.hechos || 0, ok = d.ok || 0, vueltas = d.vueltas || {}, fallados = d.fallados || [], porId = d.porId || {}, activo = d.activo || 0;
     el.innerHTML = '<div class="run"><div class="runbar"><span data-r="bar"></span></div><div class="runsec" data-r="sec"></div><div data-r="t"></div></div>';
     var host = q(el, 't');
     function sig() {
       var ya = Date.now(); activo += Math.max(0, Math.min(ya - marca, PAUSA_MAX)); marca = ya;
       Voz.parar();
       if (!cola.length) return final();
+      /* copia: lo guardado no debe cambiar cuando la cola sigue avanzando */
+      if (o.alPaso) o.alPaso(JSON.parse(JSON.stringify({ cola: cola, total: total, hechos: hechos, ok: ok, vueltas: vueltas, fallados: fallados, porId: porId, activo: activo })));
       var x = cola.shift(), e = Indice.get(clave, x.id) || x.e;
       if (!e) return sig();
       q(el, 'bar').style.width = Math.round(100 * hechos / total) + '%';
@@ -440,8 +454,13 @@
   function rachaActual() { var r = Progreso.meta('racha'); if (!r) return 0; return r.u === hoyStr() || r.u === hoyStr(new Date(Date.now() - DIA)) ? r.n : 0; }
 
   function armarHoy(clave) {
-    var I = Indice.de(clave), usados = {}, lista = [];
-    function poner(id, sec) { if (!id || usados[id] || !I.idx[id]) return false; usados[id] = 1; lista.push({ id: id, sec: sec }); return true; }
+    var I = Indice.de(clave), usados = {}, lista = [], cuenta = { rep: 0, pat: 0, nue: 0, oir: 0, hab: 0 }, flojos = 0;
+    function poner(id, sec, k) {
+      if (!id || usados[id] || !I.idx[id]) return false;
+      usados[id] = 1; lista.push({ id: id, sec: sec }); cuenta[k]++;
+      if (k === 'rep' && Progreso.estado(id) === 'flojo') flojos++;
+      return true;
+    }
     /* 1) patrón de hoy: el más flojo (4 ítems, de reconocer a producir) */
     var pats = I.patrones.map(function (x) { return { x: x, s: puntuar(x) }; }).sort(function (a, b) { return a.s.fuerza - b.s.fuerza; });
     var pat = pats[0] && pats[0].x, secP = pat ? tx('secPatron', pat.p.titulo) : '';
@@ -472,47 +491,95 @@
     if (!hab.length) hab = shuffle(I.orden.filter(function (id) { return /^mu\.hab\./.test(id); })).slice(0, 1);
 
     var mitad = Math.ceil(rep.length / 2);
-    rep.slice(0, mitad).forEach(function (id) { poner(id, tx('secRepaso')); });
-    bloqueP.forEach(function (id) { poner(id, secP); });
-    rep.slice(mitad).forEach(function (id) { poner(id, tx('secRepaso')); });
-    nuevos.forEach(function (id) { poner(id, tx('secNuevo')); });
-    dict.forEach(function (id) { poner(id, tx('secOir')); });
-    hab.forEach(function (id) { poner(id, tx('secHablar')); });
-    return { lista: lista, pat: pat, rep: rep.length, nuevos: nuevos.length };
+    rep.slice(0, mitad).forEach(function (id) { poner(id, tx('secRepaso'), 'rep'); });
+    bloqueP.forEach(function (id) { poner(id, secP, 'pat'); });
+    rep.slice(mitad).forEach(function (id) { poner(id, tx('secRepaso'), 'rep'); });
+    nuevos.forEach(function (id) { poner(id, tx('secNuevo'), 'nue'); });
+    dict.forEach(function (id) { poner(id, tx('secOir'), 'oir'); });
+    hab.forEach(function (id) { poner(id, tx('secHablar'), 'hab'); });
+    return { lista: lista, pat: pat, cuenta: cuenta, flojos: flojos };
+  }
+
+  /* ---------- El diario: UNO al día (2026-12-23) ----------
+     Progreso.meta('diario') = {d: día, est: por dónde va} mientras está a medias;
+     {d, hecho: hora, ok, n, fallados: [ids]} cuando lo termina. Otro día → se ignora y toca uno nuevo.
+     Lo que haga después es «práctica extra»: se guarda como sesión, pero no toca el diario ni la racha. */
+  function diarioDeHoy() { var d = Progreso.meta('diario'); return d && d.d === hoyStr() ? d : null; }
+  function diarioHecho() { var d = diarioDeHoy(), r = Progreso.meta('racha'); return !!(d && d.hecho) || !!(r && r.u === hoyStr()); }
+  function listaFallos(clave, ids) {
+    var es = (ids || []).map(function (id) { return Indice.get(clave, id); }).filter(Boolean);
+    if (!es.length) return '';
+    return '<h3>' + tx('fallosTit', es.length) + '</h3><p class="note">' + tx('fallosNota') + '</p>' + es.map(function (e) {
+      var t = etiqueta(e); return '<div class="fl"><div>' + esc(t.de) + say(t.de) + '<small>' + esc(t.es || '') + '</small></div></div>';
+    }).join('');
   }
 
   Motor.DRILLS.sesion = function (el) {
     var clave = IDI();
     function portada() {
-      var plan = armarHoy(clave), ch = Progreso.meta('chequeo'), rr = rachaActual();
-      el.innerHTML = '<div class="card hoy"><h2>' + tx('hoyTit') + (rr ? ' <span class="racha">🔥 ' + rr + ' ' + tx('racha') + '</span>' : '') + '</h2>' +
-        '<p class="note">' + tx('hoyNota') + '</p>' +
-        '<div class="stats3"><div><b>' + plan.rep + '</b><span>' + tx('pendientes') + '</span></div><div><b>' + plan.nuevos + '</b><span>' + tx('nuevos') + '</span></div>' +
-        '<div><b>' + plan.lista.length + '</b><span>' + tx('itemsMin', Math.max(5, Math.round(plan.lista.length * 0.6))) + '</span></div></div>' +
-        (plan.pat ? '<p class="patronhoy">' + tx('patronHoy') + ': <b>' + plan.pat.p.titulo + '</b></p>' : '') +
-        '<div class="row"><button class="b p big" data-r="go">' + tx('empezar') + '</button></div></div>' +
-        '<div class="card"><h3 style="margin-top:0">' + tx('chequeoTit') + '</h3>' +
-        '<p class="note">' + (ch ? tx('chequeoHecho', new Date(ch.t).toLocaleDateString()) + ' · ' : '') + tx('chequeoNota') + '</p>' +
-        (!ch ? '<div class="warn">' + tx('chequeoPrimero') + '</div>' : '') +
-        '<div class="row"><button class="b' + (ch ? '' : ' p') + '" data-r="ch">' + tx('hacerChequeo') + '</button></div></div>';
-      q(el, 'go').onclick = function () { empezar(armarHoy(clave).lista); };
-      q(el, 'ch').onclick = function () { chequeo(el, clave, portada); };
+      var hecho = diarioHecho(), d = diarioDeHoy(), rr = rachaActual(), plan = null, h;
+      var fuego = rr ? ' <span class="racha">🔥 ' + rr + ' ' + tx(rr === 1 ? 'racha1' : 'racha') + '</span>' : '';
+      if (hecho) {
+        h = '<h2>' + tx('diarioHechoTit') + fuego + '</h2><p>' + (d && d.n ? tx('diarioRes', d.ok, d.n) + ' ' : '') + tx('diarioVuelve') + '</p>' +
+          listaFallos(clave, d && d.fallados) +
+          '<p class="note extra">' + tx('extraNota') + '</p><div class="row"><button class="b" data-r="ex">' + tx('extra') + '</button></div>';
+      } else if (d && d.est) {
+        h = '<h2>' + tx('hoyTit') + fuego + '</h2><p>' + tx('diarioMedias', d.est.hechos, d.est.total) + '</p>' +
+          '<div class="row"><button class="b p big" data-r="go">' + tx('seguirDiario') + '</button></div>';
+      } else {
+        plan = armarHoy(clave);
+        var k = plan.cuenta, li = [];
+        if (k.rep) li.push(tx('traeRep', k.rep) + (plan.flojos ? ' ' + tx('traeFlojos', plan.flojos) : ''));
+        if (k.pat) { var s = puntuar(plan.pat); li.push(tx('traePat', k.pat, plan.pat.p.titulo) + ' ' + (s.chequeo ? tx('porChequeo', s.chequeo[0], s.chequeo[1]) : s.vis ? tx('porDominio', s.pct) : tx('porNuevo'))); }
+        if (k.nue) li.push(tx('traeNue', k.nue));
+        if (k.oir) li.push(tx('traeOir', k.oir));
+        if (k.hab) li.push(tx('traeHab', k.hab));
+        h = '<h2>' + tx('hoyTit') + fuego + '</h2><p>' + tx('diarioPend', plan.lista.length, Math.max(5, Math.round(plan.lista.length * 0.6))) + '</p>' +
+          '<ul class="trae">' + li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+          '<div class="row"><button class="b p big" data-r="go">' + tx('empezar') + '</button></div>';
+      }
+      el.innerHTML = '<div class="card hoy" data-r="port">' + h + '<p class="note fuego">' + tx('rachaNota') + '</p></div>' + tarjetaChequeo();
+      if (q(el, 'go')) q(el, 'go').onclick = function () { diario(plan ? plan.lista : [], d && d.est); };
+      if (q(el, 'ex')) q(el, 'ex').onclick = extra;
+      if (q(el, 'ch')) q(el, 'ch').onclick = function () { chequeo(el, clave, portada); };
+      if (q(el, 'dx')) q(el, 'dx').onclick = function () { resultados(el, clave, Progreso.meta('chequeo').res, portada); window.scrollTo(0, 0); };
     }
-    function empezar(lista) {
+    /* Sin hacer: se ofrece. Hecho: es su diagnóstico, y repetirlo queda pequeño. */
+    function tarjetaChequeo() {
+      var ch = Progreso.meta('chequeo');
+      if (!ch) return '<div class="card"><h3 style="margin-top:0">' + tx('chequeoTit') + '</h3><p class="note">' + tx('chequeoNota') + '</p>' +
+        '<div class="warn">' + tx('chequeoPrimero') + '</div><div class="row"><button class="b p" data-r="ch">' + tx('hacerChequeo') + '</button></div></div>';
+      var f = new Date(ch.t), dd = function (n) { return (n < 10 ? '0' : '') + n; };
+      var flojos = Indice.patrones(clave).filter(function (x) { var c = ch.res[x.p.id]; return c && c[0] < c[1]; })
+        .sort(function (a, b) { a = ch.res[a.p.id]; b = ch.res[b.p.id]; return a[0] / a[1] - b[0] / b[1]; }).slice(0, 3);
+      return '<div class="card"><h3 style="margin-top:0">' + tx('dxTit') + ' · ' + dd(f.getDate()) + '/' + dd(f.getMonth() + 1) + '/' + f.getFullYear() + '</h3>' +
+        '<p class="note">' + tx('dxNota') + '</p>' +
+        (flojos.length ? '<p class="note"><b>' + tx('dxFlojo') + '</b></p><ul class="trae">' + flojos.map(function (x) { var c = ch.res[x.p.id]; return '<li>' + x.p.titulo + ' · ' + c[0] + '/' + c[1] + '</li>'; }).join('') + '</ul>' : '') +
+        '<div class="row"><button class="b" data-r="dx">' + tx('dxVer') + '</button></div><button type="button" class="enlace" data-r="ch">' + tx('dxRepetir') + '</button></div>';
+    }
+    function diario(lista, est) {
       correr(el, lista, {
-        sesion: 'Hoy',
+        sesion: 'Hoy', desde: est,
+        alPaso: function (e) { Progreso.meta('diario', { d: hoyStr(), est: e }); },
+        alFin: function (res) {
+          apuntarRacha();
+          Progreso.meta('diario', { d: hoyStr(), hecho: Date.now(), ok: res.ok, n: res.n, fallados: res.fallados });
+          portada(); window.scrollTo(0, 0);
+        }
+      });
+    }
+    function extra() {
+      correr(el, armarHoy(clave).lista, {
+        sesion: 'Práctica extra',
         alFin: function (res, host) {
-          var n = apuntarRacha();
-          host.innerHTML = '<div class="card hoy"><h2>' + tx('finTit') + ' 🔥 ' + n + '</h2><p>' + tx('finBien', res.ok, res.n) + '</p>' +
-            (res.fallados.length ? '<p class="note">' + tx('finFallos') + '</p>' : '') +
-            '<div class="row"><button class="b" data-r="v">' + tx('volver') + '</button><button class="b p" data-r="m">' + tx('seguirOtra') + '</button></div></div>';
-          q(host, 'v').onclick = portada;
-          q(host, 'm').onclick = function () { empezar(armarHoy(clave).lista); };
+          host.innerHTML = '<div class="card hoy"><h2>' + tx('extraFin') + '</h2><p>' + tx('diarioRes', res.ok, res.n) + '</p>' + listaFallos(clave, res.fallados) +
+            '<div class="row"><button class="b p" data-r="v">' + tx('volver') + '</button></div></div>';
+          q(host, 'v').onclick = function () { portada(); window.scrollTo(0, 0); };
         }
       });
     }
     portada();
-    return { alMostrar: function () { if (q(el, 'go')) portada(); } };
+    return { alMostrar: function () { if (q(el, 'port')) portada(); } };
   };
 
   /* ================= 🔍 Chequeo de gramática ================= */
@@ -688,5 +755,5 @@
     Motor.DRILLS.speaking(el, cfg, { speaking: { promptIA: mod.promptIA } });
   };
 
-  Motor.practica = { tarea: tarea, correr: correr, normFrase: normFrase, diffHtml: diffHtml, armarHoy: armarHoy, puntuar: puntuar };
+  Motor.practica = { tarea: tarea, correr: correr, normFrase: normFrase, diffHtml: diffHtml, armarHoy: armarHoy, puntuar: puntuar, diarioHecho: diarioHecho };
 })();
