@@ -47,7 +47,7 @@ var Motor = (function () {
       pasarNota: 'Cada dispositivo guarda lo suyo. Para pasarlo: <b>Exportar</b> en uno, copia el texto, y pégalo en <b>Importar</b> en el otro (se mezcla, no se pierde nada). Incluye todos los idiomas.',
       exportar: 'Exportar', importar: 'Importar', pegaAqui: 'Pega aquí el texto exportado', importarEste: 'Importar este texto', borrarMod: 'Borrar progreso de este módulo',
       lifeTit: 'Sesiones para Life OS', lifeBoton: 'Exportar para Life OS',
-      lifeNota: 'Cuenta como sesión terminar ☀️ Hoy, un chequeo o una práctica de patrón. Exportar copia la lista entera y no borra nada: pégala en Claude y escribe «sincroniza Soltura».',
+      lifeNota: 'Cuenta como sesión terminar el diario, una práctica extra, un chequeo o una práctica de patrón. Exportar copia la lista entera y no borra nada: pégala en Claude y escribe «sincroniza Soltura».',
       lifeCuantas: 'Guardadas: {0}', lifeUltima: 'última', lifeNada: 'Todavía no hay ninguna: termina una sesión de Hoy y aparecerá aquí.',
       lifeCopiado: '✓ Copiado. Pégalo en Claude.', lifeMano: 'No se pudo copiar solo: mantén pulsado el texto → Seleccionar todo → Copiar.',
       importado: 'Importado: {0} ítems y {1} sesiones.', importMal: 'Ese texto no es un progreso exportado válido.', borrarSeguro: '¿Borrar todo tu progreso de este módulo?',
@@ -1325,7 +1325,8 @@ var Motor = (function () {
         var hub = hubDe(k), ult = MODULOS[hub || ultimoModulo(k)];
         var en = idi.ui === 'en';
         var pend = hub && Motor.Indice ? Motor.Indice.pendientes(k).length : 0;
-        var stats = hub && r.vistos ? '<span class="pend">' + tx('pendientesHoy', pend) + '</span>' + (r.flojos ? ' · <span class="bad">' + r.flojos + (r.flojos === 1 ? ' flojo' : ' flojos') + '</span>' : '')
+        var stats = hub && Motor.practica && Motor.practica.diarioHecho() ? '<span class="ok">✅ Diario de hoy hecho</span>'
+          : hub && r.vistos ? '<span class="pend">' + tx('pendientesHoy', pend) + '</span>' + (r.flojos ? ' · <span class="bad">' + r.flojos + (r.flojos === 1 ? ' flojo' : ' flojos') + '</span>' : '')
           : r.vistos
           ? r.dominados + (en ? ' mastered' : ' dominados') + (r.flojos ? ' · <span class="bad">' + r.flojos + (en ? ' shaky' : r.flojos === 1 ? ' flojo' : ' flojos') + '</span>' : '')
           : (en ? 'Not started yet' : 'Sin empezar');
