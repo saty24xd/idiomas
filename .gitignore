@@ -3,3 +3,5 @@ fuentes/
 # Local
 .claude/
 *.log
+# Notas personales para Claude Code: solo en la laptop.
+CLAUDE.md
