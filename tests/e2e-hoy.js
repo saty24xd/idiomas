@@ -43,16 +43,16 @@ module.exports = async ({ page, ok, txt, shot, url }) => {
   // ---------- Modul 4: todas las pestañas con contenido ----------
   await page.goto(url + '#modul-04/voc'); await page.reload(); await sleep(150);
   ok((await txt('#h1')) === 'De viaje y en pasado', 'título M4: ' + await txt('#h1'));
-  const t4 = await page.$$eval('nav button', b => b.map(x => x.dataset.t));
-  ok(t4.length === 11, 'M4: 11 pestañas: ' + t4.join('|'));
+  const t4 = await page.$$eval('nav button', b => b.map(x => x.dataset.t).filter(Boolean));
+  ok(t4.length === 13, 'M4: 13 pestañas: ' + t4.join('|'));
   for (const t of t4) {
-    await page.click(`nav button[data-t="${t}"]`); await sleep(80);
+    await page.evaluate(t => document.querySelector(`nav button[data-t="${t}"]`).click(), t); await sleep(80);
     const n = await page.$eval('#' + t, e => e.innerText.trim().length).catch(() => 0);
     ok(n > 40, 'M4 pestaña ' + t + ' con contenido (' + n + ' car.)');
   }
-  await page.click('nav button[data-t="voc"]'); await sleep(60);
+  await page.evaluate(() => document.querySelector('nav button[data-t="voc"]').click()); await sleep(60);
   ok(!!(await page.$('#voc .emo')), 'M4: las flashcards muestran emoji');
-  await page.click('nav button[data-t="trenn"]'); await sleep(60);
+  await page.evaluate(() => document.querySelector('nav button[data-t="trenn"]').click()); await sleep(60);
   ok(!/Todos/.test(await txt('#trenn') || ''), 'M4 Separables: sin «Todos» (no mezcla war/hatte)');
   await shot('m4-trenn');
 
@@ -145,8 +145,8 @@ module.exports = async ({ page, ok, txt, shot, url }) => {
   // ---------- interfaz en alemán (por defecto) e interruptor ----------
   await page.evaluate(() => localStorage.removeItem('soltura.ui.de'));
   await page.goto(url + '#modul-01/conj'); await page.reload(); await sleep(150);
-  const tabsDe = await page.$$eval('nav button', b => b.map(x => x.textContent));
-  ok(tabsDe.join('|') === 'Wortschatz|Konjugieren|Fragen|du / Sie|Zahlen|Alphabet|Sprechen|Spickzettel|📈 Fortschritt', 'interfaz DE: pestañas en alemán: ' + tabsDe.join('|'));
+  const tabsDe = await page.$$eval('nav button', b => b.map(x => x.textContent).join('|'));
+  ok(tabsDe === '🎨 Spickzettel|🃏 Wörter|🧊 der · die · das|🧩 Grammatik|💬 Situationen|📈 Fortschritt|Karten|Zahlen|Alphabet|Konjugieren|Fragen|Tabellen|du / Sie|Dialoge', 'interfaz DE: pestañas en alemán: ' + tabsDe);
   ok(/Sprachen/.test(await txt('#cambiar')) && /Konjugation/.test(await txt('#conj h2')), 'interfaz DE: botón Sprachen y título «Konjugation»');
   await page.click('#conj [data-r=inp]'); await page.keyboard.type('xx'); await page.keyboard.press('Enter'); await sleep(40);
   ok(/Richtig ist/.test(await txt('#conj [data-r=f]')), 'interfaz DE: corrección «Richtig ist…»: ' + (await txt('#conj [data-r=f]')).slice(0, 60));
@@ -154,9 +154,9 @@ module.exports = async ({ page, ok, txt, shot, url }) => {
   ok(/Sprache der App/.test(await txt('#progreso')), 'interruptor de idioma en Fortschritt');
   await shot('ui-de');
   await page.click('#progreso [data-ui=es]'); await sleep(100);
-  ok((await page.$$eval('nav button', b => b.map(x => x.textContent))).join('|').startsWith('Vocabulario|Conjugar'), 'interruptor → español al instante');
+  ok((await page.$$eval('nav button', b => b.map(x => x.textContent))).join('|').startsWith('🎨 Chuleta|🃏 Palabras'), 'interruptor → español al instante');
   await page.click('#progreso [data-ui=de]'); await sleep(100);
-  ok((await page.$$eval('nav button', b => b.map(x => x.textContent)))[0] === 'Wortschatz', 'interruptor → alemán otra vez');
+  ok((await page.$$eval('nav button', b => b.map(x => x.textContent)))[0] === '🎨 Spickzettel', 'interruptor → alemán otra vez');
   await page.goto(url + '#de-00-hoy/hoy'); await page.reload(); await sleep(150);
   ok((await page.$$eval('nav button', b => b.map(x => x.textContent))).join('|') === '☀️ Heute|🧩 Grammatik|🎧 Hören|🗣️ Sprechen|📈 Fortschritt', 'Hoy en alemán: pestañas Heute/Grammatik/Hören/Sprechen');
   ok(/Starten/.test(await txt('#hoy [data-r=go]')), 'Hoy: botón «Starten»');

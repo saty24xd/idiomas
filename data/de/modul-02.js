@@ -13,100 +13,100 @@ MODULOS['modul-02'] = {
   /* ---------- Vocabulario ---------- */
   vocabulario: {
     'Möbel': [
-      { id: 'm2.voc.moebel.bett', de: 'das Bett', es: 'la cama', genero: 'das', plural: 'die Betten', ejemplo: 'Das Bett ist sehr schön.', en: 'bed' },
-      { id: 'm2.voc.moebel.bild', de: 'das Bild', es: 'el cuadro / la imagen', genero: 'das', plural: 'die Bilder', ejemplo: 'Das Bild ist so schön!' },
-      { id: 'm2.voc.moebel.stuhl', de: 'der Stuhl', es: 'la silla', genero: 'der', plural: 'die Stühle', ejemplo: 'Was kostet der Stuhl?', en: 'stool' },
-      { id: 'm2.voc.moebel.lampe', de: 'die Lampe', es: 'la lámpara', genero: 'die', plural: 'die Lampen', ejemplo: 'Die Lampe ist zu teuer.', en: 'lamp' },
-      { id: 'm2.voc.moebel.sessel', de: 'der Sessel', es: 'el sillón', genero: 'der', plural: 'die Sessel', ejemplo: 'Der Sessel ist wirklich schön.' },
-      { id: 'm2.voc.moebel.sofa', de: 'das Sofa', es: 'el sofá', genero: 'das', plural: 'die Sofas', ejemplo: 'Das Sofa ist zu groß.', en: 'sofa' },
-      { id: 'm2.voc.moebel.tisch', de: 'der Tisch', es: 'la mesa', genero: 'der', plural: 'die Tische', ejemplo: 'Der Tisch ist aus Holz.' },
-      { id: 'm2.voc.moebel.schrank', de: 'der Schrank', es: 'el armario / el ropero', genero: 'der', plural: 'die Schränke', ejemplo: 'Der Schrank ist zu groß.' },
-      { id: 'm2.voc.moebel.teppich', de: 'der Teppich', es: 'la alfombra', genero: 'der', plural: 'die Teppiche', ejemplo: 'Der Teppich ist blau.' },
-      { id: 'm2.voc.moebel.regal', de: 'das Regal', es: 'el estante', genero: 'das', plural: 'die Regale', ejemplo: 'Das Regal ist aus Holz.' },
-      { id: 'm2.voc.moebel.zimmer', de: 'das Zimmer', es: 'la habitación / el cuarto', genero: 'das', plural: 'die Zimmer', ejemplo: 'Ich finde, das Zimmer ist schön.' }
+      { id: 'm2.voc.moebel.bett', emo: '🛏️', de: 'das Bett', es: 'la cama', genero: 'das', plural: 'die Betten', ejemplo: 'Das Bett ist sehr schön.', en: 'bed' },
+      { id: 'm2.voc.moebel.bild', emo: '🖼️', de: 'das Bild', es: 'el cuadro / la imagen', genero: 'das', plural: 'die Bilder', ejemplo: 'Das Bild ist so schön!' },
+      { id: 'm2.voc.moebel.stuhl', emo: '🪑', de: 'der Stuhl', es: 'la silla', genero: 'der', plural: 'die Stühle', ejemplo: 'Was kostet der Stuhl?', en: 'stool' },
+      { id: 'm2.voc.moebel.lampe', ico: 'lampe', de: 'die Lampe', es: 'la lámpara', genero: 'die', plural: 'die Lampen', ejemplo: 'Die Lampe ist zu teuer.', en: 'lamp' },
+      { id: 'm2.voc.moebel.sessel', ico: 'sessel', de: 'der Sessel', es: 'el sillón', genero: 'der', plural: 'die Sessel', ejemplo: 'Der Sessel ist wirklich schön.' },
+      { id: 'm2.voc.moebel.sofa', emo: '🛋️', de: 'das Sofa', es: 'el sofá', genero: 'das', plural: 'die Sofas', ejemplo: 'Das Sofa ist zu groß.', en: 'sofa' },
+      { id: 'm2.voc.moebel.tisch', ico: 'tisch', de: 'der Tisch', es: 'la mesa', genero: 'der', plural: 'die Tische', ejemplo: 'Der Tisch ist aus Holz.' },
+      { id: 'm2.voc.moebel.schrank', ico: 'schrank', de: 'der Schrank', es: 'el armario / el ropero', genero: 'der', plural: 'die Schränke', ejemplo: 'Der Schrank ist zu groß.' },
+      { id: 'm2.voc.moebel.teppich', ico: 'teppich', de: 'der Teppich', es: 'la alfombra', genero: 'der', plural: 'die Teppiche', ejemplo: 'Der Teppich ist blau.' },
+      { id: 'm2.voc.moebel.regal', ico: 'regal', de: 'das Regal', es: 'el estante', genero: 'das', plural: 'die Regale', ejemplo: 'Das Regal ist aus Holz.' },
+      { id: 'm2.voc.moebel.zimmer', ico: 'zimmer', de: 'das Zimmer', es: 'la habitación / el cuarto', genero: 'das', plural: 'die Zimmer', ejemplo: 'Ich finde, das Zimmer ist schön.' }
     ],
     'Precios y opinión': [
-      { id: 'm2.voc.bewerten.schoen', de: 'schön', es: 'bonito/a', genero: null, ejemplo: 'Der Stuhl ist so schön!' },
-      { id: 'm2.voc.bewerten.teuer', de: 'teuer', es: 'caro/a', genero: null, ejemplo: 'Die Lampe ist sehr teuer.' },
-      { id: 'm2.voc.bewerten.gross', de: 'groß', es: 'grande', genero: null, ejemplo: 'Der Schrank ist zu groß.' },
-      { id: 'm2.voc.bewerten.klein', de: 'klein', es: 'pequeño/a', genero: null, ejemplo: 'Das Zimmer ist zu klein.' },
-      { id: 'm2.voc.bewerten.zu', de: 'zu …', es: 'demasiado …', genero: null, ejemplo: 'Das Sofa ist zu teuer.', en: 'too' },
-      { id: 'm2.voc.bewerten.sehr', de: 'sehr / wirklich / so', es: 'muy / realmente / tan', genero: null, ejemplo: 'Der Sessel ist wirklich schön.' },
-      { id: 'm2.voc.bewerten.nicht-so', de: 'nicht so …', es: 'no tan …', genero: null, ejemplo: 'Der Tisch ist nicht so schön.' },
-      { id: 'm2.voc.bewerten.nur', de: 'nur', es: 'solo', genero: null, ejemplo: 'Er kostet nur 19 Euro 99.' },
-      { id: 'm2.voc.bewerten.kosten', de: 'kosten', es: 'costar', genero: null, ejemplo: 'Was kostet der Stuhl?', en: 'to cost' },
-      { id: 'm2.voc.bewerten.wie-viel-kostet', lit: '«¿<b>Cuánto</b> cuesta…?» o «¿<b>Qué</b> cuesta…?» (las dos valen)', de: 'Wie viel kostet …? / Was kostet …?', es: '¿Cuánto cuesta …?', genero: null, ejemplo: 'Wie viel kostet das Sofa?' },
-      { id: 'm2.voc.bewerten.sonderangebot', de: 'das Sonderangebot', es: 'la oferta especial', genero: 'das', plural: 'die Sonderangebote', ejemplo: 'Das ist ein Sonderangebot.' },
-      { id: 'm2.voc.bewerten.finde-auch', lit: '«Eso <b>encuentro</b> yo también.» (opinar = finden) · EN: I find that too', de: 'Das finde ich auch.', es: 'Yo también lo creo.', genero: null, ejemplo: 'Das Bild ist schön. — Das finde ich auch.' },
-      { id: 'm2.voc.bewerten.finde-nicht', lit: '«Eso encuentro yo <b>no</b>.» (nicht al final)', de: 'Das finde ich nicht.', es: 'Yo no lo creo.', genero: null, ejemplo: 'Das Regal ist schön. — Das finde ich nicht.' },
-      { id: 'm2.voc.bewerten.findest-du', lit: '«¿<b>Encuentras</b> tú?» · EN: You reckon?', de: 'Findest du? / Finden Sie?', es: '¿Tú crees? / ¿Usted cree?', genero: null, ejemplo: 'Der Schrank ist zu groß. — Findest du?' }
+      { id: 'm2.voc.bewerten.schoen', emo: '😍', de: 'schön', es: 'bonito/a', genero: null, ejemplo: 'Der Stuhl ist so schön!' },
+      { id: 'm2.voc.bewerten.teuer', emo: '💎', de: 'teuer', es: 'caro/a', genero: null, ejemplo: 'Die Lampe ist sehr teuer.' },
+      { id: 'm2.voc.bewerten.gross', emo: '🐘', de: 'groß', es: 'grande', genero: null, ejemplo: 'Der Schrank ist zu groß.' },
+      { id: 'm2.voc.bewerten.klein', emo: '🐁', de: 'klein', es: 'pequeño/a', genero: null, ejemplo: 'Das Zimmer ist zu klein.' },
+      { id: 'm2.voc.bewerten.zu', emo: '🥵', de: 'zu …', es: 'demasiado …', genero: null, ejemplo: 'Das Sofa ist zu teuer.', en: 'too' },
+      { id: 'm2.voc.bewerten.sehr', emo: '💯', de: 'sehr / wirklich / so', es: 'muy / realmente / tan', genero: null, ejemplo: 'Der Sessel ist wirklich schön.' },
+      { id: 'm2.voc.bewerten.nicht-so', emo: '😕', de: 'nicht so …', es: 'no tan …', genero: null, ejemplo: 'Der Tisch ist nicht so schön.' },
+      { id: 'm2.voc.bewerten.nur', emo: '☝️', de: 'nur', es: 'solo', genero: null, ejemplo: 'Er kostet nur 19 Euro 99.' },
+      { id: 'm2.voc.bewerten.kosten', emo: '💶', de: 'kosten', es: 'costar', genero: null, ejemplo: 'Was kostet der Stuhl?', en: 'to cost' },
+      { id: 'm2.voc.bewerten.wie-viel-kostet', emo: '🏷️', lit: '«¿<b>Cuánto</b> cuesta…?» o «¿<b>Qué</b> cuesta…?» (las dos valen)', de: 'Wie viel kostet …? / Was kostet …?', es: '¿Cuánto cuesta …?', genero: null, ejemplo: 'Wie viel kostet das Sofa?' },
+      { id: 'm2.voc.bewerten.sonderangebot', emo: '🤑', de: 'das Sonderangebot', es: 'la oferta especial', genero: 'das', plural: 'die Sonderangebote', ejemplo: 'Das ist ein Sonderangebot.' },
+      { id: 'm2.voc.bewerten.finde-auch', emo: '🙌', lit: '«Eso <b>encuentro</b> yo también.» (opinar = finden) · EN: I find that too', de: 'Das finde ich auch.', es: 'Yo también lo creo.', genero: null, ejemplo: 'Das Bild ist schön. — Das finde ich auch.' },
+      { id: 'm2.voc.bewerten.finde-nicht', emo: '🙅', lit: '«Eso encuentro yo <b>no</b>.» (nicht al final)', de: 'Das finde ich nicht.', es: 'Yo no lo creo.', genero: null, ejemplo: 'Das Regal ist schön. — Das finde ich nicht.' },
+      { id: 'm2.voc.bewerten.findest-du', emo: '🤨', lit: '«¿<b>Encuentras</b> tú?» · EN: You reckon?', de: 'Findest du? / Finden Sie?', es: '¿Tú crees? / ¿Usted cree?', genero: null, ejemplo: 'Der Schrank ist zu groß. — Findest du?' }
     ],
     'Objetos': [
-      { id: 'm2.voc.objekte.bleistift', de: 'der Bleistift', es: 'el lápiz', genero: 'der', plural: 'die Bleistifte', ejemplo: 'Der Bleistift ist aus Holz.' },
-      { id: 'm2.voc.objekte.brille', de: 'die Brille', es: 'los lentes / las gafas (¡singular en alemán!)', genero: 'die', plural: 'die Brillen', ejemplo: 'Die Brille ist aus Metall.' },
-      { id: 'm2.voc.objekte.buch', de: 'das Buch', es: 'el libro', genero: 'das', plural: 'die Bücher', ejemplo: 'Das Buch ist aus Papier.', en: 'book' },
-      { id: 'm2.voc.objekte.kamera', de: 'die Kamera', es: 'la cámara', genero: 'die', plural: 'die Kameras', ejemplo: 'Ist das eine Kamera?', en: 'camera' },
-      { id: 'm2.voc.objekte.flasche', de: 'die Flasche', es: 'la botella', genero: 'die', plural: 'die Flaschen', ejemplo: 'Die Flasche ist aus Glas.', en: 'flask' },
-      { id: 'm2.voc.objekte.kette', de: 'die Kette', es: 'el collar / la cadena', genero: 'die', plural: 'die Ketten', ejemplo: 'Die Kette ist rot.' },
-      { id: 'm2.voc.objekte.kugelschreiber', de: 'der Kugelschreiber', es: 'el lapicero / el bolígrafo', genero: 'der', plural: 'die Kugelschreiber', ejemplo: 'Der Kugelschreiber ist blau.' },
-      { id: 'm2.voc.objekte.schluessel', de: 'der Schlüssel', es: 'la llave', genero: 'der', plural: 'die Schlüssel', ejemplo: 'Ist das ein Schlüssel?' },
-      { id: 'm2.voc.objekte.tasche', de: 'die Tasche', es: 'la cartera / el bolso', genero: 'die', plural: 'die Taschen', ejemplo: 'Ich packe einen Laptop in meine Tasche.' },
-      { id: 'm2.voc.objekte.uhr', de: 'die Uhr', es: 'el reloj', genero: 'die', plural: 'die Uhren', ejemplo: 'Die Uhr ist aus Metall.', en: 'hour' },
-      { id: 'm2.voc.objekte.handy', de: 'das Handy', es: 'el celular', genero: 'das', plural: 'die Handys', ejemplo: 'Das Handy ist schwarz.' },
+      { id: 'm2.voc.objekte.bleistift', emo: '✏️', de: 'der Bleistift', es: 'el lápiz', genero: 'der', plural: 'die Bleistifte', ejemplo: 'Der Bleistift ist aus Holz.' },
+      { id: 'm2.voc.objekte.brille', emo: '👓', de: 'die Brille', es: 'los lentes / las gafas (¡singular en alemán!)', genero: 'die', plural: 'die Brillen', ejemplo: 'Die Brille ist aus Metall.' },
+      { id: 'm2.voc.objekte.buch', emo: '📕', de: 'das Buch', es: 'el libro', genero: 'das', plural: 'die Bücher', ejemplo: 'Das Buch ist aus Papier.', en: 'book' },
+      { id: 'm2.voc.objekte.kamera', emo: '📷', de: 'die Kamera', es: 'la cámara', genero: 'die', plural: 'die Kameras', ejemplo: 'Ist das eine Kamera?', en: 'camera' },
+      { id: 'm2.voc.objekte.flasche', emo: '🍾', de: 'die Flasche', es: 'la botella', genero: 'die', plural: 'die Flaschen', ejemplo: 'Die Flasche ist aus Glas.', en: 'flask' },
+      { id: 'm2.voc.objekte.kette', emo: '📿', de: 'die Kette', es: 'el collar / la cadena', genero: 'die', plural: 'die Ketten', ejemplo: 'Die Kette ist rot.' },
+      { id: 'm2.voc.objekte.kugelschreiber', emo: '🖊️', de: 'der Kugelschreiber', es: 'el lapicero / el bolígrafo', genero: 'der', plural: 'die Kugelschreiber', ejemplo: 'Der Kugelschreiber ist blau.' },
+      { id: 'm2.voc.objekte.schluessel', emo: '🔑', de: 'der Schlüssel', es: 'la llave', genero: 'der', plural: 'die Schlüssel', ejemplo: 'Ist das ein Schlüssel?' },
+      { id: 'm2.voc.objekte.tasche', emo: '👜', de: 'die Tasche', es: 'la cartera / el bolso', genero: 'die', plural: 'die Taschen', ejemplo: 'Ich packe einen Laptop in meine Tasche.' },
+      { id: 'm2.voc.objekte.uhr', emo: '⌚', de: 'die Uhr', es: 'el reloj', genero: 'die', plural: 'die Uhren', ejemplo: 'Die Uhr ist aus Metall.', en: 'hour' },
+      { id: 'm2.voc.objekte.handy', emo: '📱', de: 'das Handy', es: 'el celular', genero: 'das', plural: 'die Handys', ejemplo: 'Das Handy ist schwarz.' },
       // Ejercicio 5a "Wie heißt das auf Deutsch?" (el libro da el artículo; el nombre sale del audio)
-      { id: 'm2.voc.objekte.feuerzeug', de: 'das Feuerzeug', es: 'el encendedor', genero: 'das', plural: 'die Feuerzeuge', ejemplo: 'Das Feuerzeug ist grün.' },
-      { id: 'm2.voc.objekte.geldbeutel', de: 'der Geldbeutel', es: 'la billetera', genero: 'der', plural: 'die Geldbeutel', ejemplo: 'Der Geldbeutel ist blau.' },
-      { id: 'm2.voc.objekte.taschentuch', de: 'das Taschentuch', es: 'el pañuelo (de papel)', genero: 'das', plural: 'die Taschentücher', ejemplo: 'Hast du ein Taschentuch?' },
-      { id: 'm2.voc.objekte.schirm', de: 'der Schirm', es: 'el paraguas', genero: 'der', plural: 'die Schirme', ejemplo: 'Wie schreibt man Schirm? S–C–H–I–R–M.' }
+      { id: 'm2.voc.objekte.feuerzeug', ico: 'feuerzeug', de: 'das Feuerzeug', es: 'el encendedor', genero: 'das', plural: 'die Feuerzeuge', ejemplo: 'Das Feuerzeug ist grün.' },
+      { id: 'm2.voc.objekte.geldbeutel', emo: '👛', de: 'der Geldbeutel', es: 'la billetera', genero: 'der', plural: 'die Geldbeutel', ejemplo: 'Der Geldbeutel ist blau.' },
+      { id: 'm2.voc.objekte.taschentuch', emo: '🤧', de: 'das Taschentuch', es: 'el pañuelo (de papel)', genero: 'das', plural: 'die Taschentücher', ejemplo: 'Hast du ein Taschentuch?' },
+      { id: 'm2.voc.objekte.schirm', emo: '☂️', de: 'der Schirm', es: 'el paraguas', genero: 'der', plural: 'die Schirme', ejemplo: 'Wie schreibt man Schirm? S–C–H–I–R–M.' }
     ],
     'Colores y material': [
-      { id: 'm2.voc.farben.weiss', de: 'weiß', es: 'blanco', genero: null, ejemplo: 'Die Tastatur ist weiß.', en: 'white' },
-      { id: 'm2.voc.farben.gelb', de: 'gelb', es: 'amarillo', genero: null, ejemplo: 'Die Lampe ist gelb.', en: 'yellow' },
-      { id: 'm2.voc.farben.orange', de: 'orange', es: 'naranja', genero: null, ejemplo: 'Die Flasche ist orange.' },
-      { id: 'm2.voc.farben.rot', de: 'rot', es: 'rojo', genero: null, ejemplo: 'Die Tasche ist rot.', en: 'red' },
-      { id: 'm2.voc.farben.gruen', de: 'grün', es: 'verde', genero: null, ejemplo: 'Die Flasche ist grün.', en: 'green' },
-      { id: 'm2.voc.farben.blau', de: 'blau', es: 'azul', genero: null, ejemplo: 'Der Schrank ist blau.', en: 'blue' },
-      { id: 'm2.voc.farben.braun', de: 'braun', es: 'marrón', genero: null, ejemplo: 'Der Tisch ist braun.', en: 'brown' },
-      { id: 'm2.voc.farben.schwarz', de: 'schwarz', es: 'negro', genero: null, ejemplo: 'Das Handy ist schwarz.' },
-      { id: 'm2.voc.material.holz', de: 'das Holz', es: 'la madera', genero: 'das', ejemplo: 'Der Tisch ist aus Holz.' },
-      { id: 'm2.voc.material.papier', de: 'das Papier', es: 'el papel', genero: 'das', ejemplo: 'Das Buch ist aus Papier.', en: 'paper' },
-      { id: 'm2.voc.material.metall', de: 'das Metall', es: 'el metal', genero: 'das', ejemplo: 'Die Brille ist aus Metall.', en: 'metal' },
-      { id: 'm2.voc.material.plastik', de: 'das Plastik', es: 'el plástico', genero: 'das', ejemplo: 'Die Flasche ist aus Plastik.', en: 'plastic' },
-      { id: 'm2.voc.material.glas', de: 'das Glas', es: 'el vidrio', genero: 'das', ejemplo: 'Die Flasche ist aus Glas.', en: 'glass' },
-      { id: 'm2.voc.material.aus', lit: '«<b>fuera de</b> …» · EN: made <b>out of</b> glass', de: 'aus … (Material)', es: 'de … (material)', genero: null, ejemplo: 'Es ist aus Plastik.' }
+      { id: 'm2.voc.farben.weiss', emo: '⬜', de: 'weiß', es: 'blanco', genero: null, ejemplo: 'Die Tastatur ist weiß.', en: 'white' },
+      { id: 'm2.voc.farben.gelb', emo: '🟨', de: 'gelb', es: 'amarillo', genero: null, ejemplo: 'Die Lampe ist gelb.', en: 'yellow' },
+      { id: 'm2.voc.farben.orange', emo: '🟧', de: 'orange', es: 'naranja', genero: null, ejemplo: 'Die Flasche ist orange.' },
+      { id: 'm2.voc.farben.rot', emo: '🟥', de: 'rot', es: 'rojo', genero: null, ejemplo: 'Die Tasche ist rot.', en: 'red' },
+      { id: 'm2.voc.farben.gruen', emo: '🟩', de: 'grün', es: 'verde', genero: null, ejemplo: 'Die Flasche ist grün.', en: 'green' },
+      { id: 'm2.voc.farben.blau', emo: '🟦', de: 'blau', es: 'azul', genero: null, ejemplo: 'Der Schrank ist blau.', en: 'blue' },
+      { id: 'm2.voc.farben.braun', emo: '🟫', de: 'braun', es: 'marrón', genero: null, ejemplo: 'Der Tisch ist braun.', en: 'brown' },
+      { id: 'm2.voc.farben.schwarz', emo: '⬛', de: 'schwarz', es: 'negro', genero: null, ejemplo: 'Das Handy ist schwarz.' },
+      { id: 'm2.voc.material.holz', emo: '🪵', de: 'das Holz', es: 'la madera', genero: 'das', ejemplo: 'Der Tisch ist aus Holz.' },
+      { id: 'm2.voc.material.papier', emo: '📄', de: 'das Papier', es: 'el papel', genero: 'das', ejemplo: 'Das Buch ist aus Papier.', en: 'paper' },
+      { id: 'm2.voc.material.metall', emo: '🔩', de: 'das Metall', es: 'el metal', genero: 'das', ejemplo: 'Die Brille ist aus Metall.', en: 'metal' },
+      { id: 'm2.voc.material.plastik', emo: '🥤', de: 'das Plastik', es: 'el plástico', genero: 'das', ejemplo: 'Die Flasche ist aus Plastik.', en: 'plastic' },
+      { id: 'm2.voc.material.glas', emo: '🥛', de: 'das Glas', es: 'el vidrio', genero: 'das', ejemplo: 'Die Flasche ist aus Glas.', en: 'glass' },
+      { id: 'm2.voc.material.aus', emo: '🧱', lit: '«<b>fuera de</b> …» · EN: made <b>out of</b> glass', de: 'aus … (Material)', es: 'de … (material)', genero: null, ejemplo: 'Es ist aus Plastik.' }
     ],
     'Oficina y tecnología': [
-      { id: 'm2.voc.buero.laptop', de: 'der Laptop', es: 'la laptop', genero: 'der', plural: 'die Laptops', ejemplo: 'Ich habe einen Laptop.', en: 'laptop' },
-      { id: 'm2.voc.buero.e-mail', de: 'die E-Mail', es: 'el correo electrónico', genero: 'die', plural: 'die E-Mails', ejemplo: 'Ich habe eine E-Mail.', en: 'e-mail' },
-      { id: 'm2.voc.buero.nachricht', de: 'die Nachricht', es: 'el mensaje', genero: 'die', plural: 'die Nachrichten', ejemplo: 'Ich habe keine Nachricht.' },
-      { id: 'm2.voc.buero.passwort', de: 'das Passwort', es: 'la contraseña', genero: 'das', plural: 'die Passwörter', ejemplo: 'Wie ist das Passwort?', en: 'password' },
-      { id: 'm2.voc.buero.termin', de: 'der Termin', es: 'la cita (de trabajo, médico)', genero: 'der', plural: 'die Termine', ejemplo: 'Ich habe einen Termin.' },
-      { id: 'm2.voc.buero.drucker', de: 'der Drucker', es: 'la impresora', genero: 'der', plural: 'die Drucker', ejemplo: 'Wir haben keinen Drucker.' },
-      { id: 'm2.voc.buero.maus', de: 'die Maus', es: 'el mouse', genero: 'die', plural: 'die Mäuse', ejemplo: 'Die Maus ist rot.', en: 'mouse' },
-      { id: 'm2.voc.buero.computer', de: 'der Computer', es: 'la computadora', genero: 'der', plural: 'die Computer', ejemplo: 'Der Computer ist schwarz.', en: 'computer' },
-      { id: 'm2.voc.buero.stift', de: 'der Stift', es: 'el lapicero / el lápiz (en general)', genero: 'der', plural: 'die Stifte', ejemplo: 'Ich packe zwei Stifte in meine Tasche.' },
-      { id: 'm2.voc.buero.kalender', de: 'der Kalender', es: 'el calendario', genero: 'der', plural: 'die Kalender', ejemplo: 'Ich habe keinen Kalender.', en: 'calendar' },
-      { id: 'm2.voc.buero.bildschirm', de: 'der Bildschirm', es: 'la pantalla', genero: 'der', plural: 'die Bildschirme', ejemplo: 'Der Bildschirm ist zu klein.', en: 'Bild (imagen) + Schirm (pantalla) = screen' },
-      { id: 'm2.voc.buero.tablet', de: 'das Tablet', es: 'la tablet', genero: 'das', plural: 'die Tablets', ejemplo: 'Ich habe ein Tablet.', en: 'tablet' },
-      { id: 'm2.voc.buero.visitenkarte', de: 'die Visitenkarte', es: 'la tarjeta de presentación', genero: 'die', plural: 'die Visitenkarten', ejemplo: 'Hier ist meine Visitenkarte.', en: 'visiting card' },
-      { id: 'm2.voc.buero.tastatur', de: 'die Tastatur', es: 'el teclado', genero: 'die', plural: 'die Tastaturen', ejemplo: 'Die Tastatur ist schwarz.' }
+      { id: 'm2.voc.buero.laptop', emo: '💻', de: 'der Laptop', es: 'la laptop', genero: 'der', plural: 'die Laptops', ejemplo: 'Ich habe einen Laptop.', en: 'laptop' },
+      { id: 'm2.voc.buero.e-mail', emo: '📧', de: 'die E-Mail', es: 'el correo electrónico', genero: 'die', plural: 'die E-Mails', ejemplo: 'Ich habe eine E-Mail.', en: 'e-mail' },
+      { id: 'm2.voc.buero.nachricht', emo: '💬', de: 'die Nachricht', es: 'el mensaje', genero: 'die', plural: 'die Nachrichten', ejemplo: 'Ich habe keine Nachricht.' },
+      { id: 'm2.voc.buero.passwort', emo: '🔐', de: 'das Passwort', es: 'la contraseña', genero: 'das', plural: 'die Passwörter', ejemplo: 'Wie ist das Passwort?', en: 'password' },
+      { id: 'm2.voc.buero.termin', emo: '🗓️', de: 'der Termin', es: 'la cita (de trabajo, médico)', genero: 'der', plural: 'die Termine', ejemplo: 'Ich habe einen Termin.' },
+      { id: 'm2.voc.buero.drucker', emo: '🖨️', de: 'der Drucker', es: 'la impresora', genero: 'der', plural: 'die Drucker', ejemplo: 'Wir haben keinen Drucker.' },
+      { id: 'm2.voc.buero.maus', emo: '🖱️', de: 'die Maus', es: 'el mouse', genero: 'die', plural: 'die Mäuse', ejemplo: 'Die Maus ist rot.', en: 'mouse' },
+      { id: 'm2.voc.buero.computer', emo: '🖥️', de: 'der Computer', es: 'la computadora', genero: 'der', plural: 'die Computer', ejemplo: 'Der Computer ist schwarz.', en: 'computer' },
+      { id: 'm2.voc.buero.stift', emo: '🖍️', de: 'der Stift', es: 'el lapicero / el lápiz (en general)', genero: 'der', plural: 'die Stifte', ejemplo: 'Ich packe zwei Stifte in meine Tasche.' },
+      { id: 'm2.voc.buero.kalender', emo: '📅', de: 'der Kalender', es: 'el calendario', genero: 'der', plural: 'die Kalender', ejemplo: 'Ich habe keinen Kalender.', en: 'calendar' },
+      { id: 'm2.voc.buero.bildschirm', ico: 'bildschirm', de: 'der Bildschirm', es: 'la pantalla', genero: 'der', plural: 'die Bildschirme', ejemplo: 'Der Bildschirm ist zu klein.', en: 'Bild (imagen) + Schirm (pantalla) = screen' },
+      { id: 'm2.voc.buero.tablet', ico: 'tablet', de: 'das Tablet', es: 'la tablet', genero: 'das', plural: 'die Tablets', ejemplo: 'Ich habe ein Tablet.', en: 'tablet' },
+      { id: 'm2.voc.buero.visitenkarte', emo: '📇', de: 'die Visitenkarte', es: 'la tarjeta de presentación', genero: 'die', plural: 'die Visitenkarten', ejemplo: 'Hier ist meine Visitenkarte.', en: 'visiting card' },
+      { id: 'm2.voc.buero.tastatur', emo: '⌨️', de: 'die Tastatur', es: 'el teclado', genero: 'die', plural: 'die Tastaturen', ejemplo: 'Die Tastatur ist schwarz.' }
     ],
     'Teléfono y frases': [
-      { id: 'm2.voc.frase.wie-heisst-das', lit: '«¿<b>Cómo se llama</b> eso en alemán?»', de: 'Wie heißt das auf Deutsch?', es: '¿Cómo se dice eso en alemán?', genero: null, ejemplo: 'Entschuldigung, wie heißt das auf Deutsch?' },
-      { id: 'm2.voc.frase.ich-weiss-nicht', lit: '«Yo sé <b>no</b>.» (nicht va detrás del verbo)', de: 'Ich weiß nicht.', es: 'No sé.', genero: null, ejemplo: 'Wie heißt das auf Deutsch? — Ich weiß nicht.' },
-      { id: 'm2.voc.frase.wie-schreibt-man', lit: '«¿Cómo escribe <b>uno</b> …?» (man = uno) · EN: How does one write …?', de: 'Wie schreibt man …?', es: '¿Cómo se escribe …?', genero: null, ejemplo: 'Wie schreibt man Schirm?' },
-      { id: 'm2.voc.frase.was-ist-das', de: 'Was ist das?', es: '¿Qué es eso?', genero: null, ejemplo: 'Was ist das? — Das ist ein Feuerzeug.' },
-      { id: 'm2.voc.frase.ist-das-ein', de: 'Ist das ein/eine …?', es: '¿Es eso un/una …?', genero: null, ejemplo: 'Ist das eine Kamera? — Nein, das ist keine Kamera.' },
-      { id: 'm2.voc.frase.email-adresse', lit: '«¿<b>Cómo</b> es tu correo?» (datos: correo, contraseña… → <b>Wie</b> ist…?)', de: 'Wie ist deine E-Mail-Adresse?', es: '¿Cuál es tu correo electrónico?', genero: null, ejemplo: 'M-A-R-I-A Unterstrich 87 ät gmail Punkt com.' },
-      { id: 'm2.voc.frase.unterstrich', de: 'Unterstrich · Punkt · ät', es: '_ guion bajo · . punto · @ arroba', genero: null, ejemplo: 'maria_87@gmail.com' },
-      { id: 'm2.voc.frase.danke', de: 'Dankeschön. / Vielen Dank.', es: 'Muchas gracias.', genero: null, ejemplo: 'Vielen Dank! — Bitteschön.' },
-      { id: 'm2.voc.frase.bitte', lit: '«Por favor-bonito» · «Muy con gusto» · «<b>Ningún</b> problema» (EN: no problem)', de: 'Bitteschön. / Sehr gern. / Kein Problem.', es: 'De nada. / Con gusto. / No hay problema.', genero: null, ejemplo: 'Danke! — Kein Problem.' },
-      { id: 'm2.voc.frase.einen-moment', de: 'Einen Moment bitte.', es: 'Un momento, por favor.', genero: null, ejemplo: 'Einen Moment bitte. Herr Klein ist leider nicht da.' },
-      { id: 'm2.voc.frase.was-kann-ich-tun', lit: '«¿<b>Qué</b> puedo hacer por usted?»', de: 'Was kann ich für Sie tun?', es: '¿En qué puedo ayudarle?', genero: null, ejemplo: 'Guten Tag, Frau Weber. Was kann ich für Sie tun?' },
-      { id: 'm2.voc.frase.ist-da', lit: '«¿Está el señor … <b>ahí</b>?» (da al final) · EN: Is Mr … there?', de: 'Ist Herr / Frau … da?', es: '¿Está el señor / la señora …?', genero: null, ejemplo: 'Guten Tag! Ist Frau Weber da?' },
-      { id: 'm2.voc.frase.leider-nicht-da', lit: '«… está lamentablemente <b>no ahí</b>.»', de: '… ist leider nicht da.', es: 'Lamentablemente … no está.', genero: null, ejemplo: 'Herr Klein ist leider nicht da.' },
-      { id: 'm2.voc.frase.hier-ist', lit: '«Aquí <b>es</b> …» · EN: It\'s … / This is … (al teléfono)', de: 'Hier ist … / Mein Name ist …', es: 'Habla … / Mi nombre es … (al teléfono)', genero: null, ejemplo: 'Hallo, hier ist Sebastián.' },
-      { id: 'm2.voc.frase.auf-wiederhoeren', lit: '«¡Hasta volver a <b>oírnos</b>!» (Wieder-sehen = vernos)', de: 'Auf Wiederhören!', es: 'Adiós (¡solo por teléfono!)', genero: null, ejemplo: 'Vielen Dank. Auf Wiederhören!' }
+      { id: 'm2.voc.frase.wie-heisst-das', emo: '❓', lit: '«¿<b>Cómo se llama</b> eso en alemán?»', de: 'Wie heißt das auf Deutsch?', es: '¿Cómo se dice eso en alemán?', genero: null, ejemplo: 'Entschuldigung, wie heißt das auf Deutsch?' },
+      { id: 'm2.voc.frase.ich-weiss-nicht', emo: '🤷', lit: '«Yo sé <b>no</b>.» (nicht va detrás del verbo)', de: 'Ich weiß nicht.', es: 'No sé.', genero: null, ejemplo: 'Wie heißt das auf Deutsch? — Ich weiß nicht.' },
+      { id: 'm2.voc.frase.wie-schreibt-man', emo: '✍️', lit: '«¿Cómo escribe <b>uno</b> …?» (man = uno) · EN: How does one write …?', de: 'Wie schreibt man …?', es: '¿Cómo se escribe …?', genero: null, ejemplo: 'Wie schreibt man Schirm?' },
+      { id: 'm2.voc.frase.was-ist-das', emo: '👉', de: 'Was ist das?', es: '¿Qué es eso?', genero: null, ejemplo: 'Was ist das? — Das ist ein Feuerzeug.' },
+      { id: 'm2.voc.frase.ist-das-ein', emo: '🔍', de: 'Ist das ein/eine …?', es: '¿Es eso un/una …?', genero: null, ejemplo: 'Ist das eine Kamera? — Nein, das ist keine Kamera.' },
+      { id: 'm2.voc.frase.email-adresse', emo: '📧', lit: '«¿<b>Cómo</b> es tu correo?» (datos: correo, contraseña… → <b>Wie</b> ist…?)', de: 'Wie ist deine E-Mail-Adresse?', es: '¿Cuál es tu correo electrónico?', genero: null, ejemplo: 'M-A-R-I-A Unterstrich 87 ät gmail Punkt com.' },
+      { id: 'm2.voc.frase.unterstrich', emo: '🔣', de: 'Unterstrich · Punkt · ät', es: '_ guion bajo · . punto · @ arroba', genero: null, ejemplo: 'maria_87@gmail.com' },
+      { id: 'm2.voc.frase.danke', emo: '🙏', de: 'Dankeschön. / Vielen Dank.', es: 'Muchas gracias.', genero: null, ejemplo: 'Vielen Dank! — Bitteschön.' },
+      { id: 'm2.voc.frase.bitte', emo: '😊', lit: '«Por favor-bonito» · «Muy con gusto» · «<b>Ningún</b> problema» (EN: no problem)', de: 'Bitteschön. / Sehr gern. / Kein Problem.', es: 'De nada. / Con gusto. / No hay problema.', genero: null, ejemplo: 'Danke! — Kein Problem.' },
+      { id: 'm2.voc.frase.einen-moment', emo: '✋', de: 'Einen Moment bitte.', es: 'Un momento, por favor.', genero: null, ejemplo: 'Einen Moment bitte. Herr Klein ist leider nicht da.' },
+      { id: 'm2.voc.frase.was-kann-ich-tun', emo: '💁', lit: '«¿<b>Qué</b> puedo hacer por usted?»', de: 'Was kann ich für Sie tun?', es: '¿En qué puedo ayudarle?', genero: null, ejemplo: 'Guten Tag, Frau Weber. Was kann ich für Sie tun?' },
+      { id: 'm2.voc.frase.ist-da', emo: '📞', lit: '«¿Está el señor … <b>ahí</b>?» (da al final) · EN: Is Mr … there?', de: 'Ist Herr / Frau … da?', es: '¿Está el señor / la señora …?', genero: null, ejemplo: 'Guten Tag! Ist Frau Weber da?' },
+      { id: 'm2.voc.frase.leider-nicht-da', emo: '🚫', lit: '«… está lamentablemente <b>no ahí</b>.»', de: '… ist leider nicht da.', es: 'Lamentablemente … no está.', genero: null, ejemplo: 'Herr Klein ist leider nicht da.' },
+      { id: 'm2.voc.frase.hier-ist', emo: '☎️', lit: '«Aquí <b>es</b> …» · EN: It\'s … / This is … (al teléfono)', de: 'Hier ist … / Mein Name ist …', es: 'Habla … / Mi nombre es … (al teléfono)', genero: null, ejemplo: 'Hallo, hier ist Sebastián.' },
+      { id: 'm2.voc.frase.auf-wiederhoeren', emo: '📴', lit: '«¡Hasta volver a <b>oírnos</b>!» (Wieder-sehen = vernos)', de: 'Auf Wiederhören!', es: 'Adiós (¡solo por teléfono!)', genero: null, ejemplo: 'Vielen Dank. Auf Wiederhören!' }
     ]
   },
 
@@ -240,6 +240,43 @@ MODULOS['modul-02'] = {
   },
 
   /* ---------- Chuleta ---------- */
+  /* Escenas de la chuleta visual (visual.js), con frases de la unidad. lineas: [1 = tú / 0 = la otra persona, alemán, español]. */
+  escenas: [
+    { emo: "🛋️", lugar: "En la mueblería", decor: "🛋️ 🪑 🛏️ 🖼️", otro: "👩‍💼", voz: 'f', lineas: [
+      [1, "Guten Tag! Wie viel kostet der Stuhl?", "¡Buenos días! ¿Cuánto cuesta la silla?"],
+      [0, "Er kostet nur 19 Euro 99. Das ist ein Sonderangebot.", "Cuesta solo 19,99 €. Es una oferta."],
+      [1, "Der Stuhl ist wirklich schön! Und was kostet das Sofa?", "¡La silla es muy bonita! ¿Y cuánto cuesta el sofá?"],
+      [0, "Das Sofa kostet 450 Euro.", "El sofá cuesta 450 euros."],
+      [1, "Oh, das Sofa ist zu teuer.", "Uy, el sofá es demasiado caro."],
+      [0, "Finden Sie? Das finde ich nicht.", "¿Usted cree? Yo no lo creo."]
+    ] },
+    { emo: "❓", lugar: "¿Qué es eso?", decor: "👓 📷 🔑 ☂️", otro: "👩", voz: 'f', lineas: [
+      [1, "Entschuldigung, was ist das?", "Perdón, ¿qué es eso?"],
+      [0, "Das ist ein Schirm.", "Eso es un paraguas."],
+      [1, "Wie schreibt man Schirm?", "¿Cómo se escribe «Schirm»?"],
+      [0, "S – C – H – I – R – M.", "S – C – H – I – R – M."],
+      [1, "Ist das eine Kamera?", "¿Eso es una cámara?"],
+      [0, "Nein, das ist keine Kamera. Das ist ein Handy.", "No, eso no es una cámara. Es un celular."],
+      [1, "Vielen Dank!", "¡Muchas gracias!"],
+      [0, "Kein Problem.", "No hay problema."]
+    ] },
+    { emo: "📞", lugar: "Al teléfono", decor: "☎️ 🏢 📇 📧", otro: "👩‍💼", voz: 'f', lineas: [
+      [0, "Weber, guten Tag.", "Weber, buenos días."],
+      [1, "Guten Tag, Frau Weber. Hier ist Sebastián. Ist Herr Klein da?", "Buenos días, señora Weber. Habla Sebastián. ¿Está el señor Klein?"],
+      [0, "Einen Moment bitte. Herr Klein ist leider nicht da.", "Un momento, por favor. Lamentablemente no está."],
+      [1, "Wie ist die E-Mail-Adresse, bitte?", "¿Cuál es el correo, por favor?"],
+      [0, "Klein, ät, hotsped, Punkt, de.", "klein@hotsped.de"],
+      [1, "Vielen Dank! Auf Wiederhören.", "¡Muchas gracias! Adiós."],
+      [0, "Sehr gern. Auf Wiederhören!", "Con gusto. ¡Adiós!"]
+    ] },
+    { emo: "🎒", lugar: "Hago mi maleta", decor: "💻 🖊️ 👓 📱", otro: "👩", voz: 'f', lineas: [
+      [0, "Ich packe einen Laptop in meine Tasche.", "Meto una laptop en mi bolso."],
+      [1, "Ich packe einen Laptop und zwei Stifte in meine Tasche.", "Meto una laptop y dos lapiceros en mi bolso."],
+      [0, "Ich packe einen Laptop, zwei Stifte und eine Brille in meine Tasche.", "Meto una laptop, dos lapiceros y unos lentes en mi bolso."],
+      [1, "Ich packe einen Laptop, zwei Stifte, eine Brille und ein Handy in meine Tasche.", "Meto una laptop, dos lapiceros, unos lentes y un celular en mi bolso."]
+    ] }
+  ],
+
   chuleta: [
     { titulo: 'Artículos: Nominativ y Akkusativ', html:
       '<table><tr><th></th><th></th><th>definido</th><th>indefinido</th><th>negativo</th></tr>' +
@@ -280,7 +317,7 @@ MODULOS['modul-02'] = {
       '<li>Todo junto y en orden: <b>452</b> = vier·hundert·zwei·und·fünfzig</li>' +
       '<li><b>210 000</b> = zwei·hundert·zehn·tausend · <b>430 000</b> = vier·hundert·dreißig·tausend</li>' +
       '<li>Precio: <b>19,99 €</b> = neunzehn Euro neunundneunzig · <b>1,50 €</b> = <b class="hl">ein</b> Euro fünfzig</li></ul>' },
-    { titulo: 'Frases del módulo (Kommunikation)', html:
+    { titulo: 'Frases para cada momento', html:
       '<table>' +
       '<tr><td class="pr">precio</td><td>Wie viel / Was kostet der Stuhl? — Er kostet (nur) 19 Euro 99. Das ist ein Sonderangebot.</td></tr>' +
       '<tr><td class="pr">opinar</td><td>Der Stuhl ist (so/sehr/wirklich/nicht so) schön/teuer. — Das finde ich auch. / Das finde ich nicht. · Ich finde, das Zimmer ist schön. · Der Schrank ist zu groß. — Findest du? / Finden Sie?</td></tr>' +
@@ -289,21 +326,15 @@ MODULOS['modul-02'] = {
       '<tr><td class="pr">e-mail</td><td>Wie ist deine E-Mail-Adresse? — M-A-R-I-A Unterstrich 87 ät gmail Punkt com.</td></tr>' +
       '<tr><td class="pr">gracias</td><td>Dankeschön. / Danke. / Vielen Dank. — Bitteschön. / Bitte. / Sehr gern. / Kein Problem.</td></tr>' +
       '<tr><td class="pr">teléfono</td><td>Firma …, …, guten Tag. — Guten Tag / Hallo, … hier. / Hier ist … / Mein Name ist … · Ist Herr/Frau … da? · Was kann ich für Sie tun? · Einen Moment bitte. Herr/Frau … ist leider nicht da. · Vielen Dank. Auf Wiederhören.</td></tr>' +
-      '</table>' },
-    { titulo: 'Plan para esta noche', html:
-      '<ul><li><b>30 min — Artículos:</b> primero «⚠ Trampas», luego «Akkusativ», luego «Mezcla». Es donde todos pierden puntos.</li>' +
-      '<li><b>20 min — Plural:</b> «Todas». Di el plural en voz alta antes de escribirlo.</li>' +
-      '<li><b>20 min — Vocabulario</b> en español → alemán, diciendo el artículo en voz alta.</li>' +
-      '<li><b>15 min — Números:</b> precios y grandes; después «🔊 Escuchar».</li>' +
-      '<li><b>15 min — Frases y Situaciones.</b></li>' +
-      '<li><b>20 min — Speaking:</b> «Ensayo» como A y como B, sobre todo el teléfono.</li>' +
-      '<li><b>Y duerme.</b> La memoria se consolida durmiendo.</li></ul>' }
+      '</table>' }
   ],
 
   /* ---------- Pestañas ---------- */
   pestanas: [
-    { id: 'voc', nombre: 'Vocabulario', bloques: [{ drill: 'flashcards' }] },
-    { id: 'art', nombre: 'Artículos', bloques: [
+    { id: 'ver', g: 'ver', nombre: 'Chuleta', bloques: [{ drill: 'visual', patrones: ['art', 'akk', 'kein'], akk: true }] },
+    { id: 'juego', g: 'art', nombre: 'Juego', bloques: [{ drill: 'mundos', h2: '¿En qué mundo vive?' }] },
+    { id: 'voc', g: 'pal', nombre: 'Tarjetas', bloques: [{ drill: 'flashcards' }] },
+    { id: 'art', g: 'art', nombre: 'En frases', bloques: [
       { drill: 'articulos', h2: 'der · den · ein · einen · kein · keinen', nota: 'Elige el artículo. Mira el caso y el tipo que te pide. Con el teclado: 1–4 y Enter.',
         modos: [
           { nombre: 'Mezcla', casos: ['nom', 'akk'], conPron: true },
@@ -333,7 +364,7 @@ MODULOS['modul-02'] = {
           { caso: 'nom', tipo: 'pron', t: 'Wie ist {Nart}? — ___ ist sehr schön.' },
           { caso: 'nom', tipo: 'pron', t: 'Ist {Nart} groß? — Nein, ___ ist klein.' }
         ] },
-      { html: '<div class="card"><h3 style="margin-top:0">Las 4 trampas del Modul 2</h3><ul>' +
+      { html: '<div class="card"><h3 style="margin-top:0">Las 4 trampas</h3><ul>' +
         '<li><b>Masculino en acusativo</b> → <b class="hl">den / einen / keinen</b>: Ich habe <b class="hl">einen</b> Termin. Ich sehe <b class="hl">den</b> Tisch. Es el ÚNICO que cambia.</li>' +
         '<li><b>Plural indefinido sin artículo</b>: Das sind <b class="hl">Termine</b>. Ich habe <b class="hl">Stifte</b>. (No existe «eine Termine».) Negativo: <b>keine</b> Termine.</li>' +
         '<li><b>kein, no nicht, con sustantivos</b>: Das ist <b class="hl">keine</b> Kamera (nunca <s>nicht Kamera</s>).</li>' +
@@ -345,9 +376,9 @@ MODULOS['modul-02'] = {
         '<tr><td class="pr">Akk.</td><td><b class="hl">den · einen · keinen</b></td><td>das · ein · kein</td><td>die · eine · keine</td><td>die · — · keine</td></tr>' +
         '</table></div>' }
     ] },
-    { id: 'plural', nombre: 'Plural', bloques: [
+    { id: 'plural', g: 'art', nombre: 'Plural', bloques: [
       { drill: 'plurales', h2: 'Singular → Plural', nota: 'Escribe el plural. El plural alemán no tiene regla fija: aquí va por repetición. Al fallar te digo de qué tipo es.' },
-      { html: '<div class="card"><h3 style="margin-top:0">Los 5 tipos del libro</h3><table>' +
+      { html: '<div class="card"><h3 style="margin-top:0">Los 5 tipos</h3><table>' +
         '<tr><th>tipo</th><th>ejemplo</th></tr>' +
         '<tr><td class="pr">-(e)n</td><td>die Nachricht → die Nachricht<b class="hl">en</b></td></tr>' +
         '<tr><td class="pr">-s</td><td>der Laptop → die Laptop<b class="hl">s</b></td></tr>' +
@@ -356,23 +387,23 @@ MODULOS['modul-02'] = {
         '<tr><td class="pr">- / ¨</td><td>der Drucker → die Drucker</td></tr></table>' +
         '<p class="note" style="margin:6px 0 0">En plural el artículo es siempre <b class="pl">die</b>, y en indefinido no lleva artículo: <i>ein Termin → Termine</i>, <i>kein Termin → keine Termine</i>.</p></div>' }
     ] },
-    { id: 'conj', nombre: 'Conjugar', bloques: [
+    { id: 'conj', g: 'gram', nombre: 'Conjugar', bloques: [
       { drill: 'conjugacion', h2: 'Drill de conjugación', nota: 'Escribe la forma correcta y pulsa Enter.',
         grupos: [['e → ie', 'vokalwechsel'], ['-e- extra', 'e-extra'], ['Regulares', 'regulares'], ['haben', 'repaso']] },
       { html: '<div class="card"><h3 style="margin-top:0">Las trampas</h3><ul>' +
-        '<li><b>sehen</b> cambia e→ie <b>solo en du y er/es/sie</b>: <b class="hl">du siehst</b>, <b class="hl">er sieht</b> — pero <b>ihr seht</b>. (Igual que sprechen → sprichst del Modul 1.)</li>' +
+        '<li><b>sehen</b> cambia e→ie <b>solo en du y er/es/sie</b>: <b class="hl">du siehst</b>, <b class="hl">er sieht</b> — pero <b>ihr seht</b>. (Igual que sprechen → sprichst de la unidad 1.)</li>' +
         '<li><b>finden</b> lleva <b>-e-</b> extra (raíz en -d, como arbeiten): <b class="hl">du findest</b>, <b class="hl">er findet</b>, <b class="hl">ihr findet</b>.</li>' +
         '</ul></div>' }
     ] },
-    { id: 'frases', nombre: 'Frases', bloques: [
+    { id: 'frases', g: 'gram', nombre: 'Frases', bloques: [
       { drill: 'constructor_frases', h2: 'Construye la frase', nota: 'Toca las palabras en orden. Toca una palabra de arriba para quitarla.' },
       { html: '<div class="card"><h3 style="margin-top:0">Recuerda</h3><p class="note" style="margin:0">El verbo va <b>2.º</b> en afirmaciones y W-Fragen (<i>Das <b>finde</b> ich auch.</i> · <i>Wie viel <b>kostet</b> der Stuhl?</i>) y <b>1.º</b> en preguntas de sí/no (<i><b>Ist</b> das ein Schlüssel?</i>).</p></div>' }
     ] },
-    { id: 'sit', nombre: 'Situaciones', bloques: [
+    { id: 'sit', g: 'hab', nombre: '¿Qué dices?', bloques: [
       { drill: 'opciones', fuente: 'situaciones', h2: '¿Qué dices?', nota: 'Lee la situación y elige la frase correcta.',
         estilo: 'font-size:17px;font-weight:500;line-height:1.45', puntuar: true, espera: 1500, decirRespuesta: true }
     ] },
-    { id: 'zahl', nombre: 'Números', bloques: [
+    { id: 'zahl', g: 'pal', nombre: 'Números', bloques: [
       { drill: 'numeros', h2: 'Zahlen bis 1 000 000 · Preise', nota: 'Escribe el número en alemán, todo junto y en minúscula. «🔊 Escuchar»: oyes el número y escribes la cifra.',
         modos: [
           { nombre: '100–999', min: 100, max: 999 },
@@ -387,7 +418,7 @@ MODULOS['modul-02'] = {
         '<li>100 y 1000: <b>hundert</b> o <b>einhundert</b>, <b>tausend</b> o <b>eintausend</b> (las dos valen).</li>' +
         '<li>Precios: <b>19,99 €</b> = neunzehn Euro neunundneunzig.</li></ul></div>' }
     ] },
-    { id: 'speak', nombre: 'Speaking', bloques: [{ drill: 'speaking' }] },
-    { id: 'gram', nombre: 'Chuleta', bloques: [{ drill: 'chuleta' }] }
+    { id: 'speak', g: 'hab', nombre: 'Diálogos', bloques: [{ drill: 'speaking' }] },
+    { id: 'gram', g: 'gram', nombre: 'Tablas', bloques: [{ drill: 'chuleta' }] }
   ]
 };

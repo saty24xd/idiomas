@@ -270,7 +270,7 @@ MODULOS['modul-04'] = {
     { id: 'm4.pp.januar', pregunta: '___ Januar', correcta: 'im', distractores: ['am', 'in der'], tip: 'Meses → <b>im</b>.' },
     { id: 'm4.pp.mai', pregunta: 'Das Fest ist jedes Jahr ___ Mai.', correcta: 'im', distractores: ['am', 'um'] },
     { id: 'm4.pp.sommer', pregunta: '___ Sommer fahre ich nach Österreich.', correcta: 'Im', distractores: ['Am', 'Um'] },
-    { id: 'm4.pp.montag', pregunta: '___ Montag habe ich keine Zeit.', correcta: 'Am', distractores: ['Im', 'Um'], tip: 'Días → <b>am</b> (Modul 3).' },
+    { id: 'm4.pp.montag', pregunta: '___ Montag habe ich keine Zeit.', correcta: 'Am', distractores: ['Im', 'Um'], tip: 'Días → <b>am</b> (unidad 3).' },
     { id: 'm4.pp.uhr', pregunta: 'Der Flug startet ___ sieben Uhr.', correcta: 'um', distractores: ['am', 'im'], tip: 'Hora → <b>um</b>.' },
     { id: 'm4.pp.seit', pregunta: 'Das Fest gibt es ___ 1977.', correcta: 'seit', distractores: ['ab', 'von'], tip: '<b>seit</b> = desde (algo que empezó y sigue).' },
     { id: 'm4.pp.marathon', pregunta: 'Den Hamburg-Marathon gibt es ___ 1986.', correcta: 'seit', distractores: ['im', 'ab'] },
@@ -387,6 +387,40 @@ MODULOS['modul-04'] = {
   },
 
   /* ---------- Chuleta ---------- */
+  /* Escenas de la chuleta visual (visual.js), con frases de la unidad. lineas: [1 = tú / 0 = la otra persona, alemán, español]. */
+  escenas: [
+    { emo: "✈️", lugar: "¿Me recoges?", decor: "🛫 🧳 🚉 📱", otro: "👩", voz: 'f', lineas: [
+      [1, "Guten Morgen! Ich bin jetzt in Amsterdam.", "¡Buenos días! Ahora estoy en Ámsterdam."],
+      [0, "Guten Morgen! Wann bist du hier?", "¡Buenos días! ¿Cuándo llegas aquí?"],
+      [1, "Ich komme um 8:25 Uhr an. Kannst du mich abholen?", "Llego a las 8:25. ¿Me puedes recoger?"],
+      [0, "Was für eine Frage?! Natürlich hole ich dich ab!", "¡Qué pregunta! ¡Claro que te recojo!"],
+      [1, "Super! Ich freue mich so auf dich!", "¡Súper! ¡Tengo muchas ganas de verte!"],
+      [0, "Verstehe. Bis gleich!", "Entiendo. ¡Hasta ahorita!"]
+    ] },
+    { emo: "📅", lugar: "Mi fin de semana", decor: "😴 🛒 🏀 🍦", otro: "👩", voz: 'f', lineas: [
+      [0, "Was hast du letztes Wochenende gemacht?", "¿Qué hiciste el fin de semana pasado?"],
+      [1, "Am Samstag habe ich lange geschlafen. Danach habe ich eingekauft.", "El sábado dormí hasta tarde. Después hice las compras."],
+      [0, "Und am Sonntag?", "¿Y el domingo?"],
+      [1, "Am Sonntag habe ich Basketball gespielt. Dann haben wir ein Eis gegessen.", "El domingo jugué básquet. Luego comimos un helado."],
+      [0, "Ich habe Hausaufgaben gemacht und meine Mutter angerufen.", "Yo hice la tarea y llamé a mi madre."]
+    ] },
+    { emo: "🏔️", lugar: "El viaje", decor: "🏔️ 🚆 ☀️ 🧭", otro: "👩", voz: 'f', lineas: [
+      [0, "Wo warst du im Sommer?", "¿Dónde estuviste en verano?"],
+      [1, "Ich bin nach Österreich gefahren, nach Bregenz.", "Fui a Austria, a Bregenz."],
+      [0, "Warst du allein unterwegs?", "¿Viajaste solo?"],
+      [1, "Nein, ich war mit Freunden unterwegs.", "No, viajé con amigos."],
+      [0, "Hattet ihr Glück mit dem Wetter?", "¿Tuvieron suerte con el clima?"],
+      [1, "Ja, wir hatten viel Glück und viel Spaß.", "Sí, tuvimos mucha suerte y nos divertimos mucho."]
+    ] },
+    { emo: "🎂", lugar: "Cumpleaños y fiestas", decor: "🎂 🎈 🎄 🎆", otro: "👩", voz: 'f', lineas: [
+      [0, "Wann hast du Geburtstag?", "¿Cuándo es tu cumpleaños?"],
+      [1, "Ich habe im Winter Geburtstag, im Januar. Und du?", "Es en invierno, en enero. ¿Y tú?"],
+      [0, "Ich habe auch im Winter Geburtstag. Aber im Februar.", "El mío también es en invierno. Pero en febrero."],
+      [1, "Wo hast du Weihnachten gefeiert?", "¿Dónde celebraste Navidad?"],
+      [0, "Ich habe Weihnachten in Düsseldorf gefeiert.", "Celebré Navidad en Düsseldorf."]
+    ] }
+  ],
+
   chuleta: [
     { titulo: 'Verbos separables: el prefijo al final', html:
       '<div class="sk"><div class="skr"><span class="p1">Ich</span><span class="v">hole</span><span class="m">dich am Bahnhof</span><span class="e">ab</span></div>' +
@@ -434,11 +468,11 @@ MODULOS['modul-04'] = {
       '<tr><td class="pr"><b>ab</b></td><td>ab 17:30 Uhr (a partir de, hacia adelante)</td></tr>' +
       '<tr><td class="pr"><b>im</b></td><td>im Winter / im Januar (estaciones y meses)</td></tr>' +
       '<tr><td class="pr"><b>seit</b></td><td>seit 1977 (empezó y sigue)</td></tr>' +
-      '<tr><td class="pr"><b>am / um</b></td><td>am Montag · um acht Uhr (Modul 3)</td></tr>' +
+      '<tr><td class="pr"><b>am / um</b></td><td>am Montag · um acht Uhr (unidad 3)</td></tr>' +
       '<tr><td class="pr"><b>nach</b></td><td>nach Bregenz / nach Österreich (sin artículo)</td></tr>' +
       '<tr><td class="pr">⚠ <b>in die</b></td><td>in die Schweiz / in die Türkei (país con «die»)</td></tr></table>' +
       '<p class="note" style="margin:6px 0 0">Años: 1986 = <b>neunzehnhundert</b>sechsundachtzig · 2019 = <b>zweitausend</b>neunzehn. «letzt-»: letzt<b>en</b> Mittwoch · letzt<b>es</b> Wochenende · letzt<b>e</b> Woche (sin preposición).</p>' },
-    { titulo: 'Frases del módulo (Kommunikation)', html:
+    { titulo: 'Frases para cada momento', html:
       '<table>' +
       '<tr><td class="pr">informarse</td><td>Wann fliegst du (denn) ab? — Mein Flug startet um … Uhr. Die Maschine landet um … Uhr. Ich nehme den Flug um … Uhr. · Wann kommst du (dort) an? — (So) um … Uhr. / So kurz nach/vor … · Kannst du mich abholen? — Natürlich.</td></tr>' +
       '<tr><td class="pr">avisos</td><td>Der Intercity 642 nach … fährt von Bahnsteig … · Die U2 Richtung … fährt an Gleis 2 ein. · Die Busfahrt beginnt/endet an … · Das Flugzeug nach … steht am Ausgang … · Der nächste Halt ist … · Achtung! Bitte Vorsicht!</td></tr>' +
@@ -453,33 +487,35 @@ MODULOS['modul-04'] = {
 
   /* ---------- Pestañas ---------- */
   pestanas: [
-    { id: 'voc', nombre: 'Vocabulario', bloques: [{ drill: 'flashcards' }] },
-    { id: 'trenn', nombre: 'Separables', bloques: [
+    { id: 'ver', g: 'ver', nombre: 'Chuleta', bloques: [{ drill: 'visual', patrones: ['trenn', 'perf', 'perfs', 'praet', 'zeit'], akk: true }] },
+    { id: 'juego', g: 'art', nombre: 'Juego', bloques: [{ drill: 'mundos', h2: '¿En qué mundo vive?' }] },
+    { id: 'voc', g: 'pal', nombre: 'Tarjetas', bloques: [{ drill: 'flashcards' }] },
+    { id: 'trenn', g: 'gram', nombre: 'Separables', bloques: [
       { drill: 'constructor_frases', foco: 'trennbar', h2: 'El prefijo, al final', nota: 'Toca las palabras en orden. El prefijo (ab, an, ein, um…) se va al final; con modal, el verbo va entero.' },
       { drill: 'conjugacion', h2: 'Conjugar separables', nota: 'Escribe las dos partes: «hole ab».', placeholder: 'hole ab  /  ich hole ab', soloGrupos: true,
         grupos: [['Separables', 'trennbar'], ['laufen · schlafen', 'vokalwechsel']] }
     ] },
-    { id: 'perfekt', nombre: 'Perfekt', bloques: [
+    { id: 'perfekt', g: 'gram', nombre: 'Perfekt', bloques: [
       { drill: 'hueco', h2: 'Escribe el participio', nota: 'El infinitivo está debajo. ge-…-t, ge-…-en, separables con -ge- en medio, -ieren sin ge-.', placeholder: 'ge…' },
       { drill: 'opciones', fuente: 'hilfsverb', h2: '¿haben o sein?', nota: '¿Te mueves de A a B (o es bleiben)? → sein. Todo lo demás → haben.',
         estilo: 'font-size:20px;font-weight:600', puntuar: true, espera: 1300, decirRespuesta: false },
       { drill: 'constructor_frases', foco: 'perfekt', h2: 'Construye la frase en Perfekt', nota: 'haben en posición 2, participio al FINAL.' },
       { drill: 'constructor_frases', foco: 'perfekt-sein', h2: 'Perfekt con sein', nota: 'sein en posición 2, participio al final.' }
     ] },
-    { id: 'praet', nombre: 'war / hatte', bloques: [
+    { id: 'praet', g: 'gram', nombre: 'war / hatte', bloques: [
       { drill: 'opciones', fuente: 'praet', h2: 'war o hatte', nota: 'sein → war · haben → hatte.', estilo: 'font-size:20px;font-weight:600', puntuar: true, espera: 1300 },
       { drill: 'conjugacion', h2: 'Conjugar war / hatte', soloGrupos: true, grupos: [['war · hatte', 'praet']] },
       { drill: 'constructor_frases', foco: 'praeteritum', h2: 'Cuenta tu viaje', nota: 'Toca las palabras en orden.' }
     ] },
-    { id: 'wann', nombre: 'Wann? Wohin?', bloques: [
+    { id: 'wann', g: 'gram', nombre: 'Wann? Wohin?', bloques: [
       { drill: 'opciones', fuente: 'praep', h2: 'von … bis · ab · im · seit · nach · in die', nota: 'Elige la preposición.', estilo: 'font-size:19px;font-weight:600', puntuar: true, espera: 1300 },
       { drill: 'constructor_frases', foco: 'zeit', h2: 'Fechas, horarios y destinos', nota: 'Toca las palabras en orden.' }
     ] },
-    { id: 'hoeren', nombre: '🎧 Avisos', bloques: [
+    { id: 'hoeren', g: 'hab', nombre: '🎧 Avisos', bloques: [
       { drill: 'opciones', fuente: 'durchsagen', soloAudio: true, h2: 'Avisos en la estación y el aeropuerto', nota: 'Escucha el aviso (no se lee) y responde. Toca 🔊 otra vez para repetirlo más despacio.',
         estilo: 'font-size:17px;font-weight:500', puntuar: true, espera: 1800 }
     ] },
-    { id: 'art', nombre: 'Artículos', bloques: [
+    { id: 'art', g: 'art', nombre: 'En frases', bloques: [
       { drill: 'articulos', h2: 'Ich nehme den Zug · Wo ist mein Koffer?', nota: 'Elige el artículo. Mira el caso y el tipo que te pide.', sinPluralVale: true,
         modos: [
           { nombre: 'Mezcla', casos: ['nom', 'akk'], conPron: true },
@@ -500,17 +536,17 @@ MODULOS['modul-04'] = {
           { caso: 'nom', tipo: 'pron', t: 'Wo ist {Nart}? — ___ ist hier.' }
         ] }
     ] },
-    { id: 'sit', nombre: 'Situaciones', bloques: [
+    { id: 'sit', g: 'hab', nombre: '¿Qué dices?', bloques: [
       { drill: 'opciones', fuente: 'situaciones', h2: '¿Qué dices?', nota: 'Lee la situación y elige la frase correcta.',
         estilo: 'font-size:17px;font-weight:500;line-height:1.45', puntuar: true, espera: 1500, decirRespuesta: true },
-      { html: '<div class="card"><h3 style="margin-top:0">Las 4 trampas del Modul 4</h3><ul>' +
+      { html: '<div class="card"><h3 style="margin-top:0">Las 4 trampas</h3><ul>' +
         '<li><b>Prefijo al final</b>: Ich <b class="hl">komme</b> um 8 Uhr <b class="hl">an</b> (no <s>Ich ankomme</s>). Con modal, junto: Kannst du mich <b class="hl">abholen</b>?</li>' +
         '<li><b>Participio al final</b>: Ich <b class="hl">habe</b> gestern Zeitung <b class="hl">gelesen</b> (no <s>habe gelesen gestern</s>).</li>' +
         '<li><b>sein</b> si te mueves de A a B, y ⚠ <b>bleiben</b>: Ich <b class="hl">bin</b> nach Wien gefahren. Wir <b class="hl">sind</b> geblieben.</li>' +
         '<li><b>nach</b> Österreich, pero <b class="hl">in die</b> Schweiz · <b>im</b> Januar · cumpleaños se <b>tiene</b>: Ich <b class="hl">habe</b> im Mai Geburtstag.</li>' +
         '</ul></div>' }
     ] },
-    { id: 'speak', nombre: 'Speaking', bloques: [{ drill: 'speaking' }] },
-    { id: 'gram', nombre: 'Chuleta', bloques: [{ drill: 'chuleta' }] }
+    { id: 'speak', g: 'hab', nombre: 'Diálogos', bloques: [{ drill: 'speaking' }] },
+    { id: 'gram', g: 'gram', nombre: 'Tablas', bloques: [{ drill: 'chuleta' }] }
   ]
 };

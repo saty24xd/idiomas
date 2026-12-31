@@ -1,5 +1,5 @@
 /* Inglés C2 · Speaking: diálogos americanos (modo ensayo), reacciones y
-   muletillas. Desde 2026-12-22: inglés americano (antes australiano).
+   muletillas. Desde 2026-12-22: inglés americano.
    ids: au.sp.* — nunca renumerar (el prefijo «au» es histórico). */
 MODULOS['en-05-speaking'] = {
   idioma: 'en',
@@ -93,7 +93,7 @@ MODULOS['en-05-speaking'] = {
       { t: "You're good.", def: "it's fine, no problem" },
       { t: 'Anyway…', def: 'change of topic / wrap up' }
     ],
-    promptIA: "You're my conversation partner: a friendly American in your 30s from Denver, Colorado. I'm a C2 English speaker from Peru who lived in Colorado for six months, and I want to sound natural in American English.\n\nChat with me casually (work, the weekend, sports, hiking, renting, food). Use natural, current American English: real everyday expressions, not textbook phrases. Keep your replies short, like real speech.\n\nAfter each of my replies, add a short note in brackets: (1) anything that sounded unnatural, textbook or British/Australian, and how an American would say it; (2) one phrasal verb or expression I could have used.\n\nStart by asking me how my weekend was."
+    promptIA: "You're my conversation partner: a friendly American in your 30s from Denver, Colorado. I'm a C2 English speaker from Peru who lived in Colorado for six months, and I want to sound natural in American English.\n\nChat with me casually (work, the weekend, sports, hiking, renting, food). Use natural, current American English: real everyday expressions, not textbook phrases. Keep your replies short, like real speech.\n\nAfter each of my replies, add a short note in brackets: (1) anything that sounded unnatural or textbook, and how an American would say it; (2) one phrasal verb or expression I could have used.\n\nStart by asking me how my weekend was."
   },
 
   /* Reaccionar con naturalidad. */
@@ -110,12 +110,12 @@ MODULOS['en-05-speaking'] = {
     { id: 'au.sp.re.weekend', pregunta: 'Coworker on Friday: “Any plans for the weekend?”', respuesta: 'Not much. Might go for a hike if the weather holds. You?' },
     { id: 'au.sp.re.joke', pregunta: 'Your friend tells a terrible dad joke.', respuesta: 'Dude. That was terrible.', alt: ['Wow. Just… wow.', 'Boo!'], tip: 'Mock outrage (or a groan) is the right response. Laughing politely is weirder.' },
     { id: 'au.sp.re.moving', pregunta: 'Someone thanks you for helping them move.', respuesta: 'No problem. You owe me a beer.' },
-    { id: 'au.sp.re.compliment', pregunta: 'Someone compliments your presentation.', respuesta: 'Oh, thanks! Glad it made sense.', alt: ['Thank you, I really appreciate that!'], tip: 'Americans accept compliments more openly than Aussies, but a short, warm “thanks” is perfect.' },
+    { id: 'au.sp.re.compliment', pregunta: 'Someone compliments your presentation.', respuesta: 'Oh, thanks! Glad it made sense.', alt: ['Thank you, I really appreciate that!'], tip: 'No need to play it down: a short, warm “thanks” is perfect.' },
     { id: 'au.sp.re.running-late', pregunta: 'Text a friend: you’re 10 minutes late.', respuesta: 'Running about 10 min late, sorry! Grab a table?' }
   ],
 
   pestanas: [
     { id: 'dialogues', nombre: 'Dialogues', bloques: [{ drill: 'speaking' }] },
-    { id: 'react', nombre: 'React', bloques: [{ drill: 'producir', fuente: 'reacciones', h2: 'What do you say?', nota: 'React out loud first, then reveal.' }] }
+    { id: 'react', nombre: 'React', bloques: [{ drill: 'producir', fuente: 'reacciones', h2: 'What do you say?', nota: 'React out loud first, then reveal.', grabar: true }] }
   ]
 };

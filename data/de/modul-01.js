@@ -13,123 +13,123 @@ MODULOS['modul-01'] = {
 
   vocabulario: {
     "Familie": [
-      { id: "m1.voc.familie.eltern", de: "die Eltern", es: "los padres", genero: "die", ejemplo: "Das sind meine Eltern." },
-      { id: "m1.voc.familie.mutter", de: "die Mutter", es: "la madre", genero: "die", ejemplo: "Meine Mutter heißt Rosa." },
-      { id: "m1.voc.familie.vater", de: "der Vater", es: "el padre", genero: "der", ejemplo: "Mein Vater arbeitet in Lima." },
-      { id: "m1.voc.familie.schwester", de: "die Schwester", es: "la hermana", genero: "die", ejemplo: "Ich habe zwei Schwestern." },
-      { id: "m1.voc.familie.bruder", de: "der Bruder", es: "el hermano", genero: "der", ejemplo: "Ich habe keinen Bruder." },
-      { id: "m1.voc.familie.geschwister", de: "die Geschwister", es: "los hermanos (en general)", genero: "die", ejemplo: "Hast du Geschwister?" },
-      { id: "m1.voc.familie.kind", de: "das Kind", es: "el hijo / el niño", genero: "das", ejemplo: "Wir haben ein Kind." },
-      { id: "m1.voc.familie.kinder", de: "die Kinder", es: "los hijos", genero: "die", ejemplo: "Ich habe keine Kinder." },
-      { id: "m1.voc.familie.sohn", de: "der Sohn", es: "el hijo (varón)", genero: "der", ejemplo: "Das ist mein Sohn." },
-      { id: "m1.voc.familie.tochter", de: "die Tochter", es: "la hija", genero: "die", ejemplo: "Das ist meine Tochter." },
-      { id: "m1.voc.familie.grosseltern", de: "die Großeltern", es: "los abuelos", genero: "die", ejemplo: "Das sind meine Großeltern." },
-      { id: "m1.voc.familie.oma", de: "die Oma / die Großmutter", es: "la abuela", genero: "die", ejemplo: "Meine Oma ist 80." },
-      { id: "m1.voc.familie.opa", de: "der Opa / der Großvater", es: "el abuelo", genero: "der", ejemplo: "Mein Opa wohnt in Trujillo." },
-      { id: "m1.voc.familie.onkel", de: "der Onkel", es: "el tío", genero: "der", ejemplo: "Mein Onkel heißt Carlos." },
-      { id: "m1.voc.familie.tante", de: "die Tante", es: "la tía", genero: "die", ejemplo: "Das ist meine Tante." },
-      { id: "m1.voc.familie.frau", de: "die Frau", es: "la mujer / la esposa", genero: "die", ejemplo: "Das ist meine Frau." },
-      { id: "m1.voc.familie.mann", de: "der Mann", es: "el hombre / el esposo", genero: "der", ejemplo: "Das ist mein Mann." },
-      { id: "m1.voc.familie.familie", de: "die Familie", es: "la familia", genero: "die", ejemplo: "Meine Familie wohnt in Lima." },
+      { id: "m1.voc.familie.eltern", emo: '👩‍❤️‍👨', soloPlural: true, de: "die Eltern", es: "los padres", genero: "die", ejemplo: "Das sind meine Eltern." },
+      { id: "m1.voc.familie.mutter", emo: '👩', de: "die Mutter", es: "la madre", genero: "die", ejemplo: "Meine Mutter heißt Rosa." },
+      { id: "m1.voc.familie.vater", emo: '👨', de: "der Vater", es: "el padre", genero: "der", ejemplo: "Mein Vater arbeitet in Lima." },
+      { id: "m1.voc.familie.schwester", emo: '👧', de: "die Schwester", es: "la hermana", genero: "die", ejemplo: "Ich habe zwei Schwestern." },
+      { id: "m1.voc.familie.bruder", emo: '👦', de: "der Bruder", es: "el hermano", genero: "der", ejemplo: "Ich habe keinen Bruder." },
+      { id: "m1.voc.familie.geschwister", emo: '👧👦', soloPlural: true, de: "die Geschwister", es: "los hermanos (en general)", genero: "die", ejemplo: "Hast du Geschwister?" },
+      { id: "m1.voc.familie.kind", emo: '🧒', de: "das Kind", es: "el hijo / el niño", genero: "das", ejemplo: "Wir haben ein Kind." },
+      { id: "m1.voc.familie.kinder", emo: '🧒👧', soloPlural: true, de: "die Kinder", es: "los hijos", genero: "die", ejemplo: "Ich habe keine Kinder." },
+      { id: "m1.voc.familie.sohn", emo: '👨‍👦', de: "der Sohn", es: "el hijo (varón)", genero: "der", ejemplo: "Das ist mein Sohn." },
+      { id: "m1.voc.familie.tochter", emo: '👩‍👧', de: "die Tochter", es: "la hija", genero: "die", ejemplo: "Das ist meine Tochter." },
+      { id: "m1.voc.familie.grosseltern", emo: '👵👴', soloPlural: true, de: "die Großeltern", es: "los abuelos", genero: "die", ejemplo: "Das sind meine Großeltern." },
+      { id: "m1.voc.familie.oma", emo: '👵', de: "die Oma / die Großmutter", es: "la abuela", genero: "die", ejemplo: "Meine Oma ist 80." },
+      { id: "m1.voc.familie.opa", emo: '👴', de: "der Opa / der Großvater", es: "el abuelo", genero: "der", ejemplo: "Mein Opa wohnt in Trujillo." },
+      { id: "m1.voc.familie.onkel", emo: '🧔', de: "der Onkel", es: "el tío", genero: "der", ejemplo: "Mein Onkel heißt Carlos." },
+      { id: "m1.voc.familie.tante", emo: '👩‍🦰', de: "die Tante", es: "la tía", genero: "die", ejemplo: "Das ist meine Tante." },
+      { id: "m1.voc.familie.frau", emo: '👰', de: "die Frau", es: "la mujer / la esposa", genero: "die", ejemplo: "Das ist meine Frau." },
+      { id: "m1.voc.familie.mann", emo: '🤵', de: "der Mann", es: "el hombre / el esposo", genero: "der", ejemplo: "Das ist mein Mann." },
+      { id: "m1.voc.familie.familie", emo: '👨‍👩‍👧‍👦', de: "die Familie", es: "la familia", genero: "die", ejemplo: "Meine Familie wohnt in Lima." },
       // capturas
-      { id: "m1.voc.familie.enkel", de: "der Enkel", es: "el nieto", genero: "der", ejemplo: "Das ist mein Enkel." },
-      { id: "m1.voc.familie.enkelin", de: "die Enkelin", es: "la nieta", genero: "die", ejemplo: "Das ist meine Enkelin." },
-      { id: "m1.voc.familie.papa", de: "der Papa / die Mama", es: "el papá / la mamá", genero: "der", ejemplo: "Mama, wo ist Papa?" },
+      { id: "m1.voc.familie.enkel", emo: '👴👦', de: "der Enkel", es: "el nieto", genero: "der", ejemplo: "Das ist mein Enkel." },
+      { id: "m1.voc.familie.enkelin", emo: '👵👧', de: "die Enkelin", es: "la nieta", genero: "die", ejemplo: "Das ist meine Enkelin." },
+      { id: "m1.voc.familie.papa", emo: '👨👩', de: "der Papa / die Mama", es: "el papá / la mamá", genero: "der", ejemplo: "Mama, wo ist Papa?" },
     ],
     "Berufe": [
-      { id: "m1.voc.berufe.student", de: "der Student / die Studentin", es: "el/la estudiante (universidad)", genero: "der", ejemplo: "Ich bin Student." },
-      { id: "m1.voc.berufe.ingenieur", de: "der Ingenieur / die Ingenieurin", es: "el/la ingeniero/a", genero: "der", ejemplo: "Ich arbeite als Ingenieur." },
-      { id: "m1.voc.berufe.arzt", de: "der Arzt / die Ärztin", es: "el/la médico/a", genero: "der", ejemplo: "Sie ist Ärztin von Beruf." },
-      { id: "m1.voc.berufe.kellner", de: "der Kellner / die Kellnerin", es: "el/la camarero/a", genero: "der", ejemplo: "Er arbeitet als Kellner." },
-      { id: "m1.voc.berufe.lehrer", de: "der Lehrer / die Lehrerin", es: "el/la profesor/a", genero: "der", ejemplo: "Meine Mutter ist Lehrerin." },
-      { id: "m1.voc.berufe.friseur", de: "der Friseur / die Friseurin", es: "el/la peluquero/a", genero: "der", ejemplo: "Ich bin Friseurin." },
-      { id: "m1.voc.berufe.schueler", de: "der Schüler / die Schülerin", es: "el/la alumno/a (colegio)", genero: "der", ejemplo: "Meine Schwester ist Schülerin." },
-      { id: "m1.voc.berufe.rentner", de: "der Rentner / die Rentnerin", es: "el/la jubilado/a", genero: "der", ejemplo: "Mein Opa ist Rentner." },
-      { id: "m1.voc.berufe.koch", de: "der Koch / die Köchin", es: "el/la cocinero/a", genero: "der", ejemplo: "Er ist Koch." },
-      { id: "m1.voc.berufe.verkaeufer", de: "der Verkäufer / die Verkäuferin", es: "el/la vendedor/a", genero: "der", ejemplo: "Sie arbeitet als Verkäuferin." },
-      { id: "m1.voc.berufe.taxifahrer", de: "der Taxifahrer", es: "el taxista", genero: "der", ejemplo: "Mein Onkel ist Taxifahrer." },
-      { id: "m1.voc.berufe.ausbildung", de: "die Ausbildung", es: "la formación profesional", genero: "die", ejemplo: "Ich mache eine Ausbildung." },
-      { id: "m1.voc.berufe.praktikum", de: "das Praktikum", es: "las prácticas", genero: "das", ejemplo: "Ich mache ein Praktikum bei Siemens." },
-      { id: "m1.voc.berufe.stelle", de: "die Stelle / der Job", es: "el puesto / el trabajo", genero: "die", ejemplo: "Ich habe eine Stelle als Ingenieur." },
-      { id: "m1.voc.berufe.arbeiten", de: "arbeiten", es: "trabajar", genero: null, ejemplo: "Ich arbeite im Moment nicht." },
-      { id: "m1.voc.berufe.studieren", de: "studieren", es: "estudiar (en la universidad)", genero: null, ejemplo: "Ich studiere Medizin." },
-      { id: "m1.voc.berufe.lernen", de: "lernen", es: "aprender / estudiar algo", genero: null, ejemplo: "Ich lerne Deutsch." },
+      { id: "m1.voc.berufe.student", emo: '🧑‍🎓', de: "der Student / die Studentin", es: "el/la estudiante (universidad)", genero: "der", ejemplo: "Ich bin Student." },
+      { id: "m1.voc.berufe.ingenieur", emo: '👷', de: "der Ingenieur / die Ingenieurin", es: "el/la ingeniero/a", genero: "der", ejemplo: "Ich arbeite als Ingenieur." },
+      { id: "m1.voc.berufe.arzt", emo: '🧑‍⚕️', de: "der Arzt / die Ärztin", es: "el/la médico/a", genero: "der", ejemplo: "Sie ist Ärztin von Beruf." },
+      { id: "m1.voc.berufe.kellner", emo: '🍽️', de: "der Kellner / die Kellnerin", es: "el/la camarero/a", genero: "der", ejemplo: "Er arbeitet als Kellner." },
+      { id: "m1.voc.berufe.lehrer", emo: '🧑‍🏫', de: "der Lehrer / die Lehrerin", es: "el/la profesor/a", genero: "der", ejemplo: "Meine Mutter ist Lehrerin." },
+      { id: "m1.voc.berufe.friseur", emo: '💇', de: "der Friseur / die Friseurin", es: "el/la peluquero/a", genero: "der", ejemplo: "Ich bin Friseurin." },
+      { id: "m1.voc.berufe.schueler", emo: '🎒', de: "der Schüler / die Schülerin", es: "el/la alumno/a (colegio)", genero: "der", ejemplo: "Meine Schwester ist Schülerin." },
+      { id: "m1.voc.berufe.rentner", emo: '🧓', de: "der Rentner / die Rentnerin", es: "el/la jubilado/a", genero: "der", ejemplo: "Mein Opa ist Rentner." },
+      { id: "m1.voc.berufe.koch", emo: '🧑‍🍳', de: "der Koch / die Köchin", es: "el/la cocinero/a", genero: "der", ejemplo: "Er ist Koch." },
+      { id: "m1.voc.berufe.verkaeufer", emo: '🛍️', de: "der Verkäufer / die Verkäuferin", es: "el/la vendedor/a", genero: "der", ejemplo: "Sie arbeitet als Verkäuferin." },
+      { id: "m1.voc.berufe.taxifahrer", emo: '🚕', de: "der Taxifahrer", es: "el taxista", genero: "der", ejemplo: "Mein Onkel ist Taxifahrer." },
+      { id: "m1.voc.berufe.ausbildung", emo: '🛠️', de: "die Ausbildung", es: "la formación profesional", genero: "die", ejemplo: "Ich mache eine Ausbildung." },
+      { id: "m1.voc.berufe.praktikum", emo: '📋', de: "das Praktikum", es: "las prácticas", genero: "das", ejemplo: "Ich mache ein Praktikum bei Siemens." },
+      { id: "m1.voc.berufe.stelle", emo: '💼', de: "die Stelle / der Job", es: "el puesto / el trabajo", genero: "die", ejemplo: "Ich habe eine Stelle als Ingenieur." },
+      { id: "m1.voc.berufe.arbeiten", emo: '💻', de: "arbeiten", es: "trabajar", genero: null, ejemplo: "Ich arbeite im Moment nicht." },
+      { id: "m1.voc.berufe.studieren", emo: '🏛️', de: "studieren", es: "estudiar (en la universidad)", genero: null, ejemplo: "Ich studiere Medizin." },
+      { id: "m1.voc.berufe.lernen", emo: '📖', de: "lernen", es: "aprender / estudiar algo", genero: null, ejemplo: "Ich lerne Deutsch." },
       // capturas
-      { id: "m1.voc.berufe.kfz-mechatroniker", de: "der Kfz-Mechatroniker", es: "el mecánico automotriz", genero: "der", ejemplo: "Er ist Kfz-Mechatroniker von Beruf." },
-      { id: "m1.voc.berufe.journalist", de: "der Journalist / die Journalistin", es: "el/la periodista", genero: "der", ejemplo: "Sie arbeitet als Journalistin." },
-      { id: "m1.voc.berufe.architekt", de: "der Architekt / die Architektin", es: "el/la arquitecto/a", genero: "der", ejemplo: "Sie ist Architektin." },
-      { id: "m1.voc.berufe.paketzusteller", de: "der Paketzusteller", es: "el repartidor de paquetes", genero: "der", ejemplo: "Er arbeitet als Paketzusteller bei HotSped." },
-      { id: "m1.voc.berufe.von-beruf", de: "… von Beruf", es: "… de profesión", genero: null, ejemplo: "Ich bin Ingenieur von Beruf." },
+      { id: "m1.voc.berufe.kfz-mechatroniker", emo: '🧑‍🔧', de: "der Kfz-Mechatroniker", es: "el mecánico automotriz", genero: "der", ejemplo: "Er ist Kfz-Mechatroniker von Beruf." },
+      { id: "m1.voc.berufe.journalist", emo: '🎙️', de: "der Journalist / die Journalistin", es: "el/la periodista", genero: "der", ejemplo: "Sie arbeitet als Journalistin." },
+      { id: "m1.voc.berufe.architekt", emo: '📐', de: "der Architekt / die Architektin", es: "el/la arquitecto/a", genero: "der", ejemplo: "Sie ist Architektin." },
+      { id: "m1.voc.berufe.paketzusteller", emo: '📦', de: "der Paketzusteller", es: "el repartidor de paquetes", genero: "der", ejemplo: "Er arbeitet als Paketzusteller bei HotSped." },
+      { id: "m1.voc.berufe.von-beruf", emo: '👔', de: "… von Beruf", es: "… de profesión", genero: null, ejemplo: "Ich bin Ingenieur von Beruf." },
     ],
     "Länder & Sprachen": [
-      { id: "m1.voc.laender.deutschland", de: "Deutschland", es: "Alemania", genero: null, ejemplo: "Ich komme aus Deutschland." },
-      { id: "m1.voc.laender.oesterreich", de: "Österreich", es: "Austria", genero: null, ejemplo: "Sie kommt aus Österreich." },
-      { id: "m1.voc.laender.schweiz", de: "die Schweiz", es: "Suiza", genero: "die", ejemplo: "Er kommt aus der Schweiz." },
-      { id: "m1.voc.laender.tuerkei", de: "die Türkei", es: "Turquía", genero: "die", ejemplo: "Sie kommt aus der Türkei." },
-      { id: "m1.voc.laender.usa", de: "die USA", es: "los EE. UU.", genero: "die", ejemplo: "Er kommt aus den USA." },
-      { id: "m1.voc.laender.peru", de: "Peru", es: "Perú", genero: null, ejemplo: "Ich komme aus Peru." },
-      { id: "m1.voc.laender.spanien", de: "Spanien", es: "España", genero: null, ejemplo: "Sie kommt aus Spanien." },
-      { id: "m1.voc.laender.frankreich", de: "Frankreich", es: "Francia", genero: null, ejemplo: "Er kommt aus Frankreich." },
-      { id: "m1.voc.laender.italien", de: "Italien", es: "Italia", genero: null, ejemplo: "Sie kommt aus Italien." },
-      { id: "m1.voc.laender.brasilien", de: "Brasilien", es: "Brasil", genero: null, ejemplo: "Er kommt aus Brasilien." },
-      { id: "m1.voc.laender.deutsch", de: "Deutsch", es: "el alemán", genero: null, ejemplo: "Ich spreche ein bisschen Deutsch." },
-      { id: "m1.voc.laender.englisch", de: "Englisch", es: "el inglés", genero: null, ejemplo: "Sprichst du Englisch?" },
-      { id: "m1.voc.laender.spanisch", de: "Spanisch", es: "el español", genero: null, ejemplo: "Ich spreche Spanisch." },
-      { id: "m1.voc.laender.franzoesisch", de: "Französisch", es: "el francés", genero: null, ejemplo: "Ich spreche kein Französisch." },
-      { id: "m1.voc.laender.russisch", de: "Russisch", es: "el ruso", genero: null, ejemplo: "Sie spricht Russisch." },
-      { id: "m1.voc.laender.chinesisch", de: "Chinesisch", es: "el chino", genero: null, ejemplo: "Er spricht Chinesisch." },
-      { id: "m1.voc.laender.sprache", de: "die Sprache", es: "el idioma", genero: "die", ejemplo: "Welche Sprachen sprichst du?" },
-      { id: "m1.voc.laender.ein-bisschen", de: "ein bisschen", es: "un poco", genero: null, ejemplo: "Ich spreche ein bisschen Deutsch." },
-      { id: "m1.voc.laender.gar-nicht", de: "gar nicht", es: "nada en absoluto", genero: null, ejemplo: "Nein, gar nicht." },
+      { id: "m1.voc.laender.deutschland", emo: '🇩🇪', de: "Deutschland", es: "Alemania", genero: null, ejemplo: "Ich komme aus Deutschland." },
+      { id: "m1.voc.laender.oesterreich", emo: '🇦🇹', de: "Österreich", es: "Austria", genero: null, ejemplo: "Sie kommt aus Österreich." },
+      { id: "m1.voc.laender.schweiz", emo: '🇨🇭', de: "die Schweiz", es: "Suiza", genero: "die", ejemplo: "Er kommt aus der Schweiz." },
+      { id: "m1.voc.laender.tuerkei", emo: '🇹🇷', de: "die Türkei", es: "Turquía", genero: "die", ejemplo: "Sie kommt aus der Türkei." },
+      { id: "m1.voc.laender.usa", emo: '🇺🇸', soloPlural: true, de: "die USA", es: "los EE. UU.", genero: "die", ejemplo: "Er kommt aus den USA." },
+      { id: "m1.voc.laender.peru", emo: '🇵🇪', de: "Peru", es: "Perú", genero: null, ejemplo: "Ich komme aus Peru." },
+      { id: "m1.voc.laender.spanien", emo: '🇪🇸', de: "Spanien", es: "España", genero: null, ejemplo: "Sie kommt aus Spanien." },
+      { id: "m1.voc.laender.frankreich", emo: '🇫🇷', de: "Frankreich", es: "Francia", genero: null, ejemplo: "Er kommt aus Frankreich." },
+      { id: "m1.voc.laender.italien", emo: '🇮🇹', de: "Italien", es: "Italia", genero: null, ejemplo: "Sie kommt aus Italien." },
+      { id: "m1.voc.laender.brasilien", emo: '🇧🇷', de: "Brasilien", es: "Brasil", genero: null, ejemplo: "Er kommt aus Brasilien." },
+      { id: "m1.voc.laender.deutsch", emo: '🥨', de: "Deutsch", es: "el alemán", genero: null, ejemplo: "Ich spreche ein bisschen Deutsch." },
+      { id: "m1.voc.laender.englisch", emo: '🗽', de: "Englisch", es: "el inglés", genero: null, ejemplo: "Sprichst du Englisch?" },
+      { id: "m1.voc.laender.spanisch", emo: '💃', de: "Spanisch", es: "el español", genero: null, ejemplo: "Ich spreche Spanisch." },
+      { id: "m1.voc.laender.franzoesisch", emo: '🗼', de: "Französisch", es: "el francés", genero: null, ejemplo: "Ich spreche kein Französisch." },
+      { id: "m1.voc.laender.russisch", emo: '🪆', de: "Russisch", es: "el ruso", genero: null, ejemplo: "Sie spricht Russisch." },
+      { id: "m1.voc.laender.chinesisch", emo: '🐉', de: "Chinesisch", es: "el chino", genero: null, ejemplo: "Er spricht Chinesisch." },
+      { id: "m1.voc.laender.sprache", emo: '🗣️', de: "die Sprache", es: "el idioma", genero: "die", ejemplo: "Welche Sprachen sprichst du?" },
+      { id: "m1.voc.laender.ein-bisschen", emo: '🤏', de: "ein bisschen", es: "un poco", genero: null, ejemplo: "Ich spreche ein bisschen Deutsch." },
+      { id: "m1.voc.laender.gar-nicht", emo: '🙅', de: "gar nicht", es: "nada en absoluto", genero: null, ejemplo: "Nein, gar nicht." },
       // capturas
-      { id: "m1.voc.laender.portugal", de: "Portugal", es: "Portugal", genero: null, ejemplo: "Ich komme aus Portugal." },
-      { id: "m1.voc.laender.eritrea", de: "Eritrea", es: "Eritrea", genero: null, ejemplo: "Ich komme aus Eritrea." },
-      { id: "m1.voc.laender.italienisch", de: "Italienisch", es: "el italiano", genero: null, ejemplo: "Ich spreche ein bisschen Italienisch." },
-      { id: "m1.voc.laender.polnisch", de: "Polnisch", es: "el polaco", genero: null, ejemplo: "Sie spricht Polnisch." },
-      { id: "m1.voc.laender.tuerkisch", de: "Türkisch", es: "el turco", genero: null, ejemplo: "Er spricht Türkisch." },
+      { id: "m1.voc.laender.portugal", emo: '🇵🇹', de: "Portugal", es: "Portugal", genero: null, ejemplo: "Ich komme aus Portugal." },
+      { id: "m1.voc.laender.eritrea", emo: '🇪🇷', de: "Eritrea", es: "Eritrea", genero: null, ejemplo: "Ich komme aus Eritrea." },
+      { id: "m1.voc.laender.italienisch", emo: '🍕', de: "Italienisch", es: "el italiano", genero: null, ejemplo: "Ich spreche ein bisschen Italienisch." },
+      { id: "m1.voc.laender.polnisch", emo: '🥟', de: "Polnisch", es: "el polaco", genero: null, ejemplo: "Sie spricht Polnisch." },
+      { id: "m1.voc.laender.tuerkisch", emo: '🧿', de: "Türkisch", es: "el turco", genero: null, ejemplo: "Er spricht Türkisch." },
     ],
     "Persönliches": [
-      { id: "m1.voc.persoenliches.verheiratet", de: "verheiratet", es: "casado/a", genero: null, ejemplo: "Ich bin nicht verheiratet." },
-      { id: "m1.voc.persoenliches.geschieden", de: "geschieden", es: "divorciado/a", genero: null, ejemplo: "Sie ist geschieden." },
-      { id: "m1.voc.persoenliches.ledig", de: "ledig", es: "soltero/a", genero: null, ejemplo: "Ich bin ledig." },
-      { id: "m1.voc.persoenliches.single", de: "Single", es: "soltero/a (coloq.)", genero: null, ejemplo: "Ich bin Single." },
-      { id: "m1.voc.persoenliches.zusammen-leben", de: "zusammen leben", es: "vivir juntos", genero: null, ejemplo: "Wir leben zusammen." },
-      { id: "m1.voc.persoenliches.allein-leben", de: "allein leben", es: "vivir solo", genero: null, ejemplo: "Ich lebe allein." },
-      { id: "m1.voc.persoenliches.jahre-alt", lit: '«<b>Soy</b> 24 años viejo» · EN: I\'m 24 years old (edad = <b>sein</b>, no haben)', de: "… Jahre alt", es: "… años de edad", genero: null, ejemplo: "Ich bin 24 Jahre alt." },
-      { id: "m1.voc.persoenliches.name", de: "der Name", es: "el nombre", genero: "der", ejemplo: "Mein Name ist Sebastián." },
-      { id: "m1.voc.persoenliches.wohnort", de: "der Wohnort", es: "el lugar de residencia", genero: "der", ejemplo: "Mein Wohnort ist Lima." },
-      { id: "m1.voc.persoenliches.wohnen", de: "wohnen", es: "vivir / residir", genero: null, ejemplo: "Ich wohne in Lima." },
-      { id: "m1.voc.persoenliches.leben", de: "leben", es: "vivir", genero: null, ejemplo: "Ich lebe in Peru." },
-      { id: "m1.voc.persoenliches.heissen", lit: '«llamar» sin «se»: Ich heiße Ana (no <s>heiße mich</s>)', de: "heißen", es: "llamarse", genero: null, ejemplo: "Ich heiße Sebastián." },
-      { id: "m1.voc.persoenliches.kommen", de: "kommen", es: "venir", genero: null, ejemplo: "Ich komme aus Peru." },
-      { id: "m1.voc.persoenliches.sprechen", de: "sprechen", es: "hablar", genero: null, ejemplo: "Ich spreche Spanisch." },
-      { id: "m1.voc.persoenliches.haben", de: "haben", es: "tener", genero: null, ejemplo: "Ich habe zwei Schwestern." },
-      { id: "m1.voc.persoenliches.sein", lit: 'ser <b>y</b> estar = un solo verbo · EN: to be', de: "sein", es: "ser / estar", genero: null, ejemplo: "Ich bin Student." },
+      { id: "m1.voc.persoenliches.verheiratet", emo: '💍', de: "verheiratet", es: "casado/a", genero: null, ejemplo: "Ich bin nicht verheiratet." },
+      { id: "m1.voc.persoenliches.geschieden", emo: '💔', de: "geschieden", es: "divorciado/a", genero: null, ejemplo: "Sie ist geschieden." },
+      { id: "m1.voc.persoenliches.ledig", emo: '🙋', de: "ledig", es: "soltero/a", genero: null, ejemplo: "Ich bin ledig." },
+      { id: "m1.voc.persoenliches.single", emo: '😎', de: "Single", es: "soltero/a (coloq.)", genero: null, ejemplo: "Ich bin Single." },
+      { id: "m1.voc.persoenliches.zusammen-leben", emo: '👫🏠', de: "zusammen leben", es: "vivir juntos", genero: null, ejemplo: "Wir leben zusammen." },
+      { id: "m1.voc.persoenliches.allein-leben", emo: '🧍🏠', de: "allein leben", es: "vivir solo", genero: null, ejemplo: "Ich lebe allein." },
+      { id: "m1.voc.persoenliches.jahre-alt", emo: '🎂', lit: '«<b>Soy</b> 24 años viejo» · EN: I\'m 24 years old (edad = <b>sein</b>, no haben)', de: "… Jahre alt", es: "… años de edad", genero: null, ejemplo: "Ich bin 24 Jahre alt." },
+      { id: "m1.voc.persoenliches.name", emo: '📛', de: "der Name", es: "el nombre", genero: "der", ejemplo: "Mein Name ist Sebastián." },
+      { id: "m1.voc.persoenliches.wohnort", emo: '🏘️', de: "der Wohnort", es: "el lugar de residencia", genero: "der", ejemplo: "Mein Wohnort ist Lima." },
+      { id: "m1.voc.persoenliches.wohnen", emo: '🏠', de: "wohnen", es: "vivir / residir", genero: null, ejemplo: "Ich wohne in Lima." },
+      { id: "m1.voc.persoenliches.leben", emo: '🌱', de: "leben", es: "vivir", genero: null, ejemplo: "Ich lebe in Peru." },
+      { id: "m1.voc.persoenliches.heissen", emo: '👋', lit: '«llamar» sin «se»: Ich heiße Ana (no <s>heiße mich</s>)', de: "heißen", es: "llamarse", genero: null, ejemplo: "Ich heiße Sebastián." },
+      { id: "m1.voc.persoenliches.kommen", emo: '🧳', de: "kommen", es: "venir", genero: null, ejemplo: "Ich komme aus Peru." },
+      { id: "m1.voc.persoenliches.sprechen", emo: '💬', de: "sprechen", es: "hablar", genero: null, ejemplo: "Ich spreche Spanisch." },
+      { id: "m1.voc.persoenliches.haben", emo: '🤲', de: "haben", es: "tener", genero: null, ejemplo: "Ich habe zwei Schwestern." },
+      { id: "m1.voc.persoenliches.sein", emo: '🪞', lit: 'ser <b>y</b> estar = un solo verbo · EN: to be', de: "sein", es: "ser / estar", genero: null, ejemplo: "Ich bin Student." },
       // capturas (formulario y entrevista)
-      { id: "m1.voc.persoenliches.vorname", de: "der Vorname", es: "el nombre (de pila)", genero: "der", ejemplo: "Mein Vorname ist Sebastián." },
-      { id: "m1.voc.persoenliches.familienname", de: "der Familienname", es: "el apellido", genero: "der", ejemplo: "Herr Kaminer: Kaminer ist der Familienname." },
-      { id: "m1.voc.persoenliches.herkunft", de: "die Herkunft", es: "el origen / la procedencia", genero: "die", ejemplo: "Herkunft: Österreich." },
-      { id: "m1.voc.persoenliches.familienstand", de: "der Familienstand", es: "el estado civil", genero: "der", ejemplo: "Familienstand: ledig." },
-      { id: "m1.voc.persoenliches.alter", de: "das Alter", es: "la edad", genero: "das", ejemplo: "Alter: 21 Jahre." },
-      { id: "m1.voc.persoenliches.studium", de: "das Studium", es: "los estudios universitarios", genero: "das", ejemplo: "Studium: Medizin." },
-      { id: "m1.voc.persoenliches.partner", de: "der Partner / die Partnerin", es: "la pareja", genero: "der", ejemplo: "Das ist Arno, mein Partner." },
-      { id: "m1.voc.persoenliches.ich-glaube", lit: '«Creo, …» (sin «que») · EN: I think …', de: "Ich glaube, …", es: "Creo que…", genero: null, ejemplo: "Ich glaube, Dorothea ist Jans Mutter." },
+      { id: "m1.voc.persoenliches.vorname", emo: '🏷️', de: "der Vorname", es: "el nombre (de pila)", genero: "der", ejemplo: "Mein Vorname ist Sebastián." },
+      { id: "m1.voc.persoenliches.familienname", emo: '👪', de: "der Familienname", es: "el apellido", genero: "der", ejemplo: "Herr Kaminer: Kaminer ist der Familienname." },
+      { id: "m1.voc.persoenliches.herkunft", emo: '🌍', de: "die Herkunft", es: "el origen / la procedencia", genero: "die", ejemplo: "Herkunft: Österreich." },
+      { id: "m1.voc.persoenliches.familienstand", emo: '💞', de: "der Familienstand", es: "el estado civil", genero: "der", ejemplo: "Familienstand: ledig." },
+      { id: "m1.voc.persoenliches.alter", emo: '🕯️', de: "das Alter", es: "la edad", genero: "das", ejemplo: "Alter: 21 Jahre." },
+      { id: "m1.voc.persoenliches.studium", emo: '🎓', de: "das Studium", es: "los estudios universitarios", genero: "das", ejemplo: "Studium: Medizin." },
+      { id: "m1.voc.persoenliches.partner", emo: '👫', de: "der Partner / die Partnerin", es: "la pareja", genero: "der", ejemplo: "Das ist Arno, mein Partner." },
+      { id: "m1.voc.persoenliches.ich-glaube", emo: '💭', lit: '«Creo, …» (sin «que») · EN: I think …', de: "Ich glaube, …", es: "Creo que…", genero: null, ejemplo: "Ich glaube, Dorothea ist Jans Mutter." },
     ],
     "Begrüßungen": [
-      { id: "m1.voc.begruessung.hallo", de: "Hallo!", es: "¡Hola! (informal)", genero: null, ejemplo: "Hallo! Wie heißt du?" },
-      { id: "m1.voc.begruessung.guten-morgen", lit: '«¡Buena mañana!» · EN: Good morning', de: "Guten Morgen!", es: "¡Buenos días! (mañana)", genero: null, ejemplo: "Guten Morgen, Frau Müller!" },
-      { id: "m1.voc.begruessung.guten-tag", lit: '«¡Buen día!» (sirve todo el día)', de: "Guten Tag!", es: "¡Buenos días/tardes! (formal)", genero: null, ejemplo: "Guten Tag! Wie heißen Sie?" },
-      { id: "m1.voc.begruessung.guten-abend", lit: '«¡Buena tarde-noche!» · EN: Good evening', de: "Guten Abend!", es: "¡Buenas noches! (al llegar)", genero: null, ejemplo: "Guten Abend!" },
-      { id: "m1.voc.begruessung.tschues", de: "Tschüs!", es: "¡Chau! (informal)", genero: null, ejemplo: "Tschüs! Bis bald!" },
-      { id: "m1.voc.begruessung.auf-wiedersehen", lit: '«¡Hasta volver a <b>vernos</b>!»', de: "Auf Wiedersehen!", es: "¡Hasta luego! (formal)", genero: null, ejemplo: "Auf Wiedersehen, Herr Schmidt!" },
-      { id: "m1.voc.begruessung.bis-bald", de: "Bis bald!", es: "¡Hasta pronto!", genero: null, ejemplo: "Tschüs, bis bald!" },
-      { id: "m1.voc.begruessung.wie-gehts", lit: '«¿<b>Cómo</b> va?»', de: "Wie geht’s?", es: "¿Qué tal?", genero: null, ejemplo: "Wie geht’s dir?" },
-      { id: "m1.voc.begruessung.sehr-gut", de: "Sehr gut. / Super!", es: "Muy bien.", genero: null, ejemplo: "Sehr gut, danke!" },
-      { id: "m1.voc.begruessung.es-geht", lit: '«<b>Ello</b> va.» (ni bien ni mal)', de: "Es geht.", es: "Más o menos.", genero: null, ejemplo: "Es geht. Und dir?" },
-      { id: "m1.voc.begruessung.nicht-so-gut", de: "Nicht so gut.", es: "No muy bien.", genero: null, ejemplo: "Nicht so gut, leider." },
-      { id: "m1.voc.begruessung.danke", de: "Danke.", es: "Gracias.", genero: null, ejemplo: "Danke! Und dir?" },
-      { id: "m1.voc.begruessung.entschuldigung", de: "Entschuldigung.", es: "Perdón.", genero: null, ejemplo: "Entschuldigung, wie bitte?" },
-      { id: "m1.voc.begruessung.wie-bitte", lit: '«¿<b>Cómo</b>, por favor?» · EN: Pardon?', de: "Wie bitte?", es: "¿Cómo dice?", genero: null, ejemplo: "Wie bitte? Noch einmal, bitte." },
+      { id: "m1.voc.begruessung.hallo", emo: '👋', de: "Hallo!", es: "¡Hola! (informal)", genero: null, ejemplo: "Hallo! Wie heißt du?" },
+      { id: "m1.voc.begruessung.guten-morgen", emo: '🌅', lit: '«¡Buena mañana!» · EN: Good morning', de: "Guten Morgen!", es: "¡Buenos días! (mañana)", genero: null, ejemplo: "Guten Morgen, Frau Müller!" },
+      { id: "m1.voc.begruessung.guten-tag", emo: '🌞', lit: '«¡Buen día!» (sirve todo el día)', de: "Guten Tag!", es: "¡Buenos días/tardes! (formal)", genero: null, ejemplo: "Guten Tag! Wie heißen Sie?" },
+      { id: "m1.voc.begruessung.guten-abend", emo: '🌆', lit: '«¡Buena tarde-noche!» · EN: Good evening', de: "Guten Abend!", es: "¡Buenas noches! (al llegar)", genero: null, ejemplo: "Guten Abend!" },
+      { id: "m1.voc.begruessung.tschues", emo: '✌️', de: "Tschüs!", es: "¡Chau! (informal)", genero: null, ejemplo: "Tschüs! Bis bald!" },
+      { id: "m1.voc.begruessung.auf-wiedersehen", emo: '🤝', lit: '«¡Hasta volver a <b>vernos</b>!»', de: "Auf Wiedersehen!", es: "¡Hasta luego! (formal)", genero: null, ejemplo: "Auf Wiedersehen, Herr Schmidt!" },
+      { id: "m1.voc.begruessung.bis-bald", emo: '🔜', de: "Bis bald!", es: "¡Hasta pronto!", genero: null, ejemplo: "Tschüs, bis bald!" },
+      { id: "m1.voc.begruessung.wie-gehts", emo: '🙂', lit: '«¿<b>Cómo</b> va?»', de: "Wie geht’s?", es: "¿Qué tal?", genero: null, ejemplo: "Wie geht’s dir?" },
+      { id: "m1.voc.begruessung.sehr-gut", emo: '😄', de: "Sehr gut. / Super!", es: "Muy bien.", genero: null, ejemplo: "Sehr gut, danke!" },
+      { id: "m1.voc.begruessung.es-geht", emo: '😐', lit: '«<b>Ello</b> va.» (ni bien ni mal)', de: "Es geht.", es: "Más o menos.", genero: null, ejemplo: "Es geht. Und dir?" },
+      { id: "m1.voc.begruessung.nicht-so-gut", emo: '🙁', de: "Nicht so gut.", es: "No muy bien.", genero: null, ejemplo: "Nicht so gut, leider." },
+      { id: "m1.voc.begruessung.danke", emo: '🙏', de: "Danke.", es: "Gracias.", genero: null, ejemplo: "Danke! Und dir?" },
+      { id: "m1.voc.begruessung.entschuldigung", emo: '🙇', de: "Entschuldigung.", es: "Perdón.", genero: null, ejemplo: "Entschuldigung, wie bitte?" },
+      { id: "m1.voc.begruessung.wie-bitte", emo: '👂', lit: '«¿<b>Cómo</b>, por favor?» · EN: Pardon?', de: "Wie bitte?", es: "¿Cómo dice?", genero: null, ejemplo: "Wie bitte? Noch einmal, bitte." },
     ],
   },
 
@@ -255,6 +255,44 @@ MODULOS['modul-01'] = {
   },
 
   /* ---------- Chuleta ---------- */
+  /* Escenas de la chuleta visual (visual.js), con frases de la unidad. lineas: [1 = tú / 0 = la otra persona, alemán, español]. */
+  escenas: [
+    { emo: "👋", lugar: "Conocerse", decor: "🏫 🌳 ☀️ 🌳", otro: "👩", voz: 'f', lineas: [
+      [0, "Hallo! Wie heißt du?", "¡Hola! ¿Cómo te llamas?"],
+      [1, "Hallo! Ich heiße Sebastián. Und du?", "¡Hola! Me llamo Sebastián. ¿Y tú?"],
+      [0, "Ich heiße Lena. Wie geht’s dir?", "Me llamo Lena. ¿Qué tal?"],
+      [1, "Gut, danke. Und dir?", "Bien, gracias. ¿Y tú?"],
+      [0, "Auch gut. Woher kommst du?", "También bien. ¿De dónde eres?"],
+      [1, "Ich komme aus Peru. Ich wohne in Lima.", "Soy de Perú. Vivo en Lima."],
+      [0, "Tschüs! Bis bald!", "¡Chau! ¡Hasta pronto!"]
+    ] },
+    { emo: "🤝", lugar: "De usted", decor: "🏢 🚪 🪴 💼", otro: "👩‍💼", voz: 'f', lineas: [
+      [0, "Guten Tag! Wie heißen Sie?", "¡Buenos días! ¿Cómo se llama usted?"],
+      [1, "Guten Tag! Mein Name ist Sebastián.", "¡Buenos días! Mi nombre es Sebastián."],
+      [0, "Woher kommen Sie?", "¿De dónde es usted?"],
+      [1, "Ich komme aus Peru. Und Sie?", "Soy de Perú. ¿Y usted?"],
+      [0, "Wie bitte? Noch einmal, bitte.", "¿Cómo dice? Otra vez, por favor."],
+      [1, "Ich komme aus Peru.", "Soy de Perú."],
+      [0, "Auf Wiedersehen!", "¡Hasta luego!"]
+    ] },
+    { emo: "📸", lugar: "La foto de familia", decor: "👵 👴 👩 👨 👧", otro: "👩", voz: 'f', lineas: [
+      [0, "Hast du Geschwister?", "¿Tienes hermanos?"],
+      [1, "Ja, ich habe zwei Schwestern.", "Sí, tengo dos hermanas."],
+      [0, "Ist das deine Schwester?", "¿Es esa tu hermana?"],
+      [1, "Nein, das ist meine Mutter.", "No, esa es mi madre."],
+      [0, "Bist du verheiratet?", "¿Estás casado?"],
+      [1, "Nein, ich bin ledig. Ich habe keine Kinder.", "No, soy soltero. No tengo hijos."]
+    ] },
+    { emo: "💼", lugar: "Trabajo e idiomas", decor: "💻 📚 ☕ 🗣️", otro: "👩", voz: 'f', lineas: [
+      [0, "Was machst du beruflich?", "¿A qué te dedicas?"],
+      [1, "Ich bin Student. Und du?", "Soy estudiante. ¿Y tú?"],
+      [0, "Ich arbeite als Journalistin.", "Trabajo de periodista."],
+      [1, "Welche Sprachen sprichst du?", "¿Qué idiomas hablas?"],
+      [0, "Ich spreche Deutsch und Englisch. Und du?", "Hablo alemán e inglés. ¿Y tú?"],
+      [1, "Ich spreche Spanisch, Englisch und ein bisschen Deutsch.", "Hablo español, inglés y un poco de alemán."]
+    ] }
+  ],
+
   chuleta: [
     { titulo: 'Conjugación — la tabla completa', html:
       '<table><tr><th></th><th>kommen</th><th>arbeiten</th><th>heißen</th><th>sprechen</th></tr>' +
@@ -275,7 +313,7 @@ MODULOS['modul-01'] = {
       '<tr><td class="pr">Wo? (dónde vives)</td><td><b>in</b> Lima, <b>in</b> München</td></tr>' +
       '<tr><td class="pr">trabajar DE algo</td><td>Ich arbeite <b>als</b> Ingenieur.</td></tr>' +
       '<tr><td class="pr">trabajar EN (empresa)</td><td>Ich arbeite <b>bei</b> Siemens.</td></tr></table>' +
-      '<p class="note" style="margin:6px 0 0">Casi todos los países van sin artículo. Las excepciones del libro son <b>die Türkei</b>, <b>die Schweiz</b>, <b>die USA</b> (plural).</p>' },
+      '<p class="note" style="margin:6px 0 0">Casi todos los países van sin artículo. Las excepciones son <b>die Türkei</b>, <b>die Schweiz</b>, <b>die USA</b> (plural).</p>' },
     { titulo: 'Posesivos · Genitivo · -in · nicht', html:
       '<table><tr><th></th><th>masculino</th><th>femenino</th><th>plural</th></tr>' +
       '<tr><td class="pr">ich</td><td><b>mein</b> Onkel</td><td><b>meine</b> Schwester</td><td><b>meine</b> Eltern</td></tr>' +
@@ -286,20 +324,16 @@ MODULOS['modul-01'] = {
       '<h3>Profesiones en femenino: + in</h3>' +
       '<p class="note" style="margin:0 0 10px">Student → Student<b>in</b> · Kellner → Kellner<b>in</b> · Ingenieur → Ingenieur<b>in</b> · Arzt → <b class="hl">Ärztin</b> (con Umlaut) · Koch → <b class="hl">Köchin</b> (con Umlaut)</p>' +
       '<h3>Negación con nicht</h3>' +
-      '<p class="note" style="margin:0">Va <b>antes</b> de lo que niega: <i>Wir sind <b>nicht</b> verheiratet.</i> · <i>Ich arbeite im Moment <b>nicht</b>.</i><br>Pero con sustantivos se usa <b>kein-</b>: <i>Ich habe <b>keine</b> Kinder.</i> · <i>Ich habe <b>keinen</b> Bruder.</i></p>' },
-    { titulo: 'Plan para las próximas horas', html:
-      '<ul><li><b>Ahora (40 min):</b> pestañas <i>Conjugar</i> y <i>Preguntar</i>. Son tus dos puntos flojos; es donde más nota ganas por minuto.</li>' +
-      '<li><b>Luego (25 min):</b> <i>Vocabulario</i> en modo español → alemán, con el artículo en voz alta.</li>' +
-      '<li><b>Después (20 min):</b> <i>Números</i> y <i>Alfabeto</i>, deletreando tu nombre en voz alta.</li>' +
-      '<li><b>Al final (30 min):</b> <i>Speaking</i> — el guion en voz alta, y el prompt de Gemini para que te pregunte en vivo.</li>' +
-      '<li><b>Y duerme.</b> Repasar sin dormir rinde menos que dormir con el 80% sabido. La memoria se consolida durmiendo.</li></ul>' }
+      '<p class="note" style="margin:0">Va <b>antes</b> de lo que niega: <i>Wir sind <b>nicht</b> verheiratet.</i> · <i>Ich arbeite im Moment <b>nicht</b>.</i><br>Pero con sustantivos se usa <b>kein-</b>: <i>Ich habe <b>keine</b> Kinder.</i> · <i>Ich habe <b>keinen</b> Bruder.</i></p>' }
   ],
 
   /* ---------- Pestañas: qué drills y bloques ve el usuario, en orden ---------- */
   pestanas: [
-    { id: 'voc', nombre: 'Vocabulario', bloques: [{ drill: 'flashcards' }] },
-    { id: 'conj', nombre: 'Conjugar', bloques: [
-      { drill: 'conjugacion', h2: 'Drill de conjugación', nota: 'Tu punto flojo nº1. Escribe la forma correcta y pulsa Enter.',
+    { id: 'ver', g: 'ver', nombre: 'Chuleta', bloques: [{ drill: 'visual', patrones: ['konj', 'v2', 'v1', 'kein'] }] },
+    { id: 'juego', g: 'art', nombre: 'Juego', bloques: [{ drill: 'mundos', h2: '¿En qué mundo vive?' }] },
+    { id: 'voc', g: 'pal', nombre: 'Tarjetas', bloques: [{ drill: 'flashcards' }] },
+    { id: 'conj', g: 'gram', nombre: 'Conjugar', bloques: [
+      { drill: 'conjugacion', h2: 'Drill de conjugación', nota: 'Escribe la forma correcta y pulsa Enter.',
         grupos: [['Regulares', 'regulares'], ['Difíciles', 'dificiles'], ['sein / haben', 'sein-haben']] },
       { html: '<div class="card"><h3 style="margin-top:0">Las 3 trampas que te van a caer</h3><ul>' +
         '<li><b>arbeiten</b> → <b class="hl">du arbeit<u>e</u>st</b>, <b class="hl">er arbeit<u>e</u>t</b>, <b class="hl">ihr arbeit<u>e</u>t</b>. Lleva una <b>-e-</b> extra porque la raíz acaba en <i>-t</i>.</li>' +
@@ -307,8 +341,8 @@ MODULOS['modul-01'] = {
         '<li><b>sprechen</b> cambia la vocal, pero <b>solo en du y er/sie</b>: <b class="hl">du sprichst</b>, <b class="hl">er spricht</b> — pero <b>wir sprechen, ihr sprecht</b>.</li>' +
         '</ul></div>' }
     ] },
-    { id: 'frag', nombre: 'Preguntar', bloques: [
-      { drill: 'constructor_frases', h2: 'Construye la pregunta', nota: 'Tu punto flojo nº2. Toca las palabras en el orden correcto.' },
+    { id: 'frag', g: 'gram', nombre: 'Preguntar', bloques: [
+      { drill: 'constructor_frases', h2: 'Construye la pregunta', nota: 'Toca las palabras en el orden correcto.' },
       { html: '<div class="card"><h3 style="margin-top:0">La regla de oro: el verbo manda</h3><table>' +
         '<tr><th>Tipo</th><th>1</th><th>2 = VERBO</th><th>resto</th></tr>' +
         '<tr><td class="pr">W-Frage</td><td>Woher</td><td><b class="hl">kommst</b></td><td>du?</td></tr>' +
@@ -328,7 +362,7 @@ MODULOS['modul-01'] = {
         fijas: ['Ja', 'Nein', 'Doch'], prefijoSub: 'Quieres decir: ', estilo: 'font-size:19px', espera: 2200, decirPregunta: true,
         tip: 'Pregunta negativa + quieres decir que SÍ → siempre <b>doch</b>.' }
     ] },
-    { id: 'dusie', nombre: 'du / Sie', bloques: [
+    { id: 'dusie', g: 'hab', nombre: 'du / Sie', bloques: [
       { drill: 'opciones', fuente: 'duSie', h2: '¿Formal o informal?', nota: 'Lee la situación y elige la pregunta correcta.',
         estilo: 'font-size:17px;font-weight:500;line-height:1.45', puntuar: true, espera: 1700, decirRespuesta: true,
         malTexto: '✗ Fíjate en quién es tu interlocutor',
@@ -343,7 +377,7 @@ MODULOS['modul-01'] = {
         '<tr><td>Hallo! / Tschüs!</td><td>Guten Tag! / Auf Wiedersehen!</td></tr></table>' +
         '<p class="note" style="margin:8px 0 0"><b>Sie</b> siempre con mayúscula y siempre con la forma de <i>plural</i> del verbo (igual que <i>sie</i> = ellos).</p></div>' }
     ] },
-    { id: 'zahl', nombre: 'Números', bloques: [
+    { id: 'zahl', g: 'pal', nombre: 'Números', bloques: [
       { drill: 'numeros', h2: 'Zahlen 0–100', nota: 'Escribe el número en alemán, todo junto y en minúscula.',
         modos: [{ nombre: '0–100', min: 0, max: 100 }], escuchar: { min: 0, max: 100 } },
       { html: '<div class="card"><h3 style="margin-top:0">Cómo se arma</h3><ul>' +
@@ -351,7 +385,7 @@ MODULOS['modul-01'] = {
         '<li>Irregulares que casi todos fallan: <b>16 sech<u>zehn</u></b> (sin la -s), <b>17 sieb<u>zehn</u></b> (sin la -en), <b>60 sechzig</b>, <b>70 siebzig</b>, <b>30 drei<u>ß</u>ig</b> (con ß, no -zig).</li>' +
         '<li>1 solo = <b>eins</b>, pero dentro de un número compuesto = <b>ein</b>: 21 = <b>einundzwanzig</b>.</li></ul></div>' }
     ] },
-    { id: 'abc', nombre: 'Alfabeto', bloques: [
+    { id: 'abc', g: 'pal', nombre: 'Alfabeto', bloques: [
       { drill: 'alfabeto_tabla', h2: 'Das Alphabet — cómo suena', nota: 'Pronunciación aproximada en español. Las que te pueden tumbar van marcadas.' },
       { html: '<div class="card"><h3 style="margin-top:0">Buchstabieren — deletrear</h3>' +
         '<p class="note">Te van a pedir deletrear tu nombre o apellido. Practica estos:</p><div class="mine">' +
@@ -361,7 +395,7 @@ MODULOS['modul-01'] = {
         '<p class="note" style="margin-bottom:6px">Letras dobles: puedes decir <b>doppel-R</b> para "RR". Y si no entiendes: <b>Wie bitte?</b> o <b>Noch einmal, bitte.</b></p></div>' },
       { drill: 'alfabeto_quiz', h3: 'Quiz rápido' }
     ] },
-    { id: 'speak', nombre: 'Speaking', bloques: [{ drill: 'speaking' }] },
-    { id: 'gram', nombre: 'Chuleta', bloques: [{ drill: 'chuleta' }] }
+    { id: 'speak', g: 'hab', nombre: 'Diálogos', bloques: [{ drill: 'speaking' }] },
+    { id: 'gram', g: 'gram', nombre: 'Tablas', bloques: [{ drill: 'chuleta' }] }
   ]
 };

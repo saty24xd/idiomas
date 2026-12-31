@@ -41,39 +41,11 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   const en = await p.evaluate(() => window.__dichos.slice(-1)[0]);
   console.log('inglés → dijo:', JSON.stringify(en), en.voz === 'Evan (Enhanced)' && en.lang === 'en-US' && en.rate === 1 ? 'OK' : 'MAL');
   const ok = (c, m) => console.log((c ? 'OK  ' : 'MAL ') + m);
-  ok(await p.$eval('#acento button.on', b => b.dataset.a) === 'us' && await p.$$eval('#acento button', b => b.map(x => x.dataset.a).join()) === 'us,au', 'selector de acento: US primero y activo por defecto');
+  ok(await p.$eval('#acento', e => e.children.length === 0), 'inglés: sin selector de acento');
   await p.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
   const optsUS = await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
   console.log('selector de voz EN:', optsUS);
-  ok(/Evan/.test(optsUS) && /Samantha/.test(optsUS) && !/Karen|Grandpa|Bad News/.test(optsUS), 'US: solo voces americanas, sin las de broma');
-  ok(/American/.test(await p.$eval('#progreso [data-r=voztit]', e => e.textContent)), 'título de la voz dice American');
-  // Listen (mazo extra Aussie) con US activo: suena americana
-  await p.goto(url + '#en-02-aussie/cards'); await p.reload(); await new Promise(r => setTimeout(r, 600));
-  await p.evaluate(() => document.querySelector('nav button[data-t=listen]').click());
-  await p.evaluate(() => document.querySelector('#listen .bigsay').click());
-  let d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'Listen con US: ' + JSON.stringify(d2));
-  // Cambiar a AU
-  await p.click('#acento button[data-a=au]');
-  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-AU' && d2.voz === 'Karen (Enhanced)', 'cambiar a AU dice la prueba con Karen: ' + JSON.stringify(d2));
-  await p.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
-  const optsAU = await p.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
-  ok(!/Grandpa|Bad News|Samantha|Evan/.test(optsAU) && /Karen/.test(optsAU), 'AU: solo voces australianas → ' + optsAU);
-  // AU ↔ US: cada palabra con su acento aunque el activo sea AU
-  await p.goto(url + '#en-03-us-au/match'); await p.reload(); await new Promise(r => setTimeout(r, 600));
-  ok(await p.$eval('#acento button.on', b => b.dataset.a) === 'au', 'el acento elegido se recuerda');
-  await p.evaluate(() => document.querySelector('#match .chip[data-k="0"]').click());
-  await p.evaluate(() => document.querySelector('#match [data-r=p] .say').click());
-  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'palabra 🇺🇸 suena americana con AU activo: ' + JSON.stringify(d2));
-  await p.evaluate(() => document.querySelector('#match .chip[data-k="1"]').click());
-  await p.evaluate(() => document.querySelector('#match [data-r=p] .say').click());
-  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-AU' && d2.voz === 'Karen (Enhanced)', 'palabra 🇦🇺 suena australiana: ' + JSON.stringify(d2));
-  await p.click('#acento button[data-a=us]');
-  d2 = await p.evaluate(() => window.__dichos.slice(-1)[0]);
-  ok(d2.lang === 'en-US' && d2.voz === 'Evan (Enhanced)', 'volver a US: ' + JSON.stringify(d2));
+  ok(/Evan/.test(optsUS) && /Samantha/.test(optsUS) && !/Grandpa|Bad News/.test(optsUS), 'inglés: Evan y Samantha, sin las de broma');
   // y el alemán sigue con su voz
   await p.goto(url + '#modul-01/voc'); await p.reload(); await new Promise(r => setTimeout(r, 600));
   await p.click('#voc .fc'); await p.click('#voc .fc .say');
@@ -85,18 +57,11 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   await p.select('#progreso [data-r=voz]', '__sistema__'); await new Promise(r => setTimeout(r, 100));
   const vis2 = await p.$eval('#progreso [data-r=gensis]', e => e.style.display !== 'none');
   const dlg = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
-  ok(vis2 && dlg[1].voz === undefined && dlg[0].voz === undefined, 'Ajustes = hombre: Tomás con la de Ajustes; Lena NO con Anna básica (robótica), sino la de Ajustes más aguda: ' + JSON.stringify(dlg));
+  ok(vis2 && dlg[0].voz === 'Anna' && dlg[1].voz === undefined && dlg.every(x => x.lang === 'de-DE'), 'Ajustes = hombre: Lena con Anna y Tomás con la de Ajustes: ' + JSON.stringify(dlg));
   await p.click('#progreso [data-r=gensis] [data-g=f]');
   const dlg2 = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
   ok(dlg2[0].voz === undefined && dlg2[1].voz === undefined, 'Ajustes = mujer: Lena con la de Ajustes; Tomás sin voz de hombre en la lista → misma voz más grave: ' + JSON.stringify(dlg2));
-  // Voz prestada (neerlandés) para la otra persona del diálogo
-  await p.click('#progreso [data-r=gensis] [data-pr="1"]'); await new Promise(r => setTimeout(r, 60));
-  const nl = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Hallo, ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
-  ok(nl[0].lang === 'de-DE' && nl[1].lang === 'nl-NL' && nl[1].voz === undefined, 'voz prestada: la otra persona (Tomás, porque Ajustes = mujer) con lang nl-NL: ' + JSON.stringify(nl));
-  ok(/Neerlandés/.test(await p.$eval('#progreso [data-r=prnota]', e => e.textContent)), 'explica cómo marcar la Siri neerlandesa');
-  await p.click('#progreso [data-r=gensis] [data-pr=""]'); await new Promise(r => setTimeout(r, 60));
-  const nl2 = await p.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'a', voz: 'f' }, { texto: 'b', voz: 'm' }]); return window.__dichos; });
-  ok(nl2.every(x => x.lang === 'de-DE'), 'sin voz prestada: todo de-DE');
+  await p.click('#progreso [data-r=gensis] [data-g=m]');
   await p.select('#progreso [data-r=voz]', '');
 
   // iPhone: las dos versiones de Evan se llaman igual; solo el voiceURI dice cuál es la buena
@@ -134,24 +99,34 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
     Object.defineProperty(window, 'speechSynthesis', { value: ss });
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
   });
-  await p4.goto(url + '#en-02-aussie/cards'); await p4.reload(); await new Promise(r => setTimeout(r, 400));
-  await p4.click('#acento button[data-a=au]'); await new Promise(r => setTimeout(r, 100));
+  await p4.goto(url + '#en-01-phrasal/cards'); await p4.reload(); await new Promise(r => setTimeout(r, 400));
+  await p4.click('#cards .fc .say');
   const r4 = await p4.evaluate(() => window.__dichos.slice(-1)[0]);
-  console.log((r4.voz === undefined && r4.lang === 'en-US' ? 'OK  ' : 'MAL ') + 'iPhone, acento AU: lee con la de Ajustes (lang en-US = su Siri US), no Karen: ' + JSON.stringify(r4));
+  ok(r4.voz === undefined && r4.lang === 'en-US', 'iPhone, inglés: lee con la de Ajustes: ' + JSON.stringify(r4));
   await p4.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
   const info4 = await p4.$eval('#progreso [data-r=vozinfo]', e => e.textContent);
   const gs4 = await p4.$eval('#progreso [data-r=gensis]', e => e.style.display !== 'none');
   console.log((/basic \(robotic\)/.test(info4) && gs4 ? 'OK  ' : 'MAL ') + 'Progress lo explica y pregunta hombre/mujer: ' + info4.slice(0, 80));
   const opts4 = await p4.$$eval('#progreso [data-r=voz] option', o => o.map(x => x.textContent).join(' | '));
   console.log((!/Karen/.test(opts4) ? 'OK  ' : 'MAL ') + 'iPhone: el selector no ofrece las básicas: ' + opts4);
-  const nota4 = await p4.$eval('#progreso [data-r=acnota]', e => e.textContent);
-  console.log((/only ONE good English voice/.test(nota4) ? 'OK  ' : 'MAL ') + 'explica que el AU suena con la voz de Ajustes US');
-  await p4.click('#progreso [data-r=gensis] [data-as=au]'); await new Promise(r => setTimeout(r, 60));
-  const r5 = await p4.evaluate(() => window.__dichos.slice(-1)[0]);
-  console.log((r5.voz === undefined && r5.lang === 'en-AU' ? 'OK  ' : 'MAL ') + 'si la de Ajustes es AU: lang en-AU: ' + JSON.stringify(r5));
+  await p4.goto(url + '#en-00-accent/shadow'); await p4.reload(); await new Promise(r => setTimeout(r, 400));
+  const sh = await p4.evaluate(() => { window.__dichos = []; document.querySelector('#shadow [data-r=play]').click(); return window.__dichos; });
+  ok(sh.length === 6 && sh.every(x => x.voz === undefined && x.lang === 'en-US' && !/[*_|]/.test(x.t)), 'shadowing: 6 frases seguidas con la misma voz y sin marcas: ' + sh[1].t);
   await p4.goto(url + '#de-00-hoy/oir'); await p4.reload(); await new Promise(r => setTimeout(r, 400));
   const dlg4 = await p4.evaluate(() => { window.__dichos = []; Voz.dialogo([{ texto: 'Ich bin Lena.', voz: 'f' }, { texto: 'Ich bin Tomás.', voz: 'm' }]); return window.__dichos; });
-  console.log((dlg4.every(x => x.voz === undefined) && (dlg4[0].pitch === 1.2 || dlg4[1].pitch === 0.8) ? 'OK  ' : 'MAL ') + 'diálogo en iPhone: nada de Anna básica; el otro papel = la de Ajustes con otro tono: ' + JSON.stringify(dlg4));
+  ok(dlg4[0].voz === 'Anna' && dlg4[1].voz === undefined && dlg4.every(x => x.lang === 'de-DE' && !x.pitch), 'iPhone: Lena = Anna (alemana); Tomás = Siri de hombre (Ajustes): ' + JSON.stringify(dlg4));
+  // Pedido del usuario: Anna SOLO para Lena. Todo lo demás (palabras, frases, mis líneas) = su Siri de Ajustes.
+  await p4.goto(url + '#modul-03/ver'); await p4.reload(); await new Promise(r => setTimeout(r, 400));
+  const v4 = await p4.evaluate(() => {
+    const dicho = f => { window.__dichos = []; f(); return window.__dichos.slice(); }, clic = s => () => document.querySelector(s).click();
+    const out = { palabra: dicho(clic('#ver .tile')) };
+    document.querySelector('#ver [data-v=gram]').click(); out.verbo = dicho(clic('#ver .caras [data-p="1"]'));
+    document.querySelector('#ver [data-v=sit]').click(); out.escena = dicho(clic('#ver [data-r=oir]'));
+    document.querySelector('nav [data-t=voc]').click(); document.querySelector('#voc .fc').click(); out.tarjeta = dicho(clic('#voc .fc .say'));
+    return { out, lineas: MODULOS['modul-03'].escenas[0].lineas.map(l => l[0]) };
+  });
+  ok(['palabra', 'verbo', 'tarjeta'].every(k => v4.out[k].length === 1 && v4.out[k][0].voz === undefined && v4.out[k][0].lang === 'de-DE'), 'iPhone: palabras, verbos y tarjetas con la Siri de Ajustes, no con Anna');
+  ok(v4.out.escena.length === v4.lineas.length && v4.out.escena.every((x, i) => x.voz === (v4.lineas[i] ? undefined : 'Anna')), 'iPhone, escena: ella = Anna; yo = Siri de Ajustes');
   // Grabaciones: una línea grabada suena como audio; las demás, en vivo. Y el modo grabar lee con la voz de Ajustes.
   const p5 = await b.newPage();
   p5.on('pageerror', e => errs.push(e.message));
@@ -175,7 +150,7 @@ const url = 'file:///' + process.argv[2].split('\\').join('/') + '/index.html';
   const gr5 = await p5.evaluate(() => new Promise(res => { window.__dichos = []; Voz.grabar(['Eins.', 'Zwei.'], { pausa: 30, alFin: () => res(window.__dichos) }); }));
   ok(gr5.length === 2 && gr5.every(x => x.voz === undefined && x.lang === 'de-DE'), 'modo grabar: lee con la voz de Ajustes, en orden: ' + JSON.stringify(gr5));
   await p5.evaluate(() => document.querySelector('nav button[data-t=progreso]').click());
-  ok(/Grabar \(29 frases\)/.test(await p5.$eval('#progreso [data-r=grabcard]', e => e.textContent)), 'tarjeta «🎙 Voces grabadas» con 29 frases');
+  ok(!(await p5.$('#progreso [data-r=grabcard]')), 'la tarjeta de grabar voces ya no sale');
 
   console.log('errores:', errs);
   await b.close();

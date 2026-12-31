@@ -1,6 +1,5 @@
 /* Inglés C2 · Phrasal verbs (los que de verdad se usan, con sus otros significados).
-   Desde 2026-12-22: inglés americano. Lo australiano/británico queda en «Aussie & British»
-   (para reconocerlo). Esquema: ver CLAUDE.md → «Inglés». ids: au.pv.* — nunca renumerar
+   Inglés americano. Esquema: ver CLAUDE.md → «Inglés». ids: au.pv.* — nunca renumerar
    (el prefijo «au» es histórico: no lo cambies, es la clave del progreso). */
 MODULOS['en-01-phrasal'] = {
   idioma: 'en',
@@ -8,6 +7,9 @@ MODULOS['en-01-phrasal'] = {
   nombreCorto: 'Phrasal verbs',
   titulo: 'Phrasal verbs',
   subtitulo: 'The ones Americans actually use, plus their other meanings.',
+
+  /* Quitados el 2026-12-30 (australianos/británicos): su progreso ya no cuenta. */
+  retirados: ['au.pv.rock-up', 'au.pv.chuck-out', 'au.pv.chuck-in', 'au.pv.front-up', 'au.pv.muck-around', 'au.pv.suss-out', 'au.pv.stuff-up', 'au.pv.mean.winding-up-tease'],
 
   vocabulario: {
     'Work & plans': [
@@ -17,7 +19,7 @@ MODULOS['en-01-phrasal'] = {
       { id: 'au.pv.bring-forward', t: 'move up / bring forward', def: 'move to an earlier date', ejemplo: "They've moved the deadline up a week.", nota: "Americans mostly say “move up”; “bring forward” is more British." },
       { id: 'au.pv.take-on', t: 'take on', def: 'accept (work, responsibility); hire; compete against', ejemplo: "I've taken on way too much this month." },
       { id: 'au.pv.knock-off', t: 'knock off / get off (work)', def: 'finish work for the day', ejemplo: 'What time do you get off on Fridays?', nota: "“Let's knock off early” is fine in the US too. Also: “knock-offs” = fake brand goods.", uso: 'casual' },
-      { id: 'au.pv.wind-up', t: 'wind up', def: 'end up somewhere (unplanned); close down; (UK/AU) tease', ejemplo: 'We wound up at a diner till midnight.', nota: "The “tease” meaning (“Are you winding me up?”) is British/Aussie. Americans: “Are you messing with me?”" },
+      { id: 'au.pv.wind-up', t: 'wind up', def: 'end up somewhere (unplanned); close down', ejemplo: 'We wound up at a diner till midnight.' },
       { id: 'au.pv.iron-out', t: 'iron out', def: 'resolve small problems or details', ejemplo: 'We still need to iron out a few kinks.' },
       { id: 'au.pv.follow-up', t: 'follow up (on)', def: 'check back on something; take the next step', ejemplo: "I'll follow up with an email tomorrow.", uso: 'work' },
       { id: 'au.pv.run-by', t: 'run (something) by someone', def: 'show someone an idea to get their opinion or OK', ejemplo: 'Let me run it by my manager first.', nota: "“Run it past me” works too." },
@@ -25,14 +27,14 @@ MODULOS['en-01-phrasal'] = {
       { id: 'au.pv.chip-in', t: 'chip in', def: 'contribute (money or help); add a comment to a conversation', ejemplo: 'Everyone chipped in twenty bucks for her gift.' },
       { id: 'au.pv.lay-off', t: 'lay off', def: "let workers go (job cuts); (informal) stop doing or using something", ejemplo: 'They laid off half the staff.', nota: "“Lay off the coffee, man.” = cut back. “Getting laid off” is the normal US way to say you lost your job through cuts." },
       { id: 'au.pv.step-down', t: 'step down', def: 'resign from a position', ejemplo: 'The CEO stepped down after the scandal.' },
-      { id: 'au.pv.fill-in', t: 'fill in (for) / fill out', def: 'replace someone temporarily; complete a form', ejemplo: 'Can you fill in for me on Saturday?', nota: "Forms: Americans “fill out a form”; “fill in” is British/Aussie." },
+      { id: 'au.pv.fill-in', t: 'fill in (for) / fill out', def: 'replace someone temporarily; complete a form', ejemplo: 'Can you fill in for me on Saturday?', nota: "Forms: Americans “fill out a form”; “fill in” is British." },
       { id: 'au.pv.pan-out', t: 'pan out', def: 'develop, turn out (a situation)', ejemplo: "Let's see how it pans out." },
       { id: 'au.pv.fall-through', t: 'fall through', def: 'fail to happen (a plan or deal)', ejemplo: 'The apartment fell through at the last minute.' },
       { id: 'au.pv.back-out', t: 'back out (of)', def: 'withdraw from a commitment', ejemplo: 'He backed out of the deal.' },
       { id: 'au.pv.tee-up', t: 'set up / tee up', def: 'arrange', ejemplo: "I'll set up a meeting with the landlord.", nota: "“Tee up” (from golf) is casual office talk.", uso: 'casual' }
     ],
     'People': [
-      { id: 'au.pv.get-on', t: 'get along (with)', def: 'have a good relationship', ejemplo: 'I get along really well with my roommates.', nota: "US default. British/Aussies say “get on with”." },
+      { id: 'au.pv.get-on', t: 'get along (with)', def: 'have a good relationship', ejemplo: 'I get along really well with my roommates.', nota: "The American default (the British say “get on with”)." },
       { id: 'au.pv.fall-out', t: 'fall out (with)', def: 'argue and stop being friendly', ejemplo: 'They fell out over money.', nota: "Americans also say “have a falling-out”." },
       { id: 'au.pv.make-up', t: 'make up', def: 'become friends again; invent; form', ejemplo: "They had a big fight, but they've made up now.", nota: "“Make up an excuse” = invent. “Women make up 60% of the staff” = form." },
       { id: 'au.pv.let-down', t: 'let (someone) down', def: 'disappoint', ejemplo: "I won't let you down." },
@@ -56,7 +58,6 @@ MODULOS['en-01-phrasal'] = {
       { id: 'au.pv.work-out', t: 'work out', def: 'understand, solve; exercise; end well', ejemplo: "I can't work out how this thing works.", nota: "“It all worked out” = it ended well. Americans often prefer “figure out” for the first meaning." },
       { id: 'au.pv.mull-over', t: 'mull over', def: 'think about carefully over time', ejemplo: 'Let me mull it over.' },
       { id: 'au.pv.weigh-up', t: 'weigh (up)', def: 'consider the pros and cons', ejemplo: "I'm weighing whether to take the job in Denver.", nota: "Americans usually drop the “up”: “weigh your options”." },
-      { id: 'au.pv.suss-out', t: 'suss out', def: 'figure out, investigate', ejemplo: "I'll suss out the area before we sign the lease.", nota: "British/Aussie. Americans: “check out” or “scope out”.", uso: 'regional' },
       { id: 'au.pv.pick-up-on', t: 'pick up on', def: 'notice something subtle', ejemplo: 'She picked up on my accent right away.' },
       { id: 'au.pv.gloss-over', t: 'gloss over', def: 'treat something too quickly to avoid the problem', ejemplo: 'The report glosses over the real issue.' },
       { id: 'au.pv.play-down', t: 'play down', def: 'make something seem less important', ejemplo: 'He played down the injury.' },
@@ -65,7 +66,6 @@ MODULOS['en-01-phrasal'] = {
       { id: 'au.pv.rule-out', t: 'rule out', def: 'exclude a possibility', ejemplo: "We can't rule out a rate hike." }
     ],
     'Trouble': [
-      { id: 'au.pv.stuff-up', t: 'stuff up', def: 'make a mistake, mess up', ejemplo: 'Sorry, I stuffed up the booking.', nota: "Aussie/British. The American is “mess up” or “screw up” (see American everyday).", uso: 'regional' },
       { id: 'au.pv.get-away-with', t: 'get away with', def: 'not be punished for something', ejemplo: "You won't get away with this." },
       { id: 'au.pv.own-up', t: 'own up (to)', def: 'admit (a mistake)', ejemplo: 'Nobody owned up to breaking it.' },
       { id: 'au.pv.back-down', t: 'back down', def: 'stop insisting, give in', ejemplo: 'The city backed down after the protests.' },
@@ -78,31 +78,23 @@ MODULOS['en-01-phrasal'] = {
       { id: 'au.pv.pull-through', t: 'pull through', def: 'recover from serious illness or difficulty', ejemplo: "The doctors think he'll pull through." }
     ],
     'American everyday': [
-      { id: 'au.pv.head-off', t: 'head out', def: 'leave', ejemplo: "I'm gonna head out, early start tomorrow.", nota: "The standard way to leave a party in the US: “I'm gonna head out.” (Aussies: “I might head off.”)", uso: 'everyday' },
+      { id: 'au.pv.head-off', t: 'head out', def: 'leave', ejemplo: "I'm gonna head out, early start tomorrow.", nota: "The standard way to leave a party in the US: “I'm gonna head out.”", uso: 'everyday' },
       { id: 'au.pv.show-up', t: 'show up', def: 'arrive (often late or unexpectedly); appear', ejemplo: 'He showed up an hour late with a 12-pack.', nota: "“A no-show” = someone who never comes.", uso: 'everyday' },
       { id: 'au.pv.hang-out', t: 'hang out', def: 'spend relaxed time with someone', ejemplo: 'We just hung out at my place and watched the game.', nota: "THE American way to say you spend time with friends: “Wanna hang out this weekend?”", uso: 'everyday' },
-      { id: 'au.pv.figure-out', t: 'figure out', def: 'understand, solve', ejemplo: "I can't figure out how this remote works.", nota: "US default where British/Aussies say “work out” or “suss out”.", uso: 'everyday' },
+      { id: 'au.pv.figure-out', t: 'figure out', def: 'understand, solve', ejemplo: "I can't figure out how this remote works.", nota: "The American default.", uso: 'everyday' },
       { id: 'au.pv.mess-up', t: 'mess up / screw up', def: 'make a mistake; ruin', ejemplo: 'Sorry, I messed up the reservation.', nota: "“Screw up” is stronger and more casual. “A screw-up” = a mistake (or a person who keeps making them).", uso: 'casual' },
       { id: 'au.pv.blow-off', t: 'blow off', def: 'skip or ignore (a person, a class, a plan)', ejemplo: 'He blew off the meeting to watch the game.', uso: 'casual' },
       { id: 'au.pv.swing-by', t: 'swing by', def: 'visit briefly on the way somewhere', ejemplo: "I'll swing by your place after work.", uso: 'casual' },
       { id: 'au.pv.freak-out', t: 'freak out', def: 'panic, get very upset (or very excited)', ejemplo: "Don't freak out, but I dented your car.", uso: 'casual' },
       { id: 'au.pv.wrap-up', t: 'wrap up', def: 'finish (a meeting, a project)', ejemplo: "Let's wrap this up by five.", uso: 'work' }
     ],
-    'Aussie & British (just recognize)': [
-      { id: 'au.pv.rock-up', t: 'rock up', def: 'arrive casually (often late or unannounced)', ejemplo: 'He rocked up an hour late with a slab.', nota: "Aussie. American: “show up”. “A slab” = a case of 24 beers.", uso: 'regional' },
-      { id: 'au.pv.chuck-out', t: 'chuck out', def: 'throw away; kick out', ejemplo: 'Just chuck those old cables out.', nota: "Aussie/British. American: “toss” or “throw out”.", uso: 'regional' },
-      { id: 'au.pv.chuck-in', t: 'chuck in', def: 'quit (a job); contribute (money)', ejemplo: 'She chucked in her job and moved to Byron.', nota: "American: “quit”, “walk away from”.", uso: 'regional' },
-      { id: 'au.pv.front-up', t: 'front up', def: 'turn up to face something', ejemplo: 'He had to front up to the boss and explain.', nota: "Aussie. American: “face up to”, “come clean”.", uso: 'regional' },
-      { id: 'au.pv.muck-around', t: 'muck around', def: 'waste time, fool around', ejemplo: 'Stop mucking around and get in the car.', nota: "Aussie/British. American: “mess around”, “goof off”.", uso: 'regional' },
-      { id: 'au.pv.piss-off', t: 'piss off', def: 'go away (rude); annoy', ejemplo: 'That really pisses me off.', nota: "“Pissed off” = annoyed, everywhere. But plain “pissed” = angry in the US, drunk in AU/UK!", uso: 'crude' }
-    ]
   },
 
   /* Hueco: escribir la partícula. */
   huecos: [
     { id: 'au.pv.gap.wedding', frase: "We've had to put the wedding ___ until next year.", resp: 'off', pista: '= postpone' },
     { id: 'au.pv.gap.fill-in', frase: "Can you fill ___ for me on Saturday? I've got a wedding.", resp: 'in', pista: '= replace me temporarily' },
-    { id: 'au.pv.gap.get-on', frase: 'I get ___ really well with my new boss.', resp: ['along', 'on'], pista: '= have a good relationship', tip: '“Get along” is the American default; British/Aussies say “get on”.' },
+    { id: 'au.pv.gap.get-on', frase: 'I get ___ really well with my new boss.', resp: ['along', 'on'], pista: '= have a good relationship', tip: '“Get along” is the American default.' },
     { id: 'au.pv.gap.made-up', frase: "They had a huge fight, but they've made ___ now.", resp: 'up', pista: '= became friends again' },
     { id: 'au.pv.gap.stuffed', frase: 'Sorry I was late, I messed ___ the bus times.', resp: 'up', pista: '= got it wrong' },
     { id: 'au.pv.gap.knock-off', frase: 'What time do you get ___ work on Fridays?', resp: 'off', pista: '= finish work' },
@@ -118,7 +110,7 @@ MODULOS['en-01-phrasal'] = {
     { id: 'au.pv.gap.coming-down', frase: "I think I'm coming down ___ the flu.", resp: 'with', pista: '= catching' },
     { id: 'au.pv.gap.chucked-in', frase: 'He walked away ___ a great job to go traveling.', resp: 'from', pista: '= quit' },
     { id: 'au.pv.gap.push', frase: 'Can we push the meeting ___ to Thursday?', resp: 'back', pista: '= move it later' },
-    { id: 'au.pv.gap.forward', frase: "They've moved the launch ___ a week, so we're slammed.", resp: 'up', pista: '= moved it earlier', tip: '“Slammed” = extremely busy (US). British/Aussies: “bring forward”, “under the pump”.' },
+    { id: 'au.pv.gap.forward', frase: "They've moved the launch ___ a week, so we're slammed.", resp: 'up', pista: '= moved it earlier', tip: '“Slammed” = extremely busy (US).' },
     { id: 'au.pv.gap.iron', frase: 'We still need to iron ___ a few details.', resp: 'out', pista: '= resolve' },
     { id: 'au.pv.gap.talks-down', frase: "He's always talking ___ to the new hires.", resp: 'down', pista: '= speaking condescendingly' },
     { id: 'au.pv.gap.put-up', frase: "I can't put ___ with the noise anymore.", resp: 'up', pista: '= tolerate' },
@@ -154,7 +146,6 @@ MODULOS['en-01-phrasal'] = {
   significados: [
     { id: 'au.pv.mean.put-off-smell', pregunta: 'The smell of the place really <b>put me off</b>.', correcta: "made me not want it", distractores: ['made me postpone it', 'made me late'] },
     { id: 'au.pv.mean.put-off-decision', pregunta: "Let's <b>put off</b> the decision till Monday.", correcta: 'postpone', distractores: ['discourage', 'cancel for good'] },
-    { id: 'au.pv.mean.winding-up-tease', pregunta: '(British/Aussie) Are you <b>winding me up</b>?', correcta: 'Are you joking / teasing me?', distractores: ['Are you ending our conversation?', 'Are you getting me excited?'], tip: 'American version: “Are you messing with me?” / “Are you kidding me?”' },
     { id: 'au.pv.mean.wound-up-ended', pregunta: 'We <b>wound up</b> sleeping at the airport.', correcta: 'ended up (it wasn’t the plan)', distractores: ['refused to', 'really enjoyed'] },
     { id: 'au.pv.mean.winding-up-company', pregunta: "They're <b>winding down</b> the company.", correcta: 'closing it gradually', distractores: ['expanding it', 'making fun of it'], tip: 'US business English: “wind down” a company or project. (“Wind up a company” is British.)' },
     { id: 'au.pv.mean.took-in-deceive', pregunta: 'She <b>took me in</b> completely with that story.', correcta: 'deceived me', distractores: ['gave me somewhere to live', 'helped me understand'] },
@@ -164,7 +155,7 @@ MODULOS['en-01-phrasal'] = {
     { id: 'au.pv.mean.takes-off-imitate', pregunta: 'He <b>takes off</b> the boss perfectly.', correcta: 'imitates (to make people laugh)', distractores: ['criticizes', 'replaces'], tip: 'Americans more often say “does an impression of” or “does a great impersonation of”.' },
     { id: 'au.pv.mean.brought-up-mention', pregunta: 'She <b>brought up</b> the issue in the meeting.', correcta: 'mentioned', distractores: ['solved', 'raised her voice about'] },
     { id: 'au.pv.mean.brought-up-vomit', pregunta: 'The baby <b>spit up</b> his milk.', correcta: 'vomited (a little)', distractores: ['finished', 'asked for more'], tip: 'US: babies “spit up”. “Bring up” (= vomit) is more British.' },
-    { id: 'au.pv.mean.gone-off-milk', pregunta: "The milk's <b>gone bad</b>.", correcta: 'spoiled', distractores: ['run out', 'been switched off'], tip: 'US: “gone bad” / “spoiled”. British/Aussies: “gone off”.' },
+    { id: 'au.pv.mean.gone-off-milk', pregunta: "The milk's <b>gone bad</b>.", correcta: 'spoiled', distractores: ['run out', 'been switched off'], tip: 'US: “gone bad” / “spoiled”.' },
     { id: 'au.pv.mean.went-off-alarm', pregunta: 'The alarm <b>went off</b> at five.', correcta: 'rang', distractores: ['stopped working', 'was turned off'] },
     { id: 'au.pv.mean.gone-off-sushi', pregunta: "I've <b>gone off</b> sushi lately.", correcta: 'stopped liking it', distractores: ['got food poisoning from it', 'gone out for it'], tip: 'More British; Americans say “I’m kind of over sushi.”' },
     { id: 'au.pv.mean.made-out-claim', pregunta: "He <b>made out</b> he'd never heard of us.", correcta: 'claimed / pretended', distractores: ['discovered', 'complained'], tip: 'Americans say “made it seem like”. To them “made out” first means kissing!' },
@@ -208,15 +199,14 @@ MODULOS['en-01-phrasal'] = {
 
   chuleta: [
     { titulo: 'Where the object goes', html: '<ul><li>Separable verbs: <b>put the meeting off</b> = <b>put off the meeting</b>.</li><li>With a pronoun it <b>must</b> go in the middle: <b>put it off</b>, never “put off it”.</li><li>Three-part verbs never split: <b>put up with it</b>, <b>come up with an idea</b>, <b>get away with it</b>.</li></ul>' },
-    { titulo: 'Register', html: '<p class="note">In speech, the phrasal verb is the default. The Latin-based verb (postpone, tolerate, investigate) sounds stiff in conversation but is fine in writing.</p><table><tr><th>Speech</th><th>Writing</th></tr><tr><td>put off</td><td>postpone</td></tr><tr><td>put up with</td><td>tolerate</td></tr><tr><td>look into</td><td>investigate</td></tr><tr><td>find out</td><td>discover</td></tr><tr><td>call off</td><td>cancel</td></tr></table>' },
-    { titulo: 'US vs UK / AU', html: '<p class="note">Use the left column. Recognize the right one.</p><table><tr><th>🇺🇸 say</th><th>🇬🇧 / 🇦🇺 hear</th></tr><tr><td>get along with</td><td>get on with</td></tr><tr><td>fill out a form</td><td>fill in a form</td></tr><tr><td>get off work</td><td>knock off</td></tr><tr><td>show up</td><td>rock up</td></tr><tr><td>mess around</td><td>muck around</td></tr><tr><td>mess up / screw up</td><td>stuff up</td></tr><tr><td>figure out / check out</td><td>work out / suss out</td></tr><tr><td>head out</td><td>head off</td></tr><tr><td>move up (a date)</td><td>bring forward</td></tr></table>' }
+    { titulo: 'Register', html: '<p class="note">In speech, the phrasal verb is the default. The Latin-based verb (postpone, tolerate, investigate) sounds stiff in conversation but is fine in writing.</p><table><tr><th>Speech</th><th>Writing</th></tr><tr><td>put off</td><td>postpone</td></tr><tr><td>put up with</td><td>tolerate</td></tr><tr><td>look into</td><td>investigate</td></tr><tr><td>find out</td><td>discover</td></tr><tr><td>call off</td><td>cancel</td></tr></table>' }
   ],
 
   pestanas: [
     { id: 'cards', nombre: 'Cards', bloques: [{ drill: 'flashcards' }] },
     { id: 'gaps', nombre: 'Particles', bloques: [{ drill: 'hueco', fuente: 'huecos', h2: 'Missing particle', nota: 'Type the particle. The hint gives you the meaning.', placeholder: 'up / off / out…' }] },
     { id: 'meaning', nombre: 'Meaning', bloques: [{ drill: 'opciones', fuente: 'significados', h2: 'Which meaning?', nota: 'Same verb, different meaning. Context decides.', puntuar: true, decirPregunta: true, prefijoSub: '' }] },
-    { id: 'casual', nombre: 'Say it casually', bloques: [{ drill: 'producir', fuente: 'casual', h2: 'Formal → casual', nota: 'Say it the way you would to a friend or a coworker, with a phrasal verb.' }] },
+    { id: 'casual', nombre: 'Say it casually', bloques: [{ drill: 'producir', fuente: 'casual', h2: 'Formal → casual', nota: 'Say it the way you would to a friend or a coworker, with a phrasal verb.', grabar: true }] },
     { id: 'tips', nombre: 'Cheat sheet', bloques: [{ drill: 'chuleta' }] }
   ]
 };

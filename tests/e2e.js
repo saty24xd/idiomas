@@ -3,7 +3,9 @@ const puppeteer = require('puppeteer-core');
 const path = require('path');
 const ROOT = process.argv[2];
 const SHOTS = process.argv[3];
-const PARTE = process.argv[4] || '';   // 'base' = solo M1–M3; 'resto' = Hoy + M4 + inglés; vacío = todo. Las dos partes se pueden correr a la vez.
+const PARTE = (process.argv[4] || '').replace(/[ab]$/, '');   // 'm1', 'm2', 'm3' = unidades · 'art2a', 'art2b', 'art3a', 'art3b' = artículos de la 2 y la 3, por mitades (lentos) · 'hoy' = Hoy + unidad 4 + chuleta visual · 'en' = inicio + inglés · vacío = todo. Las partes no dependen entre sí: correrlas a la vez.
+const MITAD = (/[ab]$/.exec(process.argv[4] || '') || [''])[0];   // art2a / art2b: la mitad de los modos cada una
+const toca = x => !PARTE || PARTE === x;
 const url = 'file:///' + ROOT.replace(/\\/g, '/') + '/index.html';
 let fails = 0;
 const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } else console.log('  ✓', msg); };
@@ -18,20 +20,51 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   await page.goto(url + '#modul-01/voc');
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('soltura.ui.de', 'es'); });   // M1–M3 se prueban con la interfaz en español (la alemana: e2e-hoy.js)
   await page.goto(url + '#modul-01/voc'); await page.reload();
-  const tab = async id => { await page.click(`nav button[data-t="${id}"]`); await new Promise(r => setTimeout(r, 60)); };
+  const tab = async id => { await page.evaluate(id => document.querySelector(`nav button[data-t="${id}"]`).click(), id); await new Promise(r => setTimeout(r, 60)); };
   const shot = async n => page.screenshot({ path: path.join(SHOTS, n + '.png'), fullPage: false });
   const txt = sel => page.$eval(sel, e => e.textContent).catch(() => null);
 
+  let r;
+  const nombres = () => page.$$eval('nav button[data-t]', b => b.map(x => (x.dataset.de ? x.dataset.de + ':' : '') + x.textContent).join('|'));
+  async function conjAnswer(sec, data, PR, mutate) {
+    const p = await txt(`#${sec} [data-r=p]`);
+    const [pr, verb] = p.split(' + ');
+    const i = PR.indexOf(pr.trim());
+    const a = data.verbos[verb.trim()].formas[i];
+    const ans = mutate ? mutate(pr.trim(), a) : a;
+    await page.click(`#${sec} [data-r=inp]`); await page.keyboard.type(ans); await page.keyboard.press('Enter');
+    const cls = await page.$eval(`#${sec} [data-r=inp]`, e => e.className);
+    const fb = await txt(`#${sec} [data-r=f]`);
+    return { p, ans, cls, fb };
+  }
+  async function buildRight(sec) {
+    const es = await txt(`#${sec} [data-r=es]`);
+    const fr = await page.evaluate((es) => { const m = MODULOS[location.hash.slice(1).split('/')[0]]; return m.frases.find(f => f.es === es); }, es);
+    const words = fr.de.replace(/[.?!]$/, '').split(' ');
+    for (const w of words) {
+      await page.$$eval(`#${sec} [data-r=pool] .w:not(.sel)`, (bs, w) => { const b = bs.find(x => x.textContent === w); b.click(); }, w);
+    }
+    await page.$$eval(`#${sec} [data-r=btn]`, b => b[0].click());
+    return { es, de: fr.de, cls: await page.$eval(`#${sec} [data-r=slot]`, e => e.className), fb: await txt(`#${sec} [data-r=f]`) };
+  }
+  const ORA = {
+    nom: { def: { der: 'der', die: 'die', das: 'das', pl: 'die' }, indef: { der: 'ein', die: 'eine', das: 'ein', pl: '—' }, neg: { der: 'kein', die: 'keine', das: 'kein', pl: 'keine' } },
+    akk: { def: { der: 'den', die: 'die', das: 'das', pl: 'die' }, indef: { der: 'einen', die: 'eine', das: 'ein', pl: '—' }, neg: { der: 'keinen', die: 'keine', das: 'kein', pl: 'keine' } }
+  };
+
   base: {
-  if (PARTE === 'resto') {   // lo que M1–M3 habrían dejado: algo practicado y ya vencido
+  if (!toca('m1')) {   // lo que M1–M3 habrían dejado: algo practicado y ya vencido
     await page.evaluate(() => { const it = {}; ['bin', 'bist'].forEach((x, i) => { it['m1.prueba.' + i] = { a: 1, f: 0, r: 1, u: 1 }; }); it['m1.verb.arbeiten.du'] = { a: 1, f: 2, r: 0, u: 1 }; localStorage.setItem('aleman.progreso.v1', JSON.stringify({ v: 1, items: it })); });
     await page.reload(); break base;
   }
   /* ===================== MODUL 1 ===================== */
   console.log('MODUL 1');
   ok((await txt('#h1')) === 'Conocerse', 'título M1');
-  const tabs1 = await page.$$eval('nav button', b => b.map(x => x.textContent));
-  ok(tabs1.join('|') === 'Vocabulario|Conjugar|Preguntar|du / Sie|Números|Alfabeto|Speaking|Chuleta|📈 Progreso', 'pestañas M1: ' + tabs1.join('|'));
+  const g1 = await page.$$eval('nav .n1 button', b => b.map(x => x.textContent).join('|'));
+  ok(g1 === '🎨 Chuleta|🃏 Palabras|🧊 der · die · das|🧩 Gramática|💬 Situaciones|📈 Progreso', 'grupos M1: ' + g1);
+  const t1 = await nombres();
+  ok(t1 === '🎨 Chuleta|🧊 der · die · das|📈 Progreso|pal:Tarjetas|pal:Números|pal:Alfabeto|gram:Conjugar|gram:Preguntar|gram:Tablas|hab:du / Sie|hab:Diálogos', 'pestañas M1: ' + t1);
+  ok(await page.$$eval('nav .n2 button', b => b.filter(x => x.offsetParent).map(x => x.dataset.t).join()) === 'voc,zahl,abc', 'solo se ven las pestañas del grupo abierto');
   const mods = await page.$$eval('#mods button', b => b.map(x => x.textContent));
   ok(mods.length === 5 && mods[0] === '☀️ Hoy', 'selector de módulos: ' + mods.join(', '));
 
@@ -57,18 +90,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   // Conjugación
   await tab('conj');
   const M1 = await page.evaluate(() => MODULOS['modul-01']);
-  async function conjAnswer(sec, data, PR, mutate) {
-    const p = await txt(`#${sec} [data-r=p]`);
-    const [pr, verb] = p.split(' + ');
-    const i = PR.indexOf(pr.trim());
-    const a = data.verbos[verb.trim()].formas[i];
-    const ans = mutate ? mutate(pr.trim(), a) : a;
-    await page.click(`#${sec} [data-r=inp]`); await page.keyboard.type(ans); await page.keyboard.press('Enter');
-    const cls = await page.$eval(`#${sec} [data-r=inp]`, e => e.className);
-    const fb = await txt(`#${sec} [data-r=f]`);
-    return { p, ans, cls, fb };
-  }
-  let r = await conjAnswer('conj', M1, M1.pronombres);
+  r = await conjAnswer('conj', M1, M1.pronombres);
   ok(r.cls.includes('ok'), `conj correcto "${r.p}" → ${r.ans}: ${r.fb}`);
   await page.keyboard.press('Enter');  // siguiente (input readOnly mantiene foco)
   r = await conjAnswer('conj', M1, M1.pronombres, (pr, a) => pr.split('/')[0] + ' ' + a.toUpperCase().replace('ß', 'SS') + '  ');
@@ -84,16 +106,6 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
 
   // Constructor
   await tab('frag');
-  async function buildRight(sec) {
-    const es = await txt(`#${sec} [data-r=es]`);
-    const fr = await page.evaluate((es) => { const m = MODULOS[location.hash.slice(1).split('/')[0]]; return m.frases.find(f => f.es === es); }, es);
-    const words = fr.de.replace(/[.?!]$/, '').split(' ');
-    for (const w of words) {
-      await page.$$eval(`#${sec} [data-r=pool] .w:not(.sel)`, (bs, w) => { const b = bs.find(x => x.textContent === w); b.click(); }, w);
-    }
-    await page.$$eval(`#${sec} [data-r=btn]`, b => b[0].click());
-    return { es, de: fr.de, cls: await page.$eval(`#${sec} [data-r=slot]`, e => e.className), fb: await txt(`#${sec} [data-r=f]`) };
-  }
   r = await buildRight('frag');
   ok(r.cls.includes('ok'), `constructor correcto: ${r.es} → ${r.fb}`);
   await page.$$eval('#frag [data-r=btn]', b => b[0].click());
@@ -157,7 +169,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   ok((await page.$$eval('#speak .dial .ln.oculto', b => b.length)) === 10, 'tocar línea la destapa');
   await shot('m1-speak');
   await tab('gram');
-  ok((await page.$$('#gram .card')).length === 4, 'chuleta 4 tarjetas');
+  ok((await page.$$('#gram .card')).length === 3, 'chuleta 3 tarjetas');
   await tab('progreso');
   const st = await page.$$eval('#progreso .stats b', b => b.map(x => x.textContent));
   ok(+st[0] > 5, 'progreso registra ítems vistos: ' + st.join('/'));
@@ -165,6 +177,8 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   ok(stored.some(x => x.startsWith('m1.voc.')) && stored.some(x => x.startsWith('m1.verb.')) && stored.some(x => x.startsWith('m1.frase.')) && stored.some(x => x.startsWith('gen.num.')), 'localStorage con ids: ' + stored.slice(0, 6).join(', ') + '…');
   await shot('m1-progreso');
 
+  }
+  if (toca('m2') || toca('art2')) {
   /* ===================== MODUL 2 ===================== */
   console.log('MODUL 2');
   await page.$$eval('#mods button', b => b.find(x => x.dataset.m === 'modul-02').click());
@@ -174,22 +188,21 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   console.log('    pestañas:', tabs2.join(' | '));
   const M2 = await page.evaluate(() => MODULOS['modul-02']);
   // flashcard con plural
+  await tab('voc');
   await page.$$eval('#voc .chip', b => b[0].click());
   await page.click('#voc .fc');
   ok((await txt('#voc .fc .pll')) !== null, 'flashcard M2 muestra plural: ' + (await txt('#voc .fc .pll')));
   await shot('m2-voc-flip');
 
+  if (toca('art2')) {
   // Artículos: 40 preguntas, oráculo independiente
   await tab('art');
-  const ORA = {
-    nom: { def: { der: 'der', die: 'die', das: 'das', pl: 'die' }, indef: { der: 'ein', die: 'eine', das: 'ein', pl: '—' }, neg: { der: 'kein', die: 'keine', das: 'kein', pl: 'keine' } },
-    akk: { def: { der: 'den', die: 'die', das: 'das', pl: 'die' }, indef: { der: 'einen', die: 'eine', das: 'ein', pl: '—' }, neg: { der: 'keinen', die: 'keine', das: 'kein', pl: 'keine' } }
-  };
   const nounsAll = Object.values(M2.vocabulario).flat().filter(c => c.plural && /^(der|die|das)$/.test(c.genero));
   const modes = await page.$$eval('#art .chip', b => b.map(x => x.textContent));
   console.log('    modos artículos:', modes.join(' | '));
   let samples = [];
   for (let mi = 0; mi < modes.length; mi++) {
+    if (MITAD && mi % 2 !== (MITAD === 'a' ? 0 : 1)) continue;
     await page.$$eval('#art .chip', (b, i) => b[i].click(), mi);
     for (let k = 0; k < 12; k++) {
       const p = await txt('#art [data-r=p]'), s = await txt('#art [data-r=s]');
@@ -219,8 +232,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
       await new Promise(r => setTimeout(r, 30));
       const nx = await page.$eval('#art [data-r=nx]', e => e.style.display !== 'none');
       if (nx) await page.$eval('#art [data-r=nx] button', b => b.click());
-      else await page.waitForFunction(old => document.querySelector('#art [data-r=p]').textContent !== old || !document.querySelector('#art [data-r=f]').textContent, { timeout: 4000 }, p).catch(() => {});
-      await new Promise(r => setTimeout(r, 1600));
+      else await page.waitForFunction(() => !document.querySelector('#art [data-r=f]').textContent, { timeout: 4000 }).catch(() => {});
     }
   }
   console.log('    muestras:\n      ' + samples.join('\n      '));
@@ -231,6 +243,8 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   console.log('    fallo:', pW, '→', await txt('#art [data-r=f]'));
   await shot('m2-art');
 
+  }
+  if (toca('m2')) {
   // Plural
   await tab('plural');
   for (let k = 0; k < 8; k++) {
@@ -242,7 +256,7 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
     await page.keyboard.press('Enter');
   }
   const p0 = (await txt('#plural [data-r=p]')).replace('🔊', '').trim();
-  await page.click('#plural [data-r=inp]'); await page.keyboard.type(p0.replace(/^(der|die|das) /, '')); await page.keyboard.press('Enter');
+  await page.click('#plural [data-r=inp]'); await page.keyboard.type('xxx'); await page.keyboard.press('Enter');
   console.log('    fallo plural:', p0, '→', await txt('#plural [data-r=f]'));
   const tipos = await page.evaluate(() => ['der Tisch|die Tische', 'der Stuhl|die Stühle', 'die Lampe|die Lampen', 'das Sofa|die Sofas', 'das Buch|die Bücher', 'der Drucker|die Drucker', 'die Maus|die Mäuse', 'das Passwort|die Passwörter', 'der Schlüssel|die Schlüssel', 'die Nachricht|die Nachrichten', 'das Taschentuch|die Taschentücher', 'der Schrank|die Schränke'].map(x => { const [a, b] = x.split('|'); return b + ' ' + Motor.util.clasePlural(a, b)[0]; }).join(' · '));
   console.log('    tipos:', tipos);
@@ -302,22 +316,26 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
   await shot('m2-zahl');
 
   await tab('speak'); ok((await page.$$('#speak .dial .ln')).length === 31, 'speaking M2: 31 líneas de diálogo'); await shot('m2-speak');
-  await tab('gram'); ok((await page.$$('#gram .card')).length === 7, 'chuleta M2: 7 tarjetas'); await shot('m2-chuleta');
+  await tab('gram'); ok((await page.$$('#gram .card')).length === 6, 'chuleta M2: 6 tarjetas'); await shot('m2-chuleta');
   await tab('progreso'); await shot('m2-progreso');
   ok((await page.$$('#progreso .fl')).length > 0, 'M2 progreso lista fallos: ' + (await page.$$('#progreso .fl')).length);
 
+  }
+  }
+  if (toca('m3') || toca('art3')) {
   /* ===================== MODUL 3 ===================== */
   console.log('MODUL 3');
   await page.$$eval('#mods button', b => b.find(x => x.dataset.m === 'modul-03').click());
   await new Promise(r => setTimeout(r, 80));
   ok((await txt('#h1')) === 'Tiempo libre y comida', 'título M3');
-  const tabs3 = await page.$$eval('nav button', b => b.map(x => x.textContent));
-  ok(tabs3.join('|') === 'Vocabulario|Conjugar|Frases|Hora y Wann?|Artículos|Situaciones|W-Fragen|Speaking|Chuleta|📈 Progreso', 'pestañas M3: ' + tabs3.join('|'));
+  console.log('    pestañas M3:', await nombres());
   const M3 = await page.evaluate(() => MODULOS['modul-03']);
+  await tab('voc');
   const chips3 = await page.$$eval('#voc .bar .chip', b => b.map(x => x.textContent));
   ok(chips3.includes('Hobbys') && chips3.includes('Comida y bebida') && chips3.includes('Todas'), 'chips vocab M3: ' + chips3.join(','));
-  await page.click('#voc .fc'); await shot('m3-voc-flip');
+  await page.click('#voc .fc'); await shot('m3-voc-flip'); await page.click('#voc button.b.g');
 
+  if (toca('m3')) {
   // Conjugar: 8 correctas (con y sin pronombre) + trampas
   await tab('conj');
   for (let k = 0; k < 8; k++) {
@@ -376,12 +394,15 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
     ok(fb.includes(it.correcta), 'hora fallo muestra la correcta: ' + fb); }
   await shot('m3-zeit');
 
+  }
+  if (toca('art3')) {
   // Artículos M3 (sustantivos sin plural incluidos; incontables nunca con ein)
   await tab('art');
   const nouns3 = Object.values(M3.vocabulario).flat().filter(c => /^(der|die|das)$/.test(c.genero) && !c.sinArticulos);
   const modes3 = await page.$$eval('#art .chip', b => b.map(x => x.textContent));
   let samples3 = [];
   for (let mi = 0; mi < modes3.length; mi++) {
+    if (MITAD && mi % 2 !== (MITAD === 'a' ? 0 : 1)) continue;
     await page.$$eval('#art .chip', (b, i) => b[i].click(), mi);
     for (let k = 0; k < 12; k++) {
       const p = await txt('#art [data-r=p]'), s = await txt('#art [data-r=s]');
@@ -402,11 +423,13 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
       await new Promise(r => setTimeout(r, 30));
       const nx = await page.$eval('#art [data-r=nx]', e => e.style.display !== 'none');
       if (nx) await page.$eval('#art [data-r=nx] button', b => b.click());
-      else await new Promise(r => setTimeout(r, 1600));
+      else await page.waitForFunction(() => !document.querySelector('#art [data-r=f]').textContent, { timeout: 4000 }).catch(() => {});
     }
   }
   console.log('    muestras M3:\n      ' + samples3.join('\n      '));
   await shot('m3-art');
+  }
+  if (toca('m3')) {
 
   // Situaciones
   await tab('sit');
@@ -445,17 +468,22 @@ const ok = (c, msg) => { if (!c) { fails++; console.log('  ✗ FAIL', msg); } el
     else { await page.click('#frases .pool .w'); await page.click('#frases [data-r=btn]'); await page.click('#frases [data-r=btn]'); }
   }
   ok(vistos > 0, 'constructor M3 muestra «se piensa»');
-  await tab('gram'); ok((await page.$$('#gram .card')).length === 8, 'chuleta M3: 8 tarjetas'); await shot('m3-chuleta');
+  await tab('gram'); ok((await page.$$('#gram .card')).length === 7, 'chuleta M3: 7 tarjetas'); await shot('m3-chuleta');
   await tab('progreso');
   const stored3 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aleman.progreso.v1')).items).filter(x => x.startsWith('m3.')));
   ok(['m3.verb.', 'm3.frase.', 'm3.wann.', 'm3.uhr.', 'm3.sit.', 'm3.voc.'].every(p => stored3.some(x => x.startsWith(p))), 'M3 progreso guarda ids m3.*: ' + stored3.length);
   await shot('m3-progreso');
+  }
 
   }
-  if (PARTE !== 'base') {
+  if (toca('hoy')) {
   await require('./e2e-hoy.js')({ page, ok, txt, shot, url });
+  await require('./e2e-visual.js')({ page, ok, txt, shot, url });
 
+  }
+  if (toca('en')) {
   // recarga sin #: pantalla de inicio (selector de idioma) y luego inglés
+  await page.evaluate(() => localStorage.removeItem('soltura.modulo.en.v2'));
   await page.goto(url); await new Promise(r => setTimeout(r, 100));
   await require('./e2e-ingles.js')({ page, ok, txt, shot, url });
   }

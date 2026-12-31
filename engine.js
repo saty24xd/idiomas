@@ -33,9 +33,8 @@ var Motor = (function () {
       sinVoces: 'Este dispositivo no tiene voces en {L}. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → {L}.',
       usandoSistema: 'Usando la voz que tengas marcada en Ajustes → Accesibilidad → Contenido leído → Voces.',
       usandoSistemaAuto: 'Automática: en el iPhone las voces de esta lista son las básicas (robóticas), así que suena la que tengas marcada en Ajustes → Accesibilidad → Contenido leído → Voces (p. ej. una de Siri).',
-      vozSisGenero: 'La voz de Ajustes es de… (en los diálogos, la otra persona habla con la mejor voz de la lista)', hombre: '👨 hombre', mujer: '👩 mujer',
-      vozOtraTit: 'En los diálogos, la otra persona habla con…', vozOtraTono: '🎚 tu voz con otro tono', vozOtraPrestada: 'la Siri en {0} (prueba)',
-      vozOtraNota: 'Márcala en Ajustes → Accesibilidad → Contenido leído → Voces → Neerlandés (p. ej. una Siri de mujer). Ojo: lee el alemán con reglas del {0}: <i>Buch</i> suena «büch», <i>Schule</i> «s-chule», <i>zwei</i> con z suave. Solo se usa en los diálogos; los dictados y todo lo demás siguen con tu voz alemana.',
+      vozSisGenero: 'Tu voz de Ajustes es de…', hombre: '👨 hombre', mujer: '👩 mujer',
+      vozOtra: 'En los diálogos, la otra persona habla con <b>{0}</b> (voz alemana del iPhone).', vozOtraNo: 'Este dispositivo no tiene una segunda voz alemana: en los diálogos, la otra persona habla con la misma voz en otro tono.',
       probarDialogo: '🔊 Probar un diálogo',
       grabTit: '🎙 Voces grabadas: Lena con tu Siri de mujer',
       grabNota: 'Safari no deja usar en vivo dos Siri alemanas a la vez. Solución: grabas una vez a Lena con tu Siri de mujer y desde entonces suena así en las historias (y en el 🔊 y el dictado de sus frases); Tomás sigue con tu Siri de hombre en vivo.',
@@ -52,7 +51,7 @@ var Motor = (function () {
       lifeCopiado: '✓ Copiado. Pégalo en Claude.', lifeMano: 'No se pudo copiar solo: mantén pulsado el texto → Seleccionar todo → Copiar.',
       importado: 'Importado: {0} ítems y {1} sesiones.', importMal: 'Ese texto no es un progreso exportado válido.', borrarSeguro: '¿Borrar todo tu progreso de este módulo?',
       progreso: '📈 Progreso', drillDesc: 'Drill desconocido: ', idiomas: 'Idiomas',
-      grabar: '🎙 Grabarme', grabando: '⏹ Parar', grabarOtra: '🎙 Grabar otra vez', sinMic: 'Sin acceso al micrófono: dilo en voz alta igual.',
+      grabar: '🎙 Grabarme', grabando: '⏹ Parar', grabarOtra: '🎙 Grabar otra vez', comparar: '⚖️ Yo y luego el modelo', sinMic: 'Sin acceso al micrófono: dilo en voz alta igual.',
       progTitHub: 'Tu progreso en alemán (todo)', pendientesHoy: '{0} para repasar hoy'
     },
     en: {
@@ -79,7 +78,7 @@ var Motor = (function () {
       usandoSistema: 'Using the voice selected in Settings → Accessibility → Spoken Content → Voices.',
       usandoSistemaAuto: 'Automatic: on the iPhone the voices in this list are the basic (robotic) ones, so it uses the voice selected in Settings → Accessibility → Spoken Content → Voices (e.g. a Siri voice).',
       vozSisAcento: 'Your Settings voice accent:',
-      vozSisOtroAcento: 'The {0} accent is read with your Settings voice ({1}): good voice, but not that accent. iPhone gives web apps only ONE good English voice. For a real {0} voice: select it in Settings → Accessibility → Spoken Content → Voices → English (e.g. Siri Voice 3, Australia) and tap {0} above.',
+      vozSisOtroAcento: 'The {0} accent is read with your Settings voice ({1}): good voice, but not that accent. iPhone gives web apps only ONE good voice per language.',
       vozSisGenero: 'Your Settings voice is… (in dialogues, the other person uses the best voice in the list)', hombre: '👨 male', mujer: '👩 female',
       vozPistaSistema: '💡 Downloaded a better voice (Enhanced/Premium, e.g. Evan) and it’s not in this list? iPhone Safari doesn’t let web apps see those. Select it in Settings → Accessibility → Spoken Content → Voices → English, then pick «iPhone Settings voice» here.', suena: 'Now speaking: <b>{0}</b> · {1} voice(s) available.',
       vozNoPreferida: '⚠ Not an American voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).',
@@ -88,7 +87,7 @@ var Motor = (function () {
       exportar: 'Export', importar: 'Import', pegaAqui: 'Paste the exported text here', importarEste: 'Import this text', borrarMod: 'Reset progress for this deck',
       importado: 'Imported: {0} items and {1} sessions.', importMal: 'That text isn’t a valid progress export.', borrarSeguro: 'Reset all your progress in this deck?',
       progreso: '📈 Progress', drillDesc: 'Unknown drill: ', idiomas: 'Languages',
-      grabar: '🎙 Record me', grabando: '⏹ Stop', grabarOtra: '🎙 Record again', sinMic: 'No microphone access: say it out loud anyway.'
+      grabar: '🎙 Record me', grabando: '⏹ Stop', grabarOtra: '🎙 Record again', comparar: '⚖️ Me, then the model', sinMic: 'No microphone access: say it out loud anyway.'
     }
   };
   /* Otros archivos (practica.js) añaden sus textos aquí: Motor.textos('es', {...}). */
@@ -120,6 +119,8 @@ var Motor = (function () {
   var DE_NOMBRES = {
     'Vocabulario': 'Wortschatz', 'Conjugar': 'Konjugieren', 'Frases': 'Sätze', 'Situaciones': 'Situationen',
     'Artículos': 'Artikel', 'Números': 'Zahlen', 'Alfabeto': 'Alphabet', 'Preguntar': 'Fragen', 'Chuleta': 'Spickzettel',
+    '🎨 Chuleta': '🎨 Spickzettel', '🃏 Palabras': '🃏 Wörter', '💬 Situaciones': '💬 Situationen', 'Tarjetas': 'Karten', 'Juego': 'Spiel', 'En frases': 'Im Satz', 'Tablas': 'Tabellen', 'Diálogos': 'Dialoge',
+    '¿En qué mundo vive?': 'In welcher Welt wohnt es?',
     'Speaking': 'Sprechen', 'Hora y Wann?': 'Uhrzeit und Wann?', 'Separables': 'Trennbare Verben',
     '☀️ Hoy': '☀️ Heute', '🎧 Escuchar': '🎧 Hören', '🗣️ Hablar': '🗣️ Sprechen', '🧩 Gramática': '🧩 Grammatik', '🎧 Avisos': '🎧 Durchsagen',
     '¿Qué dices?': 'Was sagst du?', 'Drill de conjugación': 'Konjugation', 'Construye la frase': 'Bau den Satz',
@@ -162,7 +163,7 @@ var Motor = (function () {
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var sinHtml = function (s) { return String(s).replace(/<i>.*?<\/i>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
-  /* acento (opcional, idiomas con acentos): 'au' / 'us' = ese texto siempre con ese acento. */
+  /* acento (opcional, idiomas con acentos): clave de IDIOMAS[x].acentos = ese texto siempre con ese acento. */
   function say(texto, acento) {
     var t = sinHtml(texto).replace(/…/g, '').trim();
     return t ? '<button type="button" class="say" data-say="' + esc(t) + '"' + (acento ? ' data-acento="' + acento + '"' : '') + ' aria-label="' + tx('escuchar') + '">🔊</button>' : '';
@@ -283,12 +284,23 @@ var Motor = (function () {
   /* ---------- Flashcards ----------
      datos: mod.vocabulario { 'Categoría': [ ítem ] }
      Alemán: {id, de, es, genero, plural, ejemplo, img, en}
-     Inglés: {id, t, def, ejemplo, nota, uso, us, img}  (t = expresión, def = significado)
+     Inglés: {id, t, def, ejemplo, nota, uso, img}  (t = expresión, def = significado)
      uso: 'everyday'|'casual'|'crude'|'dated'|'regional'|'formal' → etiqueta de color. */
   var USO = { everyday: 'everyday', casual: 'casual', crude: 'crude ⚠', dated: 'dated / cliché', regional: 'regional', formal: 'formal', work: 'workplace', slangy: 'slangy' };
   function obj(c) { return c.de != null ? c.de : c.t; }
   function sig(c) { return c.es != null ? c.es : c.def; }
   /* lit: calco de la lógica del alemán (¿Cuál es tu correo? → «¿CÓMO es tu correo?»). Opcional en cualquier ítem. */
+  /* Dibujo de una palabra: emoji (emo) o, si no hay un emoji que sirva, un SVG de iconos.js (ico). */
+  function dibujo(c) {
+    if (!c) return '';
+    return c.ico && typeof ICONOS !== 'undefined' && ICONOS[c.ico] ? '<span class="dib">' + ICONOS[c.ico] + '</span>' : c.emo || '';
+  }
+  /* Mundo (color) de una palabra: 'der' | 'die' | 'das' | 'pl' (solo existe en plural) | 'mix' (der Arzt / die Ärztin) | ''. */
+  function mundoDe(c) {
+    if (!c || !c.genero || !/^(der|die|das) /.test(c.de || '')) return '';
+    if (c.soloPlural) return 'pl';
+    return / \/ (der|die|das) /.test(c.de) && c.de.split(' / ').some(function (x) { return x.indexOf(c.genero + ' ') !== 0; }) ? 'mix' : c.genero;
+  }
   function litH(c) { return c && c.lit ? '<div class="lit">' + tx('lit') + ' ' + c.lit + '</div>' : ''; }
   function tagUso(c) { return c.uso ? '<span class="tag tag-' + c.uso + '">' + (USO[c.uso] || c.uso) + '</span>' : ''; }
   DRILLS.flashcards = function (el, cfg, mod) {
@@ -330,23 +342,24 @@ var Motor = (function () {
     }
     function show() {
       if (i >= list.length) {
+        card.className = 'fc';
         card.innerHTML = '<div class="q">' + tx('rondaFin') + '</div><div class="ex">' + tx('bienDe', ok, done) + '</div><div class="hint">' + tx('tocaRepetir') + '</div>';
         card.onclick = start; q(el, 'info').textContent = ''; return;
       }
       var c = list[i];
-      /* Con equivalente americano (us): la palabra suena australiana y la americana, americana. */
-      var deH = colorize(obj(c)) + say(obj(c), c.us ? 'au' : '');
-      var sigH = '<span class="def">' + sig(c) + '</span>' + (c.us && c.us === c.def ? say(c.us, 'us') : '') + litH(c);
+      var deH = colorize(obj(c)) + say(obj(c));
+      var sigH = '<span class="def">' + sig(c) + '</span>' + litH(c);
+      /* El color del artículo solo aparece cuando ya se ve el alemán (si no, sería chivarse). */
+      card.className = 'fc' + (mundoDe(c) && (flip || dir === 1) ? ' g-' + mundoDe(c) : '');
       var front = dir === 0 ? sigH : deH, back = dir === 0 ? deH : sigH;
       card.onclick = function (e) { if (e.target.closest('.say')) return; flip = !flip; show(); };
       card.innerHTML = (c.img ? '<img class="fcimg" src="' + esc(c.img) + '" alt="" onerror="this.remove()">' : '') +
-        (c.emo ? '<div class="emo" aria-hidden="true">' + c.emo + '</div>' : '') +
+        (dibujo(c) ? '<div class="emo" aria-hidden="true">' + dibujo(c) + '</div>' : '') +
         '<div class="q' + (dir === 0 && !esDe() ? ' qdef' : '') + '">' + front + '</div>' +
         (flip
           ? '<div class="a' + (dir === 1 && !esDe() ? ' adef' : '') + '">' + back + '</div>' + tagUso(c) +
             (c.plural ? '<div class="pll">Plural: ' + colorPl(c.plural) + say(c.plural) + '</div>' : '') +
-            (c.ejemplo ? '<div class="ex">' + c.ejemplo + say(c.ejemplo, c.us ? 'au' : '') + '</div>' : '') +
-            (c.us && c.us !== c.def ? '<div class="en">🇺🇸 US: ' + c.us + say(c.us, 'us') + '</div>' : '') +
+            (c.ejemplo ? '<div class="ex">' + c.ejemplo + say(c.ejemplo) + '</div>' : '') +
             (c.nota ? '<div class="nota">' + c.nota + '</div>' : '') +
             (c.en ? '<div class="en">EN ≈ ' + c.en + '</div>' : '')
           : '<div class="hint">' + tx('tocaVer') + '</div>');
@@ -635,13 +648,21 @@ var Motor = (function () {
      Para hablar en voz alta de verdad: grabas tu respuesta, la oyes y la comparas con el modelo.
      Sin soporte (file://, navegador viejo) no se muestra nada. */
   var puedeGrabar = function () { return !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); };
-  function grabadora(host) {
+  function grabadora(host, modelo) {
     if (!host) return;
     if (!puedeGrabar()) { host.innerHTML = ''; return; }
-    host.innerHTML = '<div class="grab"><button type="button" class="b" data-r="g">' + tx('grabar') + '</button><audio data-r="au" controls style="display:none"></audio></div>';
+    host.innerHTML = '<div class="grab"><button type="button" class="b" data-r="g">' + tx('grabar') + '</button><audio data-r="au" controls style="display:none"></audio>' +
+      (modelo ? '<button type="button" class="b" data-r="cmp" style="display:none">' + tx('comparar') + '</button>' : '') + '</div>';
     var b = q(host, 'g'), au = q(host, 'au'), rec = null, trozos = [], stream = null;
+    /* Primero tú y luego el modelo (en ese orden: iOS solo deja arrancar el <audio> dentro del toque). */
+    if (modelo) q(host, 'cmp').onclick = function () {
+      Voz.parar();
+      au.onended = function () { au.onended = null; if (host.isConnected) Voz.hablar(modelo); };
+      au.currentTime = 0; var p = au.play(); if (p && p.catch) p.catch(function () { au.onended = null; Voz.hablar(modelo); });
+    };
     b.onclick = function () {
       if (rec && rec.state === 'recording') { rec.stop(); return; }
+      Voz.parar();
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
         stream = s; trozos = [];
         rec = new MediaRecorder(s);
@@ -649,61 +670,12 @@ var Motor = (function () {
         rec.onstop = function () {
           stream.getTracks().forEach(function (t) { t.stop(); });
           au.src = URL.createObjectURL(new Blob(trozos, { type: rec.mimeType || 'audio/mp4' }));
-          au.style.display = ''; b.textContent = tx('grabarOtra'); b.classList.remove('rec');
+          au.style.display = ''; if (modelo) q(host, 'cmp').style.display = ''; b.textContent = tx('grabarOtra'); b.classList.remove('rec');
         };
         rec.start(); b.textContent = tx('grabando'); b.classList.add('rec');
       }, function () { host.innerHTML = '<p class="note">' + tx('sinMic') + '</p>'; });
     };
   }
-
-  /* ---------- Pares: equivalencias de vocabulario (generativo) ----------
-     Usa los ítems de mod.vocabulario que tengan campo 'us' (equivalente americano).
-     Dos sentidos: US → AU y AU → US. ids: <id>.us2au / <id>.au2us */
-  DRILLS.pares = function (el, cfg, mod) {
-    var V = mod.vocabulario, todos = [];
-    Object.keys(V).forEach(function (k) { V[k].forEach(function (c) { if (c.us) todos.push(c); }); });
-    var modos = [{ nombre: '🇺🇸 → 🇦🇺', d: 0 }, { nombre: '🇦🇺 → 🇺🇸', d: 1 }], modo = modos[0];
-    el.innerHTML = '<div class="bar" data-r="bar"></div><div class="prompt" data-r="p"></div><div class="promptsub" data-r="s"></div>' +
-      '<div class="opts" data-r="o"></div><div class="fb" data-r="f"></div>' +
-      '<div class="row" data-r="nx" style="display:none"><button class="b p">' + tx('siguiente') + '</button></div>' +
-      '<div class="score" data-r="sc" style="text-align:center;margin-top:9px"></div>';
-    var cur = null, state = 0, timer = null, o = q(el, 'o'), f = q(el, 'f'), nx = q(el, 'nx'), marcar = Marcador(q(el, 'sc'));
-    var mazo = Mazo(todos, function (c) { return c.id + (modo.d ? '.au2us' : '.us2au'); });
-    var b = q(el, 'bar');
-    b.innerHTML = modos.map(function (m, i) { return '<button class="chip' + (i === 0 ? ' on' : '') + '" data-k="' + i + '">' + m.nombre + '</button>'; }).join('');
-    b.querySelectorAll('button').forEach(function (x) {
-      x.onclick = function () { b.querySelectorAll('button').forEach(function (y) { y.classList.remove('on'); }); x.classList.add('on'); modo = modos[+x.dataset.k]; mazo.cambiar(todos); nuevo(); };
-    });
-    var campo = function (c) { return modo.d ? c.us : c.t; };
-    function nuevo() {
-      clearTimeout(timer); state = 0; cur = mazo.siguiente();
-      q(el, 'p').innerHTML = modo.d ? '🇦🇺 ' + cur.t + say(cur.t, 'au') : '🇺🇸 ' + cur.us + say(cur.us, 'us');
-      q(el, 's').textContent = modo.d ? 'What would an American call it?' : 'What do Aussies call it?';
-      var vistos = {}; vistos[campo(cur)] = 1;
-      var otros = shuffle(todos).filter(function (c) { var v = campo(c); if (vistos[v]) return false; vistos[v] = 1; return true; }).slice(0, 3);
-      o.innerHTML = shuffle([cur].concat(otros)).map(function (c) { return '<button class="opt" data-v="' + esc(campo(c)) + '">' + campo(c) + '</button>'; }).join('');
-      o.querySelectorAll('button').forEach(function (x) { x.onclick = function () { elegir(x); }; });
-      f.textContent = ''; f.className = 'fb'; nx.style.display = 'none';
-    }
-    function elegir(btn) {
-      if (state) return; state = 1;
-      var good = btn.dataset.v === campo(cur);
-      marcar(good); if (!good) mazo.fallo(cur);
-      Progreso.registrar(cur.id + (modo.d ? '.au2us' : '.us2au'), good, { de: sinHtml(cur.t), es: 'US: ' + sinHtml(cur.us) });
-      o.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === campo(cur)) x.classList.add('ok'); });
-      if (!good) btn.classList.add('bad');
-      f.className = 'fb ' + (good ? 'ok' : 'bad');
-      f.innerHTML = (good ? '✓ ' : '✗ ') + '🇺🇸 ' + cur.us + say(cur.us, 'us') + ' = 🇦🇺 <b>' + cur.t + '</b>' + say(cur.t, 'au') +
-        (cur.ejemplo ? '<small>' + cur.ejemplo + say(cur.ejemplo, 'au') + '</small>' : '') + (cur.nota ? '<small>' + cur.nota + '</small>' : '');
-      if (good) timer = avanzar(true, 1700, nuevo); else nx.style.display = '';
-    }
-    nx.querySelector('button').onclick = nuevo;
-    onKey(el, function (e) {
-      if (state && e.key === 'Enter') { nuevo(); return true; }
-      if (!state && /^[1-4]$/.test(e.key)) { var bb = o.querySelectorAll('button')[+e.key - 1]; if (bb) { elegir(bb); return true; } }
-    });
-    nuevo();
-  };
 
   /* ---------- Números (generativo) ----------
      cfg.modos: [ {nombre, min, max, redondo} | {nombre, tipo:'precio'} ]
@@ -1070,12 +1042,12 @@ var Motor = (function () {
 
   /* ---------- Chuleta ---------- datos: mod.chuleta [ {titulo, html} ] */
   DRILLS.chuleta = function (el, cfg, mod) {
-    el.innerHTML = mod.chuleta.map(function (c) { return '<div class="card"><h2>' + c.titulo + '</h2>' + c.html + '</div>'; }).join('');
+    el.innerHTML = mod.chuleta.map(function (c) { return '<div class="card"><h2>' + c.titulo + '</h2>' + c.html.replace(/<table/g, '<div class="tabla"><table').replace(/<\/table>/g, '</table></div>') + '</div>'; }).join('');
   };
 
   /* ---------- Progreso (se añade solo a cada módulo) ---------- */
   function contarItems(mod) {
-    var n = 0;
+    var n = mod.itemsExtra || 0;   // ítems que no están en listas simples (mazo de pronunciación)
     Object.keys(mod.vocabulario || {}).forEach(function (k) { n += mod.vocabulario[k].length; });
     Object.keys(mod.verbos || {}).forEach(function () { n += 6; });
     Object.keys(mod).forEach(function (k) {
@@ -1115,12 +1087,10 @@ var Motor = (function () {
         '<div class="row"><button class="chip" data-g="m">' + tx('hombre') + '</button><button class="chip" data-g="f">' + tx('mujer') + '</button></div>' +
         (Voz.acentos.length ? '<p class="note" style="margin:10px 0 6px">' + tx('vozSisAcento') + '</p><div class="row">' +
           Voz.acentos.map(function (a) { return '<button class="chip" data-as="' + a.clave + '">' + a.bandera + ' ' + a.nombre + '</button>'; }).join('') + '</div>' : '') +
-        (IDI.prestada ? '<p class="note" style="margin:10px 0 6px">' + tx('vozOtraTit') + '</p><div class="row">' +
-          '<button class="chip" data-pr="">' + tx('vozOtraTono') + '</button><button class="chip" data-pr="1">' + IDI.prestada.bandera + ' ' + tx('vozOtraPrestada', IDI.prestada.nombre) + '</button></div>' +
-          '<p class="note" data-r="prnota" style="margin:6px 0 0"></p><div class="row"><button class="b" data-r="probardlg">' + tx('probarDialogo') + '</button></div>' : '') +
+        (IDI.companera ? '<p class="note" data-r="otranota" style="margin:10px 0 0"></p><div class="row"><button class="b" data-r="probardlg">' + tx('probarDialogo') + '</button></div>' : '') +
         '<p class="note" data-r="acnota" style="margin:8px 0 0"></p></div>' +
         '<p class="note" data-r="vozinfo" style="margin:8px 0 0"></p></div>' +
-        (mod.hub && mod.historias ? '<div class="card" data-r="grabcard"></div>' : '') +
+        (mod.grabarVoces && mod.historias ? '<div class="card" data-r="grabcard"></div>' : '') +
         (mod.hub && IDI.clave === 'de' ? tarjetaLife() : '') +
         '<div class="card"><h3 style="margin-top:0">' + tx('pasarTit') + '</h3>' +
         '<p class="note">' + tx('pasarNota') + '</p>' +
@@ -1136,7 +1106,6 @@ var Motor = (function () {
         try { if (b.dataset.ui === 'es') localStorage.setItem(CLAVE_UI_DE, 'es'); else localStorage.removeItem(CLAVE_UI_DE); } catch (e) {}
         document.getElementById('mods').innerHTML = ''; renderModulo(actual, 'progreso'); }; });
       q(el, 'gensis').querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { Voz.ponerGeneroSistema(b.dataset.g); pintarVoz(); }; });
-      q(el, 'gensis').querySelectorAll('[data-pr]').forEach(function (b) { b.onclick = function () { Voz.ponerPrestada(!!b.dataset.pr); pintarVoz(); }; });
       if (q(el, 'probardlg')) q(el, 'probardlg').onclick = function () {
         Voz.dialogo([{ texto: 'Hallo, ich bin Lena. Wie heißt du?', voz: 'f' }, { texto: 'Ich heiße Tomás. Ich komme aus Peru.', voz: 'm' }, { texto: 'Schön! Ich wohne in Hamburg.', voz: 'f' }]); };
       q(el, 'gensis').querySelectorAll('[data-as]').forEach(function (b) { b.onclick = function () { Voz.ponerAcentoSistema(b.dataset.as); pintarVoz(); Voz.hablar(Voz.conf.prueba); }; });
@@ -1177,8 +1146,7 @@ var Motor = (function () {
       var gs = q(el, 'gensis'); gs.style.display = ele === Voz.SISTEMA || Voz.usaSistema ? '' : 'none';
       gs.querySelectorAll('[data-g]').forEach(function (b) { b.classList.toggle('on', b.dataset.g === Voz.generoSistema); });
       gs.querySelectorAll('[data-as]').forEach(function (b) { b.classList.toggle('on', b.dataset.as === Voz.acentoSistema); });
-      gs.querySelectorAll('[data-pr]').forEach(function (b) { b.classList.toggle('on', !!b.dataset.pr === Voz.prestada); });
-      if (q(el, 'prnota')) q(el, 'prnota').innerHTML = Voz.prestada ? tx('vozOtraNota', IDI.prestada.nombre) : '';
+      if (q(el, 'otranota')) q(el, 'otranota').innerHTML = Voz.otraPersona ? tx('vozOtra', esc(Voz.otraPersona)) : tx('vozOtraNo');
       var acs = Voz.acentos.filter(function (a) { return a.clave === Voz.acentoSistema; })[0];
       q(el, 'acnota').innerHTML = acs && Voz.acento !== Voz.acentoSistema ? tx('vozSisOtroAcento', c.bandera + ' ' + c.nombre, acs.bandera + ' ' + acs.nombre) : '';
       var noPref = Voz.actual && c.preferida && !c.preferida.test(Voz.actualLang) && (c.aviso || tx('vozNoPreferida'));
@@ -1219,6 +1187,9 @@ var Motor = (function () {
     q(card, 'gstop').onclick = function () { Voz.parar(); soltarWake(); tarjetaGrabar(card, mod); };
   }
 
+  /* Grupos de pestañas de las unidades de alemán (campo g de cada pestaña), en orden. */
+  var GRUPOS = [['ver', '🎨 Chuleta'], ['pal', '🃏 Palabras'], ['art', '🧊 der · die · das'], ['gram', '🧩 Gramática'], ['hab', '💬 Situaciones']];
+
   /* ================= shell: inicio (selector de idioma), módulos, pestañas ================= */
   var actual = null;
   function guardarPref(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1249,7 +1220,7 @@ var Motor = (function () {
     if (cam) cam.innerHTML = '<span class="mini">' + idi.emblema + '</span>' + tx('idiomas');
   }
 
-  /* Selector de acento (AU / US) en la cabecera, solo si el idioma tiene acentos.
+  /* Selector de acento en la cabecera, solo si el idioma tiene acentos.
      Cambia la voz de todos los 🔊 del idioma y dice la frase de prueba con la nueva. */
   function pintarAcento() {
     var el = document.getElementById('acento'); if (!el) return;
@@ -1275,12 +1246,35 @@ var Motor = (function () {
     var tabs = mod.pestanas.concat([{ id: 'progreso', nombre: tx('progreso'), bloques: [{ drill: 'progreso' }] }]);
     var nav = document.getElementById('nav'), main = document.getElementById('main');
     teclas = [];
-    nav.innerHTML = tabs.map(function (t) { return '<button data-t="' + t.id + '">' + nombreUI(t.nombre) + '</button>'; }).join('');
+    /* Con grupos (t.g): arriba 5 grupos, debajo las pestañas del grupo abierto. Sin grupos: una fila. */
+    var hayG = tabs.some(function (t) { return t.g; }), ultimaDe = {};
+    var btn = function (t, g) { return '<button data-t="' + t.id + '"' + (g ? ' data-de="' + g + '"' : '') + '>' + nombreUI(t.nombre) + '</button>'; };
+    if (hayG) {
+      var fila1 = '', fila2 = '', vistos = {};
+      GRUPOS.concat([['', '']]).forEach(function (g) {
+        var suyas = tabs.filter(function (t) { return (t.g || '') === g[0]; });
+        if (g[0] && suyas.length > 1) {
+          fila1 += '<button data-g="' + g[0] + '">' + nombreUI(g[1]) + '</button>';
+          fila2 += suyas.map(function (t) { return btn(t, g[0]); }).join('');
+          suyas.forEach(function (t) { vistos[t.id] = g[0]; });
+        } else fila1 += suyas.map(function (t) { return btn(g[0] ? { id: t.id, nombre: g[1] } : t); }).join('');
+      });
+      nav.innerHTML = '<div class="n1">' + fila1 + '</div><div class="n2">' + fila2 + '</div>';
+    } else nav.innerHTML = tabs.map(function (t) { return btn(t); }).join('');
+    nav.classList.toggle('grupos', hayG);
     main.innerHTML = tabs.map(function (t) { return '<section id="' + t.id + '"></section>'; }).join('');
     var iniciadas = {}, hooks = {};
     function mostrar(id) {
       if (!tabs.some(function (t) { return t.id === id; })) id = tabs[0].id;
-      nav.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.t === id); if (x.dataset.t === id) nav.scrollLeft = Math.max(0, x.offsetLeft - 40); });
+      var gr = hayG ? vistos[id] || '' : '';
+      if (gr) ultimaDe[gr] = id;
+      if (hayG) nav.querySelector('.n2').style.display = gr ? '' : 'none';
+      nav.querySelectorAll('button').forEach(function (x) {
+        if (x.dataset.de) x.style.display = x.dataset.de === gr ? '' : 'none';
+        var on = x.dataset.g ? x.dataset.g === gr : x.dataset.t === id;
+        x.classList.toggle('on', on);
+        if (on) { var fila = hayG ? x.parentNode : nav; fila.scrollLeft = Math.max(0, x.offsetLeft - 40); }
+      });
       main.querySelectorAll('section').forEach(function (x) { x.classList.toggle('on', x.id === id); });
       var t = tabs.filter(function (x) { return x.id === id; })[0], sec = document.getElementById(id);
       if (!iniciadas[id]) {
@@ -1304,7 +1298,12 @@ var Motor = (function () {
       try { history.replaceState(null, '', '#' + key + '/' + id); } catch (e) {}
       window.scrollTo(0, 0);
     }
-    nav.querySelectorAll('button').forEach(function (b) { b.onclick = function () { mostrar(b.dataset.t); }; });
+    nav.querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        if (b.dataset.t) return mostrar(b.dataset.t);
+        mostrar(ultimaDe[b.dataset.g] || nav.querySelector('[data-de="' + b.dataset.g + '"]').dataset.t);
+      };
+    });
     mostrar(tabId || tabs[0].id);
   }
 
@@ -1342,6 +1341,7 @@ var Motor = (function () {
   }
 
   function iniciar() {
+    Object.keys(MODULOS).forEach(function (k) { Progreso.retirar(MODULOS[k].retirados); });
     // Sin #módulo en la URL (abrir la app, doble clic en index.html) → pantalla de inicio.
     var marca = document.getElementById('marca'), cam = document.getElementById('cambiar');
     if (marca) marca.onclick = inicio;
@@ -1356,7 +1356,7 @@ var Motor = (function () {
     get idioma() { return IDI; },
     modulosDe: modulosDe, prefijosDe: prefijosDe,
     util: { norm: norm, normResp: normResp, stripP: stripP, num2de: num2de, numPartes: numPartes, normNum: normNum, colorize: colorize, colorPl: colorPl, clasePlural: clasePlural, say: say, tx: tx,
-            q: q, esc: esc, shuffle: shuffle, pick: pick, sinHtml: sinHtml, cap: cap, litH: litH, keysHtml: keysHtml, inputHtml: inputHtml, tieneUmlautDe: tieneUmlautDe,
+            q: q, esc: esc, shuffle: shuffle, pick: pick, sinHtml: sinHtml, cap: cap, dibujo: dibujo, mundoDe: mundoDe, sustantivo: sustantivo, ART: ART, litH: litH, keysHtml: keysHtml, inputHtml: inputHtml, tieneUmlautDe: tieneUmlautDe,
             Marcador: Marcador, Mazo: Mazo, onKey: onKey, grabadora: grabadora, puedeGrabar: puedeGrabar }
   };
 })();

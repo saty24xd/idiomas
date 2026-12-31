@@ -18,7 +18,7 @@
 
   Motor.textos('es', {
     hoyTit: '☀️ Tu diario de hoy',
-    empezar: 'Empezar', seguirOtra: 'Otra ronda', volver: '← Volver', racha: 'días seguidos', racha1: 'día seguido',
+    empezar: 'Empezar', seguirOtra: 'Otra ronda', volver: '← Volver', rachaDias: 'días seguidos', racha1: 'día seguido',
     diarioPend: '<b>Pendiente.</b> {0} ejercicios, unos {1} minutos. Hoy te toca:', diarioMedias: '<b>A medias:</b> llevas {0} de {1}. Sigues donde lo dejaste.', seguirDiario: 'Seguir',
     diarioHechoTit: '✅ Diario hecho', diarioVuelve: 'Por hoy ya cumpliste: el siguiente te toca mañana.', diarioRes: 'Acertaste {0} de {1} a la primera.',
     traeRep: '<b>{0} de repaso</b>: cosas que ya viste y toca refrescar.', traeFlojos: '{0} las tienes flojas.',
@@ -45,7 +45,7 @@
   });
 
   Motor.textos('deui', {
-    hoyTit: '☀️ Heute · tu diario', empezar: 'Starten', seguirOtra: 'Noch eine Runde', volver: '← Zurück', racha: 'Tage in Folge', racha1: 'Tag',
+    hoyTit: '☀️ Heute · tu diario', empezar: 'Starten', seguirOtra: 'Noch eine Runde', volver: '← Zurück', rachaDias: 'Tage in Folge', racha1: 'Tag',
     seguirDiario: 'Weitermachen', diarioHechoTit: '✅ Fertig! Diario hecho', extra: 'Extra üben', extraFin: 'Extra-Übung fertig', dxTit: '🔍 Deine Diagnose', dxVer: 'Ergebnis ansehen',
     chequeoTit: '🔍 Grammatik-Check', hacerChequeo: 'Check machen',
     secRepaso: 'Wiederholen', secNuevo: 'Neu', secPatron: 'Muster: {0}', secOir: '🎧 Hören', secHablar: '🗣️ Sprechen',
@@ -210,7 +210,7 @@
         cabeza = '<div class="prompt frase">' + it.es + '</div>'; sub = tx('escribeSub'); ph = '…';
         esperado = [it.de].concat(it.alt || []);
       } else if (T === 'sust') {
-        cabeza = (it.emo ? '<div class="emo big">' + it.emo + '</div>' : '') + '<div class="prompt">' + it.es + '</div>';
+        cabeza = (U.dibujo(it) ? '<div class="emo big">' + U.dibujo(it) + '</div>' : '') + '<div class="prompt">' + it.es + '</div>';
         sub = tx('escribeSust'); ph = 'der / die / das …';
         esperado = it.de.split(' / ');
       } else if (T === 'conj') {
@@ -355,7 +355,7 @@
       var esDi = T === 'di', estado = 0;
       var preg = esDi ? it.pregunta : it.es != null ? it.es : it.def;
       var oirPreg = esDi && (e.oir || e.cfg && e.cfg.decirPregunta);
-      el.innerHTML = (it.emo ? '<div class="emo big">' + it.emo + '</div>' : '') +
+      el.innerHTML = (U.dibujo(it) ? '<div class="emo big">' + U.dibujo(it) + '</div>' : '') +
         '<div class="prompt frase">' + preg + (oirPreg ? say(preg) : '') + '</div>' +
         '<div class="promptsub">' + (it.sub || (esDi ? tx('diSub') : tx('piensa'))) + '</div>' +
         (esDi ? '<div data-r="gr"></div>' : '') +
@@ -518,7 +518,7 @@
     var clave = IDI();
     function portada() {
       var hecho = diarioHecho(), d = diarioDeHoy(), rr = rachaActual(), plan = null, h;
-      var fuego = rr ? ' <span class="racha">🔥 ' + rr + ' ' + tx(rr === 1 ? 'racha1' : 'racha') + '</span>' : '';
+      var fuego = rr ? ' <span class="racha">🔥 ' + rr + ' ' + tx(rr === 1 ? 'racha1' : 'rachaDias') + '</span>' : '';
       if (hecho) {
         h = '<h2>' + tx('diarioHechoTit') + fuego + '</h2><p>' + (d && d.n ? tx('diarioRes', d.ok, d.n) + ' ' : '') + tx('diarioVuelve') + '</p>' +
           listaFallos(clave, d && d.fallados) +
@@ -755,5 +755,5 @@
     Motor.DRILLS.speaking(el, cfg, { speaking: { promptIA: mod.promptIA } });
   };
 
-  Motor.practica = { tarea: tarea, correr: correr, normFrase: normFrase, diffHtml: diffHtml, armarHoy: armarHoy, puntuar: puntuar, diarioHecho: diarioHecho };
+  Motor.practica = { tarea: tarea, correr: correr, normFrase: normFrase, diffHtml: diffHtml, armarHoy: armarHoy, puntuar: puntuar, diagrama: diagrama, diarioHecho: diarioHecho, chipsVel: chipsVel };
 })();

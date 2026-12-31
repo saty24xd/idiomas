@@ -2,7 +2,7 @@
    Voz.usar(IDIOMAS.xx) elige el idioma activo (lo hace el motor al abrir un
    módulo). hablar(texto) lee en ese idioma. Si el sistema no tiene voz de ese
    idioma, la clase 'voz' no se pone en <html> y los botones 🔊 (.say) quedan ocultos.
-   Acentos: un idioma puede declarar acentos (inglés: au / us). Cada acento tiene su
+   Acentos: un idioma puede declarar acentos (hoy ninguno; pensado para portugués BR / PT). Cada acento tiene su
    lang, su voz preferida y su clave de voz en localStorage; el activo se guarda en
    idioma.claveAcento. hablar(texto, rate, 'us') fuerza un acento para ese texto.
    Voz elegida: la que el usuario fije en Progreso (una por idioma/acento); si no fijó
@@ -83,7 +83,7 @@ var Voz = (function () {
     if (esIOS && v && calidad(v) === 0) return true;      // en iPhone, las básicas nunca (aunque estén elegidas)
     return false;
   }
-  /* La voz de Ajustes es UNA por idioma (en inglés: o la US o la AU). iOS solo la usa si el lang del
+  /* La voz de Ajustes es UNA por idioma (una sola, con un solo acento). iOS solo la usa si el lang del
      texto coincide con su acento; si no, pone la básica de ese acento (Karen robótica). Por eso, al
      hablar con la de Ajustes, el lang es el del acento de la voz de Ajustes (lo dice el usuario en
      Progress; por defecto el primero, US). */
@@ -136,7 +136,7 @@ var Voz = (function () {
   }
 
   /* Tocar dos veces seguidas el mismo texto lo repite más despacio.
-     acento (opcional): 'au' / 'us' para leer ese texto con ese acento, sea cual sea el activo. */
+     acento (opcional): clave del acento para leer ese texto con ese acento, sea cual sea el activo. */
   function hablar(texto, rate, acento) {
     if (!soporta || !texto) return;
     var ahora = Date.now();
@@ -189,11 +189,17 @@ var Voz = (function () {
   /* Con «la voz de Ajustes» (SISTEMA) la app no sabe si es de hombre o de mujer: lo dice el usuario
      (una vez por idioma/acento). En los diálogos esa voz hace su papel y el otro lo hace la mejor
      voz de la lista del otro género (en iPhone, Siri solo llega por Ajustes). */
-  function claveGen() { return 'soltura.vozsis.' + (idi.clave || 'de'); }
+  /* .v2 (2026-12-30): empieza de cero en «hombre», que es la Siri que usa el usuario; un «mujer» viejo haría que Anna no sonara. */
+  function claveGen() { return 'soltura.vozsis.v2.' + (idi.clave || 'de'); }
   function generoSis() { return leerLS(claveGen()) === 'f' ? 'f' : 'm'; }
-  /* ¿La otra persona usa la voz prestada de otro idioma (IDIOMAS.xx.prestada)? */
-  function clavePrestada() { return 'soltura.vozotra.' + (idi.clave || 'de'); }
-  function usaPrestada() { return !!idi.prestada && leerLS(clavePrestada()) === '1'; }
+  /* La voz de la otra persona cuando suena la de Ajustes: la mejor de la lista de ese género. Si el idioma
+     declara companera (alemán: Anna), vale aunque sea básica; si no, solo Enhanced/Premium. */
+  function vozCompanera(g) {
+    var re = g === 'f' ? FEM : MASC, fija = idi.companera && idi.companera[g];
+    var de = candidatas.filter(function (v) { return re.test(v.name || ''); });
+    return de.filter(function (v) { return calidad(v) > 0; })[0] ||
+      (fija && (de.filter(function (v) { return fija.test(v.name || ''); })[0] || de[0])) || null;
+  }
   function dialogo(lineas, o) {
     if (!soporta || !lineas.length) return;
     o = o || {};
@@ -201,13 +207,11 @@ var Voz = (function () {
     var pick = function (re) { return candidatas.filter(function (v) { return re.test(v.name || ''); })[0] || null; };
     var hacer;
     if (sis) {
-      var g = generoSis(), reOtra = g === 'm' ? FEM : MASC;
-      var otraVoz = candidatas.filter(function (v) { return reOtra.test(v.name || '') && calidad(v) > 0; })[0] || null;
+      var g = generoSis(), otraVoz = vozCompanera(g === 'm' ? 'f' : 'm');
       hacer = function (l) {
         var u = new SpeechSynthesisUtterance(l.texto);
-        var prest = l.voz !== g && usaPrestada();
-        u.lang = prest ? idi.prestada.lang : l.voz !== g && otraVoz ? c.lang : langSis(c); u.rate = rateBase;
-        if (l.voz !== g && !prest) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.8 : 1.2; }
+        u.lang = l.voz !== g && otraVoz ? c.lang : langSis(c); u.rate = rateBase;
+        if (l.voz !== g) { if (otraVoz) u.voice = otraVoz; else u.pitch = l.voz === 'm' ? 0.8 : 1.2; }
         return u;
       };
     } else {
@@ -251,6 +255,22 @@ var Voz = (function () {
     })(0);
   }
 
+  /* Varios textos seguidos con LA MISMA voz (shadowing). o.alLinea(i), o.alFin(). */
+  function serie(textos, o) {
+    if (!soporta || !textos.length) return;
+    o = o || {};
+    pararTodo();
+    var turno = turnoDialogo, c = conf(), sis = voz && sinVoz(c, voz);
+    textos.forEach(function (t, i) {
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = sis ? langSis(c) : c.lang; u.rate = c.rate * multVel();
+      if (voz && !sis) u.voice = voz;
+      u.onstart = function () { if (turno === turnoDialogo && o.alLinea) o.alLinea(i); };
+      if (i === textos.length - 1) u.onend = function () { if (turno === turnoDialogo && o.alFin) o.alFin(); };
+      speechSynthesis.speak(u);
+    });
+  }
+
   return {
     hablar: hablar, dialogo: dialogo, grabar: grabar, grabada: grabada,
     parar: pararTodo,
@@ -267,8 +287,9 @@ var Voz = (function () {
     get acento() { return claveAcento(); },
     get generoSistema() { return generoSis(); },
     ponerGeneroSistema: function (g) { escribirLS(claveGen(), g === 'f' ? 'f' : ''); },
-    get prestada() { return usaPrestada(); },
-    ponerPrestada: function (si) { escribirLS(clavePrestada(), si ? '1' : ''); },
+    /* Nombre de la voz que hace de la otra persona con la de Ajustes ('' = la misma con otro tono). */
+    get otraPersona() { var v = vozCompanera(generoSis() === 'm' ? 'f' : 'm'); return v ? etiqueta(v) : ''; },
+    serie: serie,
     /* Config efectiva del acento activo (lang, prueba, preferida, aviso…). */
     get conf() { return conf(); },
     ponerAcento: function (k) { if (idi.acentos && idi.acentos[k]) { escribirLS(idi.claveAcento, k); elegir(); } },

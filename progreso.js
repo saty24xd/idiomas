@@ -73,6 +73,10 @@ var Progreso = (function () {
   function estado(id) { return estadoDe(datos.items[id]); }
   function item(id) { var it = datos.items[id]; return it ? { a: it.a, f: it.f, r: it.r, u: it.u, i: plan(it).i, n: plan(it).n, e: it.e || null } : null; }
 
+  /* Ítems que ya no existen en la app (contenido quitado): se guardan, pero no cuentan ni salen en «tus fallos». */
+  var retirados = {};
+  function retirar(ids) { (ids || []).forEach(function (id) { retirados[id] = 1; }); }
+
   function prefijos(m) {
     if (!m) return [''];
     if (Array.isArray(m)) return m.map(function (x) { return prefijos(x)[0]; });
@@ -82,7 +86,7 @@ var Progreso = (function () {
   function entradas(m) {
     var ps = prefijos(m).map(function (p) { return p ? p + '.' : ''; });
     return Object.keys(datos.items)
-      .filter(function (id) { return ps.some(function (p) { return !p || id.indexOf(p) === 0; }); })
+      .filter(function (id) { return !retirados[id] && ps.some(function (p) { return !p || id.indexOf(p) === 0; }); })
       .map(function (id) { return [id, datos.items[id]]; });
   }
 
@@ -173,7 +177,7 @@ var Progreso = (function () {
 
   return {
     registrar: registrar, fallados: fallados, resumen: resumen, estado: estado, item: item, vencidos: vencidos,
-    exportar: exportar, importar: importar, borrar: borrar, meta: meta,
+    exportar: exportar, importar: importar, borrar: borrar, meta: meta, retirar: retirar,
     sesion: sesion, sesiones: sesiones, exportarSesiones: exportarSesiones,
     get persistente() { return persistente; }
   };

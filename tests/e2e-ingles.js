@@ -1,4 +1,4 @@
-// Pantalla de inicio (selector de idioma) + los 5 mazos de inglés. Lo llama e2e.js al final.
+// Pantalla de inicio (selector de idioma) + los 4 mazos de inglés. Lo llama e2e.js al final.
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 module.exports = async function ({ page, ok, txt, shot, url }) {
@@ -13,7 +13,7 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   ok((await page.$$eval('#inicio .idioma', b => b.map(x => x.dataset.i))).join() === 'de,en', 'selector: alemán e inglés');
   ok(/Seguir: ☀️ Hoy/.test(await txt('#inicio .idioma[data-i=de] .cont')), 'alemán: «Seguir» apunta al centro ☀️ Hoy');
   ok(/para repasar hoy/.test(await txt('#inicio .idioma[data-i=de] .st')), 'alemán: muestra lo pendiente de hoy: ' + await txt('#inicio .idioma[data-i=de] .st'));
-  ok(/Not started/.test(await txt('#inicio .idioma[data-i=en] .st')) && /Continue: Phrasal verbs/.test(await txt('#inicio .idioma[data-i=en] .cont')), 'inglés: sin empezar, empieza por Phrasal verbs');
+  ok(/Not started/.test(await txt('#inicio .idioma[data-i=en] .st')) && /Continue: 🎬 Accent/.test(await txt('#inicio .idioma[data-i=en] .cont')), 'inglés: sin empezar, empieza por Accent');
   ok(await page.$eval('#nav', e => getComputedStyle(e).display === 'none'), 'inicio: sin pestañas a la vista');
   await shot('inicio');
   await click('#inicio .idioma[data-i=de]');
@@ -27,8 +27,9 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   console.log('INGLÉS');
   ok(await page.evaluate(() => document.documentElement.lang) === 'en', 'interfaz en inglés (html lang=en)');
   const mods = await page.$$eval('#mods button', b => b.map(x => x.textContent));
-  ok(mods.join('|') === 'Phrasal verbs|Natural English|Speaking|Extra · Aussie|Extra · AU ↔ US', 'mazos: ' + mods.join(' | '));
-  ok((await txt('#h1')) === 'Phrasal verbs', 'abre en Phrasal verbs');
+  ok(mods.join('|') === '🎬 Accent|Phrasal verbs|Natural English|Speaking', 'mazos: ' + mods.join(' | '));
+  ok((await txt('#h1')) === 'Accent & flow', 'abre en Accent & flow');
+  ok(!/austral|aussie|\bAU\b/i.test(await page.evaluate(() => JSON.stringify(Object.keys(MODULOS).filter(k => MODULOS[k].idioma === 'en').map(k => { const m = Object.assign({}, MODULOS[k]); delete m.retirados; return m; })).replace(/"au\./g, ''))), 'nada australiano en los mazos de inglés');
 
   // Datos: ids únicos, con el prefijo del mazo; opciones bien formadas; huecos con un solo ___
   const val = await page.evaluate(() => {
@@ -41,7 +42,7 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
         if (x.correcta != null && (x.distractores || []).includes(x.correcta)) out.push('correcta repetida ' + x.id);
         if (x.correcta != null && !(x.distractores || []).length) out.push('sin distractores ' + x.id);
         if (x.frase != null && x.frase.split('___').length !== 2) out.push('hueco mal ' + x.id);
-        if (x.respuesta == null && x.correcta == null && x.resp == null) out.push('sin respuesta ' + x.id);
+        if (x.respuesta == null && x.correcta == null && x.resp == null && !x.lineas && !x.pares && !x.items && !x.pasos) out.push('sin respuesta ' + x.id);
         if (/<i>/.test(x.pregunta + x.respuesta + x.frase)) out.push('<i> se come el audio ' + x.id);
       }); });
       (m.pestanas || []).forEach(t => t.bloques.forEach(b => { if (b.fuente && !m[b.fuente]) out.push('fuente inexistente ' + k + '.' + b.fuente); }));
@@ -51,6 +52,43 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   });
   ok(!val.errores.length, `datos EN válidos (${val.n} ítems)` + (val.errores.length ? ': ' + val.errores.join(', ') : ''));
 
+  // --- Accent & flow ---
+  const AC = await data('en-00-accent');
+  const mal = await page.evaluate(() => {
+    const m = MODULOS['en-00-accent'], out = [];
+    const ver = l => { if ((l[0].match(/\*/g) || []).length % 2) out.push('* suelto: ' + l[0]); if (!l[1]) out.push('sin «suena»: ' + l[0]); };
+    m.shadowing.forEach(p => p.lineas.forEach(ver)); m.flow.concat(m.ritmo).forEach(g => g.items.forEach(ver));
+    m.sonidos.forEach(s => { s.frases.forEach(ver); if (s.pares.length < 4 || s.pares.some(p => p.length !== 2 || p[0] === p[1])) out.push('pares ' + s.id); });
+    return out;
+  });
+  ok(!mal.length, 'guiones bien marcados ' + mal.join(' · '));
+  ok((await page.$$('#shadow .guion > div')).length === AC.shadowing[0].lineas.length && !!(await page.$('#shadow .guion .st')) && !/[*_|]{1}\S*[*_]/.test(await txt('#shadow .guion')), 'shadowing: guion con acentos marcados, sin asteriscos');
+  await shot('en-acc-1');
+  await click('#shadow [data-n="2"]');
+  ok(/1 \/ 6/.test(await txt('#shadow .score')) && /sounds like/.test(await txt('#shadow .ls')), 'línea a línea, con «sounds like»');
+  await click('#shadow [data-r=bien]');
+  ok(/2 \/ 6/.test(await txt('#shadow .score')) && (await page.evaluate(() => Progreso.item('en.acc.sh.mug.l1').a)) === 1, 'Nailed it: guarda y avanza');
+  await shot('en-acc-2');
+  await click('#shadow [data-n="3"]'); ok(!!(await page.$('#shadow .guion.tapado')), 'paso 3: texto tapado');
+  await click('#shadow [data-r=ver]'); ok(!(await page.$('#shadow .guion.tapado')), 'Show text lo destapa');
+  await page.$$eval('#shadow [data-c="mio"]', b => b[0].click()); await sleep(60);
+  await click('#shadow [data-r=ta]'); await page.keyboard.type('First line\n<b>Second</b> line'); await click('#shadow [data-r=ok]');
+  ok((await page.$$('#shadow .guion > div')).length === 2 && (await txt('#shadow .guion')).includes('<b>Second</b>'), 'tus líneas: se guardan y el HTML no se interpreta');
+  await tab('sounds');
+  if (await page.evaluate(() => Voz.disponible)) {
+    await click('#sounds .opt'); ok((await page.$$('#sounds .opt.ok')).length === 1 && /the other one/.test(await txt('#sounds [data-r=f]')), 'sonidos: corrige y deja oír la otra');
+  }
+  await shot('en-acc-sounds');
+  await click('#sounds [data-m=di]'); ok(/sounds like/.test(await txt('#sounds .ls')), 'sonidos: Say it con frases');
+  await tab('flow'); ok((await page.$$('#flow .tira .chip')).length === 5 && !!(await page.$('#flow .lk')), 'flow: 5 reglas, enlaces marcados');
+  await tab('rhythm'); await page.$$eval('#rhythm .tira .chip', b => b[1].click()); ok(!/sounds like/.test(await txt('#rhythm .ls')) && /somebody else/.test(await txt('#rhythm .ls')), 'rhythm: el significado, sin «sounds like»');
+  await tab('talk'); ok((await txt('#talk [data-r=t]')) === '2:00', 'talk: 2:00');
+  await click('#talk [data-r=go]'); await sleep(1300); ok(/^1:5\d$/.test(await txt('#talk [data-r=t]')), 'talk: el reloj corre: ' + await txt('#talk [data-r=t]'));
+  await click('#talk [data-r=ya]'); await click('#talk [data-r=sg]'); ok((await txt('#talk [data-r=t]')) === '1:30', 'talk: ronda 2 en 1:30');
+  await click('#talk [data-r=go]'); await click('#talk [data-r=ya]'); await click('#talk [data-r=sg]'); await click('#talk [data-r=go]'); await click('#talk [data-r=ya]'); await click('#talk [data-r=si]');
+  ok((await page.evaluate(() => Progreso.resumen('en.acc.t').vistos)) === 1 && (await txt('#talk [data-r=t]')) === '2:00', 'talk: 3 rondas → guarda y propone otro tema');
+  await tab('plan'); ok((await page.$$('#plan .card')).length === 5, 'game plan: 5 tarjetas');
+  await mod('en-01-phrasal');
   // --- Phrasal verbs ---
   const PV = await data('en-01-phrasal');
   const chips = await page.$$eval('#cards .chip', b => b.map(x => x.textContent));
@@ -110,63 +148,7 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   await shot('en-pv-casual');
   await click('#casual [data-r=bien]');
   ok(/1 of 1 right/.test(await txt('#casual [data-r=sc]')), 'Nailed it puntúa y pasa a la siguiente');
-  await tab('tips'); ok((await page.$$('#tips .card')).length === 3, 'cheat sheet: 3 tarjetas');
-
-  // --- Aussie English ---
-  await mod('en-02-aussie');
-  const OZ = await data('en-02-aussie');
-  ok((await txt('#h1')) === 'Aussie English', 'Aussie English');
-  await click('#cards .fc');
-  ok(!!(await page.$('#cards .fc .tag')), 'tarjeta con etiqueta de uso: ' + await txt('#cards .fc .tag'));
-  await shot('en-oz-card');
-  await tab('meaning');
-  const q2 = await txt('#meaning [data-r=p]');
-  const it2 = OZ.contexto.find(x => q2.startsWith(x.pregunta));
-  await page.$$eval('#meaning .opt', (b, v) => b.find(x => x.dataset.v !== v).click(), it2.correcta);
-  ok(/It was/.test(await txt('#meaning [data-r=f]')) && await page.$eval('#meaning [data-r=nx]', e => e.style.display !== 'none'), 'fallo: «It was …» y espera a Next');
-  await tab('respond');
-  ok((await page.$$('#respond .opt')).length >= 3, 'What’d you say? con opciones');
-  await shot('en-oz-respond');
-  await tab('listen');
-  const hayVoz = await page.evaluate(() => Voz.disponible);
-  if (hayVoz) {
-    ok(await page.$eval('#listen [data-r=txt]', e => e.classList.contains('oculto-txt')) && !!(await page.$('#listen .bigsay')), 'Listen (hay voz inglesa): se oye y el texto está oculto');
-    await click('#listen [data-r=vt]');
-    const l = await txt('#listen [data-r=txt]');
-    ok(OZ.escucha.some(x => x.pregunta === l), '«show text» destapa la frase');
-  } else {
-    const l = await txt('#listen [data-r=p]');
-    ok(OZ.escucha.some(x => x.pregunta === l), 'Listen sin voz en el dispositivo: muestra el texto');
-  }
-  await shot('en-oz-listen');
-  await tab('culture'); ok((await page.$$('#culture .card')).length === 7, 'cultura: 7 tarjetas');
-
-  // --- AU ↔ US (extra) ---
-  await mod('en-03-us-au');
-  const US = await data('en-03-us-au');
-  const all = Object.values(US.vocabulario).flat();
-  await tab('match');
-  for (let k = 0; k < 3; k++) {
-    const p = (await txt('#match [data-r=p]')).replace('🇺🇸 ', '').replace('🔊', '');
-    const it = all.find(c => c.us === p);
-    ok(!!it, 'par: ' + p);
-    await page.$$eval('#match .opt', (b, v) => b.find(x => x.dataset.v === v).click(), it.t);
-    ok(/✓/.test(await txt('#match [data-r=f]')), `US ${it.us} → AU ${it.t}`);
-    await sleep(1800);
-  }
-  await page.$$eval('#match .chip', b => b[1].click()); await sleep(60);
-  const p3 = (await txt('#match [data-r=p]')).replace('🇦🇺 ', '').replace('🔊', '');
-  const it3 = all.find(c => c.t === p3);
-  await page.$$eval('#match .opt', (b, v) => b.find(x => x.dataset.v === v).click(), it3.us);
-  ok(/✓/.test(await txt('#match [data-r=f]')), `sentido AU → US: ${it3.t} → ${it3.us}`);
-  const nOpts = await page.$$eval('#match .opt', b => new Set(b.map(x => x.dataset.v)).size);
-  ok(nOpts === 4, 'pares: 4 opciones distintas');
-  await shot('en-us-match');
-  await tab('spelling');
-  const q4 = await txt('#spelling [data-r=p]');
-  const it4 = US.ortografia.find(x => x.pregunta === q4);
-  await page.$$eval('#spelling .opt', (b, v) => b.find(x => x.dataset.v === v).click(), it4.correcta);
-  ok(/Spot on/.test(await txt('#spelling [data-r=f]')), 'ortografía: ' + it4.correcta);
+  await tab('tips'); ok((await page.$$('#tips .card')).length === 2, 'cheat sheet: 2 tarjetas');
 
   // --- Natural English ---
   await mod('en-04-natural');
@@ -193,15 +175,16 @@ module.exports = async function ({ page, ok, txt, shot, url }) {
   // --- Progreso en inglés ---
   await tab('progreso');
   const pr = await txt('#progreso');
-  ok(/Your progress in this deck/.test(pr) && /mastered/.test(pr) && /American voice/.test(pr), 'Progress en inglés');
+  ok(/Your progress in this deck/.test(pr) && /mastered/.test(pr) && /Voice \(English\)/.test(pr) && !/accent:/.test(pr), 'Progress en inglés');
+  const hayVoz = await page.evaluate(() => Voz.disponible);
   if (hayVoz) ok(/Now speaking/.test(pr) && (/en-US/.test(pr) || /Not an American voice/.test(pr)), 'voz: dice cuál suena y avisa si no es americana');
   else ok(/No English voices/.test(pr), 'sin voces: explica cómo instalar la americana');
   await shot('en-progreso');
 
   // Hash directo a un mazo inglés y vuelta al inicio con progreso
-  await page.goto(url + '#en-02-aussie/listen'); await page.reload(); await sleep(100);
-  ok((await txt('#h1')) === 'Aussie English' && await page.$eval('#listen', e => e.classList.contains('on')), 'URL #en-02-aussie/listen abre esa pestaña');
+  await page.goto(url + '#en-00-accent/flow'); await page.reload(); await sleep(100);
+  ok((await txt('#h1')) === 'Accent & flow' && await page.$eval('#flow', e => e.classList.contains('on')), 'URL #en-00-accent/flow abre esa pestaña');
   await page.goto(url); await sleep(100);
-  ok(/mastered/.test(await txt('#inicio .idioma[data-i=en] .st')) && /Continue: Extra · Aussie/.test(await txt('#inicio .idioma[data-i=en] .cont')), 'inicio: inglés muestra progreso y el último mazo');
+  ok(/mastered/.test(await txt('#inicio .idioma[data-i=en] .st')) && /Continue: 🎬 Accent/.test(await txt('#inicio .idioma[data-i=en] .cont')), 'inicio: inglés muestra progreso y el último mazo');
   await shot('inicio-2');
 };

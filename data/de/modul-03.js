@@ -14,127 +14,127 @@ MODULOS['modul-03'] = {
   /* ---------- Vocabulario ---------- */
   vocabulario: {
     'Hobbys': [
-      { id: 'm3.voc.hobby.fussball', lit: '«fútbol <b>jugar</b>» (el infinitivo va al final)', de: 'Fußball spielen', es: 'jugar fútbol', genero: null, ejemplo: 'Ich spiele oft Fußball.', en: 'football' },
-      { id: 'm3.voc.hobby.tennis', lit: '«tenis <b>jugar</b>» (el infinitivo va al final)', de: 'Tennis spielen', es: 'jugar tenis', genero: null, ejemplo: 'Spielst du gern Tennis?', en: 'tennis' },
-      { id: 'm3.voc.hobby.gitarre', lit: '«guitarra <b>jugar</b>»: instrumentos también con spielen · EN: <b>play</b> the guitar', de: 'Gitarre spielen', es: 'tocar la guitarra', genero: null, ejemplo: 'Ich kann ein bisschen Gitarre spielen.', en: 'guitar' },
-      { id: 'm3.voc.hobby.schach', lit: '«ajedrez <b>jugar</b>»', de: 'Schach spielen', es: 'jugar ajedrez', genero: null, ejemplo: 'Wir spielen manchmal Schach.' },
-      { id: 'm3.voc.hobby.rad', lit: '«rueda <b>ir-en-vehículo</b>» (fahren = ir montado en algo) · EN: <b>ride</b> a bike', de: 'Rad fahren', es: 'montar en bicicleta', genero: null, ejemplo: 'Ich fahre immer Rad.' },
-      { id: 'm3.voc.hobby.ski', lit: '«esquí <b>ir-en-vehículo</b>» (fahren)', de: 'Ski fahren', es: 'esquiar', genero: null, ejemplo: 'Du kannst ja toll Ski fahren!', en: 'ski' },
-      { id: 'm3.voc.hobby.reiten', de: 'reiten', es: 'montar a caballo', genero: null, ejemplo: 'Wer kann reiten?', en: 'ride' },
-      { id: 'm3.voc.hobby.tanzen', de: 'tanzen', es: 'bailar', genero: null, ejemplo: 'Sie können wirklich super tanzen!', en: 'dance' },
-      { id: 'm3.voc.hobby.kochen', de: 'kochen', es: 'cocinar', genero: null, ejemplo: 'Ich kann sehr gut kochen.', en: 'cook' },
-      { id: 'm3.voc.hobby.singen', de: 'singen', es: 'cantar', genero: null, ejemplo: 'Ich singe gern.', en: 'sing' },
-      { id: 'm3.voc.hobby.schwimmen', de: 'schwimmen', es: 'nadar', genero: null, ejemplo: 'Kannst du schwimmen?', en: 'swim' },
-      { id: 'm3.voc.hobby.fotografieren', de: 'fotografieren', es: 'tomar fotos', genero: null, ejemplo: 'Mein Hobby ist fotografieren.', en: 'photograph' },
-      { id: 'm3.voc.hobby.malen', de: 'malen', es: 'pintar', genero: null, ejemplo: 'Wer kann toll malen?' },
-      { id: 'm3.voc.hobby.backen', de: 'backen', es: 'hornear (pasteles, pan)', genero: null, ejemplo: 'Das kann nur José: backen.', en: 'bake' },
-      { id: 'm3.voc.hobby.hobby', de: 'das Hobby', es: 'el hobby / el pasatiempo', genero: 'das', plural: 'die Hobbys', ejemplo: 'Was sind deine Hobbys?', en: 'hobby', sinArticulos: true },
-      { id: 'm3.voc.hobby.freizeit', de: 'die Freizeit', es: 'el tiempo libre', genero: 'die', ejemplo: 'Was machst du in deiner Freizeit?', sinArticulos: true },
-      { id: 'm3.voc.hobby.spass', lit: '«Eso <b>hace</b> diversión.» · EN: That\'s fun', de: 'Das macht Spaß.', es: 'Es divertido. / Me divierte.', genero: null, ejemplo: 'Ich liebe Tanzen. Das macht Spaß.' },
-      { id: 'm3.voc.hobby.lieblings', lit: '«favorito-comida» todo junto: Lieblingsessen', de: 'Lieblings-…', es: '… favorito/a (se pega delante)', genero: null, ejemplo: 'Mein Lieblingshobby ist Tanzen.' },
-      { id: 'm3.voc.hobby.gern', lit: 'me gusta + verbo → verbo + gern: «Cocino <b>con gusto</b>» = Ich koche gern', de: 'gern', es: 'con gusto (me gusta hacer…)', genero: null, ejemplo: 'Was machst du gern? — Ich koche gern.' }
+      { id: 'm3.voc.hobby.fussball', emo: '⚽', lit: '«fútbol <b>jugar</b>» (el infinitivo va al final)', de: 'Fußball spielen', es: 'jugar fútbol', genero: null, ejemplo: 'Ich spiele oft Fußball.', en: 'football' },
+      { id: 'm3.voc.hobby.tennis', emo: '🎾', lit: '«tenis <b>jugar</b>» (el infinitivo va al final)', de: 'Tennis spielen', es: 'jugar tenis', genero: null, ejemplo: 'Spielst du gern Tennis?', en: 'tennis' },
+      { id: 'm3.voc.hobby.gitarre', emo: '🎸', lit: '«guitarra <b>jugar</b>»: instrumentos también con spielen · EN: <b>play</b> the guitar', de: 'Gitarre spielen', es: 'tocar la guitarra', genero: null, ejemplo: 'Ich kann ein bisschen Gitarre spielen.', en: 'guitar' },
+      { id: 'm3.voc.hobby.schach', emo: '♟️', lit: '«ajedrez <b>jugar</b>»', de: 'Schach spielen', es: 'jugar ajedrez', genero: null, ejemplo: 'Wir spielen manchmal Schach.' },
+      { id: 'm3.voc.hobby.rad', emo: '🚴', lit: '«rueda <b>ir-en-vehículo</b>» (fahren = ir montado en algo) · EN: <b>ride</b> a bike', de: 'Rad fahren', es: 'montar en bicicleta', genero: null, ejemplo: 'Ich fahre immer Rad.' },
+      { id: 'm3.voc.hobby.ski', emo: '⛷️', lit: '«esquí <b>ir-en-vehículo</b>» (fahren)', de: 'Ski fahren', es: 'esquiar', genero: null, ejemplo: 'Du kannst ja toll Ski fahren!', en: 'ski' },
+      { id: 'm3.voc.hobby.reiten', emo: '🏇', de: 'reiten', es: 'montar a caballo', genero: null, ejemplo: 'Wer kann reiten?', en: 'ride' },
+      { id: 'm3.voc.hobby.tanzen', emo: '💃', de: 'tanzen', es: 'bailar', genero: null, ejemplo: 'Sie können wirklich super tanzen!', en: 'dance' },
+      { id: 'm3.voc.hobby.kochen', emo: '🧑‍🍳', de: 'kochen', es: 'cocinar', genero: null, ejemplo: 'Ich kann sehr gut kochen.', en: 'cook' },
+      { id: 'm3.voc.hobby.singen', emo: '🎤', de: 'singen', es: 'cantar', genero: null, ejemplo: 'Ich singe gern.', en: 'sing' },
+      { id: 'm3.voc.hobby.schwimmen', emo: '🏊', de: 'schwimmen', es: 'nadar', genero: null, ejemplo: 'Kannst du schwimmen?', en: 'swim' },
+      { id: 'm3.voc.hobby.fotografieren', emo: '📸', de: 'fotografieren', es: 'tomar fotos', genero: null, ejemplo: 'Mein Hobby ist fotografieren.', en: 'photograph' },
+      { id: 'm3.voc.hobby.malen', emo: '🎨', de: 'malen', es: 'pintar', genero: null, ejemplo: 'Wer kann toll malen?' },
+      { id: 'm3.voc.hobby.backen', emo: '🧁', de: 'backen', es: 'hornear (pasteles, pan)', genero: null, ejemplo: 'Das kann nur José: backen.', en: 'bake' },
+      { id: 'm3.voc.hobby.hobby', emo: '🧩', de: 'das Hobby', es: 'el hobby / el pasatiempo', genero: 'das', plural: 'die Hobbys', ejemplo: 'Was sind deine Hobbys?', en: 'hobby', sinArticulos: true },
+      { id: 'm3.voc.hobby.freizeit', emo: '🏖️', de: 'die Freizeit', es: 'el tiempo libre', genero: 'die', ejemplo: 'Was machst du in deiner Freizeit?', sinArticulos: true },
+      { id: 'm3.voc.hobby.spass', emo: '🤩', lit: '«Eso <b>hace</b> diversión.» · EN: That\'s fun', de: 'Das macht Spaß.', es: 'Es divertido. / Me divierte.', genero: null, ejemplo: 'Ich liebe Tanzen. Das macht Spaß.' },
+      { id: 'm3.voc.hobby.lieblings', emo: '⭐', lit: '«favorito-comida» todo junto: Lieblingsessen', de: 'Lieblings-…', es: '… favorito/a (se pega delante)', genero: null, ejemplo: 'Mein Lieblingshobby ist Tanzen.' },
+      { id: 'm3.voc.hobby.gern', emo: '💛', lit: 'me gusta + verbo → verbo + gern: «Cocino <b>con gusto</b>» = Ich koche gern', de: 'gern', es: 'con gusto (me gusta hacer…)', genero: null, ejemplo: 'Was machst du gern? — Ich koche gern.' }
     ],
     '¿Qué tan bien? ¿Cuántas veces?': [
-      { id: 'm3.voc.wie.gar-nicht', de: 'gar nicht', es: 'nada (en absoluto)', genero: null, ejemplo: 'Ich kann gar nicht kochen.' },
-      { id: 'm3.voc.wie.nicht-so-gut', de: 'nicht so gut', es: 'no tan bien', genero: null, ejemplo: 'Ich kann nicht so gut singen.' },
-      { id: 'm3.voc.wie.bisschen', de: 'ein bisschen', es: 'un poco', genero: null, ejemplo: 'Ich kann ein bisschen Gitarre spielen.' },
-      { id: 'm3.voc.wie.gut', de: 'gut / sehr gut', es: 'bien / muy bien', genero: null, ejemplo: 'Meine Enkelin kann auch gut tanzen.', en: 'good' },
-      { id: 'm3.voc.wie.toll', de: 'toll / super', es: 'genial / súper', genero: null, ejemplo: 'Du kannst ja toll Ski fahren!' },
-      { id: 'm3.voc.wie.wirklich', de: 'wirklich', es: 'realmente', genero: null, ejemplo: 'Sie können wirklich super tanzen!' },
-      { id: 'm3.voc.oft.wie-oft', lit: '«¿<b>Cómo de</b> seguido…?»', de: 'Wie oft …?', es: '¿Cuántas veces / con qué frecuencia …?', genero: null, ejemplo: 'Wie oft spielst du Tennis?', en: 'how often' },
-      { id: 'm3.voc.oft.immer', de: 'immer', es: 'siempre', genero: null, ejemplo: 'Ich fahre immer Rad.' },
-      { id: 'm3.voc.oft.oft', de: 'oft', es: 'a menudo', genero: null, ejemplo: 'Ich spiele oft Fußball.', en: 'often' },
-      { id: 'm3.voc.oft.manchmal', de: 'manchmal', es: 'a veces', genero: null, ejemplo: 'Ich male manchmal.' },
-      { id: 'm3.voc.oft.nie', de: 'nie', es: 'nunca', genero: null, ejemplo: 'Ich tanze nie.', en: 'never' },
-      { id: 'm3.voc.oft.ueberall', de: 'überall', es: 'en todas partes', genero: null, ejemplo: 'Ich kann überall tanzen!', en: 'all over' },
-      { id: 'm3.voc.oft.zurzeit', de: 'zurzeit', es: 'actualmente / en este momento', genero: null, ejemplo: 'Meine Enkelin hört das zurzeit.' }
+      { id: 'm3.voc.wie.gar-nicht', emo: '🙅', de: 'gar nicht', es: 'nada (en absoluto)', genero: null, ejemplo: 'Ich kann gar nicht kochen.' },
+      { id: 'm3.voc.wie.nicht-so-gut', emo: '👎', de: 'nicht so gut', es: 'no tan bien', genero: null, ejemplo: 'Ich kann nicht so gut singen.' },
+      { id: 'm3.voc.wie.bisschen', emo: '🤏', de: 'ein bisschen', es: 'un poco', genero: null, ejemplo: 'Ich kann ein bisschen Gitarre spielen.' },
+      { id: 'm3.voc.wie.gut', emo: '👍', de: 'gut / sehr gut', es: 'bien / muy bien', genero: null, ejemplo: 'Meine Enkelin kann auch gut tanzen.', en: 'good' },
+      { id: 'm3.voc.wie.toll', emo: '🤩', de: 'toll / super', es: 'genial / súper', genero: null, ejemplo: 'Du kannst ja toll Ski fahren!' },
+      { id: 'm3.voc.wie.wirklich', emo: '💯', de: 'wirklich', es: 'realmente', genero: null, ejemplo: 'Sie können wirklich super tanzen!' },
+      { id: 'm3.voc.oft.wie-oft', emo: '🔢', lit: '«¿<b>Cómo de</b> seguido…?»', de: 'Wie oft …?', es: '¿Cuántas veces / con qué frecuencia …?', genero: null, ejemplo: 'Wie oft spielst du Tennis?', en: 'how often' },
+      { id: 'm3.voc.oft.immer', emo: '🔁', de: 'immer', es: 'siempre', genero: null, ejemplo: 'Ich fahre immer Rad.' },
+      { id: 'm3.voc.oft.oft', emo: '📈', de: 'oft', es: 'a menudo', genero: null, ejemplo: 'Ich spiele oft Fußball.', en: 'often' },
+      { id: 'm3.voc.oft.manchmal', emo: '🎲', de: 'manchmal', es: 'a veces', genero: null, ejemplo: 'Ich male manchmal.' },
+      { id: 'm3.voc.oft.nie', emo: '🚫', de: 'nie', es: 'nunca', genero: null, ejemplo: 'Ich tanze nie.', en: 'never' },
+      { id: 'm3.voc.oft.ueberall', emo: '🌍', de: 'überall', es: 'en todas partes', genero: null, ejemplo: 'Ich kann überall tanzen!', en: 'all over' },
+      { id: 'm3.voc.oft.zurzeit', emo: '📍', de: 'zurzeit', es: 'actualmente / en este momento', genero: null, ejemplo: 'Meine Enkelin hört das zurzeit.' }
     ],
     'Opinar y agradecer': [
-      { id: 'm3.voc.bewerten.toll', de: 'toll / super', es: 'genial / súper', genero: null, ejemplo: 'Ich finde das toll.' },
-      { id: 'm3.voc.bewerten.normal', de: 'normal', es: 'normal', genero: null, ejemplo: 'Ich finde das normal.', en: 'normal' },
-      { id: 'm3.voc.bewerten.komisch', de: 'komisch', es: 'raro / extraño', genero: null, ejemplo: 'Du findest das komisch.', en: 'comical (≠ ojo: aquí «raro»)' },
-      { id: 'm3.voc.bewerten.bloed', de: 'blöd', es: 'tonto / estúpido / fastidioso', genero: null, ejemplo: 'Erika findet das blöd.' },
-      { id: 'm3.voc.bewerten.interessant', de: 'interessant', es: 'interesante', genero: null, ejemplo: 'Ich finde das interessant.', en: 'interesting' },
-      { id: 'm3.voc.bewerten.lustig', de: 'lustig', es: 'divertido / gracioso', genero: null, ejemplo: 'Ich finde das lustig.' },
-      { id: 'm3.voc.bewerten.wie-findest-du', lit: '«¿<b>Cómo</b> encuentras eso?» (opinar → <b>Wie</b> findest du…?)', de: 'Wie findest du das?', es: '¿Qué te parece?', genero: null, ejemplo: 'Ich finde das interessant. Und wie findest du das?' },
-      { id: 'm3.voc.bewerten.ich-glaube', lit: '«Creo, …» (sin «que») · EN: I think …', de: 'Ich glaube, …', es: 'Creo que …', genero: null, ejemplo: 'Ich glaube, Erika findet das komisch.' },
-      { id: 'm3.voc.bewerten.danke', de: 'Vielen Dank! / Oh, danke! / Danke sehr! / Herzlichen Dank!', es: '¡Muchas gracias! (al recibir un cumplido)', genero: null, ejemplo: 'Du kannst toll Ski fahren! — Oh, danke!' }
+      { id: 'm3.voc.bewerten.toll', emo: '🤩', de: 'toll / super', es: 'genial / súper', genero: null, ejemplo: 'Ich finde das toll.' },
+      { id: 'm3.voc.bewerten.normal', emo: '😐', de: 'normal', es: 'normal', genero: null, ejemplo: 'Ich finde das normal.', en: 'normal' },
+      { id: 'm3.voc.bewerten.komisch', emo: '🤨', de: 'komisch', es: 'raro / extraño', genero: null, ejemplo: 'Du findest das komisch.', en: 'comical (≠ ojo: aquí «raro»)' },
+      { id: 'm3.voc.bewerten.bloed', emo: '😒', de: 'blöd', es: 'tonto / estúpido / fastidioso', genero: null, ejemplo: 'Erika findet das blöd.' },
+      { id: 'm3.voc.bewerten.interessant', emo: '🧐', de: 'interessant', es: 'interesante', genero: null, ejemplo: 'Ich finde das interessant.', en: 'interesting' },
+      { id: 'm3.voc.bewerten.lustig', emo: '😂', de: 'lustig', es: 'divertido / gracioso', genero: null, ejemplo: 'Ich finde das lustig.' },
+      { id: 'm3.voc.bewerten.wie-findest-du', emo: '💭', lit: '«¿<b>Cómo</b> encuentras eso?» (opinar → <b>Wie</b> findest du…?)', de: 'Wie findest du das?', es: '¿Qué te parece?', genero: null, ejemplo: 'Ich finde das interessant. Und wie findest du das?' },
+      { id: 'm3.voc.bewerten.ich-glaube', emo: '🤔', lit: '«Creo, …» (sin «que») · EN: I think …', de: 'Ich glaube, …', es: 'Creo que …', genero: null, ejemplo: 'Ich glaube, Erika findet das komisch.' },
+      { id: 'm3.voc.bewerten.danke', emo: '🙏', de: 'Vielen Dank! / Oh, danke! / Danke sehr! / Herzlichen Dank!', es: '¡Muchas gracias! (al recibir un cumplido)', genero: null, ejemplo: 'Du kannst toll Ski fahren! — Oh, danke!' }
     ],
     'Días y partes del día': [
-      { id: 'm3.voc.tag.montag', de: 'der Montag', es: 'el lunes', genero: 'der', ejemplo: 'Am Montag hat Julia keine Zeit.', en: 'Monday', sinArticulos: true },
-      { id: 'm3.voc.tag.dienstag', de: 'der Dienstag', es: 'el martes', genero: 'der', ejemplo: 'Vielleicht am Montag oder am Dienstag?', en: 'Tuesday', sinArticulos: true },
-      { id: 'm3.voc.tag.mittwoch', de: 'der Mittwoch', es: 'el miércoles', genero: 'der', ejemplo: 'Am Mittwoch spiele ich Tennis.', sinArticulos: true },
-      { id: 'm3.voc.tag.donnerstag', de: 'der Donnerstag', es: 'el jueves', genero: 'der', ejemplo: 'Hast du am Donnerstag Zeit?', en: 'Thursday', sinArticulos: true },
-      { id: 'm3.voc.tag.freitag', de: 'der Freitag', es: 'el viernes', genero: 'der', ejemplo: 'Am Freitag gehen wir ins Kino.', en: 'Friday', sinArticulos: true },
-      { id: 'm3.voc.tag.samstag', de: 'der Samstag', es: 'el sábado', genero: 'der', ejemplo: 'Am Samstag spiele ich Fußball.', sinArticulos: true },
-      { id: 'm3.voc.tag.sonntag', de: 'der Sonntag', es: 'el domingo', genero: 'der', ejemplo: 'Am Sonntag habe ich Zeit.', en: 'Sunday', sinArticulos: true },
-      { id: 'm3.voc.tag.wochenende', de: 'das Wochenende', es: 'el fin de semana', genero: 'das', ejemplo: 'Was machst du am Wochenende?', en: 'weekend', sinArticulos: true },
-      { id: 'm3.voc.tag.morgen', de: 'der Morgen', es: 'la mañana (temprano)', genero: 'der', ejemplo: 'am Morgen', en: 'morning', sinArticulos: true },
-      { id: 'm3.voc.tag.vormittag', de: 'der Vormittag', es: 'la mañana (antes del mediodía)', genero: 'der', ejemplo: 'am Vormittag', sinArticulos: true },
-      { id: 'm3.voc.tag.mittag', de: 'der Mittag', es: 'el mediodía', genero: 'der', ejemplo: 'am Mittag', en: 'midday', sinArticulos: true },
-      { id: 'm3.voc.tag.nachmittag', de: 'der Nachmittag', es: 'la tarde', genero: 'der', ejemplo: 'Was machst du heute Nachmittag?', sinArticulos: true },
-      { id: 'm3.voc.tag.abend', de: 'der Abend', es: 'la noche (al anochecer)', genero: 'der', ejemplo: 'Hast du am Abend Zeit?', en: 'evening', sinArticulos: true },
-      { id: 'm3.voc.tag.nacht', de: 'die Nacht', es: 'la noche (para dormir)', genero: 'die', ejemplo: 'Ich schwimme nie in der Nacht.', en: 'night', sinArticulos: true },
-      { id: 'm3.voc.tag.heute', de: 'heute', es: 'hoy', genero: null, ejemplo: 'Was machst du heute Abend?' },
-      { id: 'm3.voc.tag.zeit', de: 'die Zeit', es: 'el tiempo', genero: 'die', ejemplo: 'Leider habe ich doch keine Zeit.', en: 'time', sinArticulos: true },
-      { id: 'm3.voc.tag.wann', de: 'Wann?', es: '¿Cuándo?', genero: null, ejemplo: 'Wann denn?', en: 'when' }
+      { id: 'm3.voc.tag.montag', emo: '1️⃣', de: 'der Montag', es: 'el lunes', genero: 'der', ejemplo: 'Am Montag hat Julia keine Zeit.', en: 'Monday', sinArticulos: true },
+      { id: 'm3.voc.tag.dienstag', emo: '2️⃣', de: 'der Dienstag', es: 'el martes', genero: 'der', ejemplo: 'Vielleicht am Montag oder am Dienstag?', en: 'Tuesday', sinArticulos: true },
+      { id: 'm3.voc.tag.mittwoch', emo: '3️⃣', de: 'der Mittwoch', es: 'el miércoles', genero: 'der', ejemplo: 'Am Mittwoch spiele ich Tennis.', sinArticulos: true },
+      { id: 'm3.voc.tag.donnerstag', emo: '4️⃣', de: 'der Donnerstag', es: 'el jueves', genero: 'der', ejemplo: 'Hast du am Donnerstag Zeit?', en: 'Thursday', sinArticulos: true },
+      { id: 'm3.voc.tag.freitag', emo: '5️⃣', de: 'der Freitag', es: 'el viernes', genero: 'der', ejemplo: 'Am Freitag gehen wir ins Kino.', en: 'Friday', sinArticulos: true },
+      { id: 'm3.voc.tag.samstag', emo: '6️⃣', de: 'der Samstag', es: 'el sábado', genero: 'der', ejemplo: 'Am Samstag spiele ich Fußball.', sinArticulos: true },
+      { id: 'm3.voc.tag.sonntag', emo: '7️⃣', de: 'der Sonntag', es: 'el domingo', genero: 'der', ejemplo: 'Am Sonntag habe ich Zeit.', en: 'Sunday', sinArticulos: true },
+      { id: 'm3.voc.tag.wochenende', emo: '🎉', de: 'das Wochenende', es: 'el fin de semana', genero: 'das', ejemplo: 'Was machst du am Wochenende?', en: 'weekend', sinArticulos: true },
+      { id: 'm3.voc.tag.morgen', emo: '🌅', de: 'der Morgen', es: 'la mañana (temprano)', genero: 'der', ejemplo: 'am Morgen', en: 'morning', sinArticulos: true },
+      { id: 'm3.voc.tag.vormittag', emo: '☕', de: 'der Vormittag', es: 'la mañana (antes del mediodía)', genero: 'der', ejemplo: 'am Vormittag', sinArticulos: true },
+      { id: 'm3.voc.tag.mittag', emo: '🌞', de: 'der Mittag', es: 'el mediodía', genero: 'der', ejemplo: 'am Mittag', en: 'midday', sinArticulos: true },
+      { id: 'm3.voc.tag.nachmittag', emo: '🌤️', de: 'der Nachmittag', es: 'la tarde', genero: 'der', ejemplo: 'Was machst du heute Nachmittag?', sinArticulos: true },
+      { id: 'm3.voc.tag.abend', emo: '🌆', de: 'der Abend', es: 'la noche (al anochecer)', genero: 'der', ejemplo: 'Hast du am Abend Zeit?', en: 'evening', sinArticulos: true },
+      { id: 'm3.voc.tag.nacht', emo: '🌙', de: 'die Nacht', es: 'la noche (para dormir)', genero: 'die', ejemplo: 'Ich schwimme nie in der Nacht.', en: 'night', sinArticulos: true },
+      { id: 'm3.voc.tag.heute', emo: '📍', de: 'heute', es: 'hoy', genero: null, ejemplo: 'Was machst du heute Abend?' },
+      { id: 'm3.voc.tag.zeit', emo: '⏳', de: 'die Zeit', es: 'el tiempo', genero: 'die', ejemplo: 'Leider habe ich doch keine Zeit.', en: 'time', sinArticulos: true },
+      { id: 'm3.voc.tag.wann', emo: '🗓️', de: 'Wann?', es: '¿Cuándo?', genero: null, ejemplo: 'Wann denn?', en: 'when' }
     ],
     'La hora': [
-      { id: 'm3.voc.uhr.wie-spaet', lit: '«¿<b>Cómo</b> de tarde es?» / «¿<b>Cuántas</b> horas es?»', de: 'Wie spät ist es? / Wie viel Uhr ist es?', es: '¿Qué hora es?', genero: null, ejemplo: 'Wie spät ist es? — Es ist halb vier.' },
-      { id: 'm3.voc.uhr.uhr', de: '… Uhr', es: 'las … (en punto)', genero: null, ejemplo: 'Es ist drei Uhr.' },
-      { id: 'm3.voc.uhr.viertel-nach', lit: '«cuarto <b>después de</b> las …» · EN: quarter <b>past</b>', de: 'Viertel nach …', es: '… y cuarto', genero: null, ejemplo: 'Es ist Viertel nach eins.' },
-      { id: 'm3.voc.uhr.halb', lit: '«media <b>hacia</b> las …»: halb vier = 3:30. ⚠ En inglés «half four» es 4:30: ¡al revés!', de: 'halb …', es: '… y media (¡de la hora SIGUIENTE!)', genero: null, ejemplo: 'Es ist halb vier.' },
-      { id: 'm3.voc.uhr.viertel-vor', lit: '«cuarto <b>antes de</b> las …» · EN: quarter <b>to</b>', de: 'Viertel vor …', es: 'cuarto para las …', genero: null, ejemplo: 'Es ist Viertel vor vier.' },
-      { id: 'm3.voc.uhr.vor-halb', lit: '«cinco <b>antes de</b> media …»: fünf vor halb vier = 3:25', de: 'fünf vor halb …', es: 'cinco para la media', genero: null, ejemplo: 'Es ist fünf vor halb vier.' },
-      { id: 'm3.voc.uhr.um', lit: 'EN: <b>at</b> four o\'clock', de: 'um … Uhr', es: 'a las …', genero: null, ejemplo: 'Hast du um vier Zeit?' }
+      { id: 'm3.voc.uhr.wie-spaet', emo: '🕰️', lit: '«¿<b>Cómo</b> de tarde es?» / «¿<b>Cuántas</b> horas es?»', de: 'Wie spät ist es? / Wie viel Uhr ist es?', es: '¿Qué hora es?', genero: null, ejemplo: 'Wie spät ist es? — Es ist halb vier.' },
+      { id: 'm3.voc.uhr.uhr', emo: '🕗', de: '… Uhr', es: 'las … (en punto)', genero: null, ejemplo: 'Es ist drei Uhr.' },
+      { id: 'm3.voc.uhr.viertel-nach', emo: '↪️', lit: '«cuarto <b>después de</b> las …» · EN: quarter <b>past</b>', de: 'Viertel nach …', es: '… y cuarto', genero: null, ejemplo: 'Es ist Viertel nach eins.' },
+      { id: 'm3.voc.uhr.halb', emo: '🕞', lit: '«media <b>hacia</b> las …»: halb vier = 3:30. ⚠ En inglés «half four» es 4:30: ¡al revés!', de: 'halb …', es: '… y media (¡de la hora SIGUIENTE!)', genero: null, ejemplo: 'Es ist halb vier.' },
+      { id: 'm3.voc.uhr.viertel-vor', emo: '↩️', lit: '«cuarto <b>antes de</b> las …» · EN: quarter <b>to</b>', de: 'Viertel vor …', es: 'cuarto para las …', genero: null, ejemplo: 'Es ist Viertel vor vier.' },
+      { id: 'm3.voc.uhr.vor-halb', emo: '⏱️', lit: '«cinco <b>antes de</b> media …»: fünf vor halb vier = 3:25', de: 'fünf vor halb …', es: 'cinco para la media', genero: null, ejemplo: 'Es ist fünf vor halb vier.' },
+      { id: 'm3.voc.uhr.um', emo: '⏰', lit: 'EN: <b>at</b> four o\'clock', de: 'um … Uhr', es: 'a las …', genero: null, ejemplo: 'Hast du um vier Zeit?' }
     ],
     'Lugares': [
-      { id: 'm3.voc.ort.kino', de: 'das Kino', es: 'el cine', genero: 'das', plural: 'die Kinos', ejemplo: 'Gehen wir ins Kino?' },
-      { id: 'm3.voc.ort.museum', de: 'das Museum', es: 'el museo', genero: 'das', plural: 'die Museen', ejemplo: 'Das Museum ist interessant.', en: 'museum' },
-      { id: 'm3.voc.ort.theater', de: 'das Theater', es: 'el teatro', genero: 'das', plural: 'die Theater', ejemplo: 'Vielleicht können wir mal ins Theater gehen.', en: 'theatre' },
-      { id: 'm3.voc.ort.cafe', de: 'das Café', es: 'el café (el local)', genero: 'das', plural: 'die Cafés', ejemplo: 'Das Café ist toll.', en: 'café' },
-      { id: 'm3.voc.ort.ausstellung', de: 'die Ausstellung', es: 'la exposición', genero: 'die', plural: 'die Ausstellungen', ejemplo: 'Die Ausstellung ist interessant.' },
-      { id: 'm3.voc.ort.klub', de: 'der Klub', es: 'el club / la discoteca', genero: 'der', plural: 'die Klubs', ejemplo: 'Der Klub ist super.', en: 'club' },
-      { id: 'm3.voc.ort.disco', de: 'die Disco', es: 'la discoteca', genero: 'die', plural: 'die Discos', ejemplo: 'Die Disco ist toll.', en: 'disco' },
-      { id: 'm3.voc.ort.schwimmbad', de: 'das Schwimmbad', es: 'la piscina', genero: 'das', plural: 'die Schwimmbäder', ejemplo: 'Julia geht nicht mit Felix ins Schwimmbad.' },
-      { id: 'm3.voc.ort.konzert', de: 'das Konzert', es: 'el concierto', genero: 'das', plural: 'die Konzerte', ejemplo: 'Das Konzert ist super!', en: 'concert' },
-      { id: 'm3.voc.ort.restaurant', de: 'das Restaurant', es: 'el restaurante', genero: 'das', plural: 'die Restaurants', ejemplo: 'Das Restaurant ist sehr gut.', en: 'restaurant' },
-      { id: 'm3.voc.ort.bar', de: 'die Bar', es: 'el bar', genero: 'die', plural: 'die Bars', ejemplo: 'Die Bar ist nicht so gut.', en: 'bar (¡femenino!)' },
-      { id: 'm3.voc.ort.fitnessstudio', de: 'das Fitnessstudio', es: 'el gimnasio', genero: 'das', plural: 'die Fitnessstudios', ejemplo: 'Ich gehe oft ins Fitnessstudio.', en: 'fitness studio' }
+      { id: 'm3.voc.ort.kino', emo: '🎬', de: 'das Kino', es: 'el cine', genero: 'das', plural: 'die Kinos', ejemplo: 'Gehen wir ins Kino?' },
+      { id: 'm3.voc.ort.museum', emo: '🏛️', de: 'das Museum', es: 'el museo', genero: 'das', plural: 'die Museen', ejemplo: 'Das Museum ist interessant.', en: 'museum' },
+      { id: 'm3.voc.ort.theater', emo: '🎭', de: 'das Theater', es: 'el teatro', genero: 'das', plural: 'die Theater', ejemplo: 'Vielleicht können wir mal ins Theater gehen.', en: 'theatre' },
+      { id: 'm3.voc.ort.cafe', emo: '🥐', de: 'das Café', es: 'el café (el local)', genero: 'das', plural: 'die Cafés', ejemplo: 'Das Café ist toll.', en: 'café' },
+      { id: 'm3.voc.ort.ausstellung', emo: '🖼️', de: 'die Ausstellung', es: 'la exposición', genero: 'die', plural: 'die Ausstellungen', ejemplo: 'Die Ausstellung ist interessant.' },
+      { id: 'm3.voc.ort.klub', emo: '🎧', de: 'der Klub', es: 'el club / la discoteca', genero: 'der', plural: 'die Klubs', ejemplo: 'Der Klub ist super.', en: 'club' },
+      { id: 'm3.voc.ort.disco', emo: '🕺', de: 'die Disco', es: 'la discoteca', genero: 'die', plural: 'die Discos', ejemplo: 'Die Disco ist toll.', en: 'disco' },
+      { id: 'm3.voc.ort.schwimmbad', emo: '🏊', de: 'das Schwimmbad', es: 'la piscina', genero: 'das', plural: 'die Schwimmbäder', ejemplo: 'Julia geht nicht mit Felix ins Schwimmbad.' },
+      { id: 'm3.voc.ort.konzert', emo: '🎶', de: 'das Konzert', es: 'el concierto', genero: 'das', plural: 'die Konzerte', ejemplo: 'Das Konzert ist super!', en: 'concert' },
+      { id: 'm3.voc.ort.restaurant', emo: '🍽️', de: 'das Restaurant', es: 'el restaurante', genero: 'das', plural: 'die Restaurants', ejemplo: 'Das Restaurant ist sehr gut.', en: 'restaurant' },
+      { id: 'm3.voc.ort.bar', emo: '🍸', de: 'die Bar', es: 'el bar', genero: 'die', plural: 'die Bars', ejemplo: 'Die Bar ist nicht so gut.', en: 'bar (¡femenino!)' },
+      { id: 'm3.voc.ort.fitnessstudio', emo: '🏋️', de: 'das Fitnessstudio', es: 'el gimnasio', genero: 'das', plural: 'die Fitnessstudios', ejemplo: 'Ich gehe oft ins Fitnessstudio.', en: 'fitness studio' }
     ],
     'Comida y bebida': [
-      { id: 'm3.voc.essen.schokolade', de: 'die Schokolade', es: 'el chocolate', genero: 'die', ejemplo: 'Ich mag Schokolade.', en: 'chocolate' },
-      { id: 'm3.voc.essen.kuchen', de: 'der Kuchen', es: 'el pastel / la torta', genero: 'der', ejemplo: 'Eine Tasse Kaffee und einen Kuchen, bitte.', en: 'cake' },
-      { id: 'm3.voc.essen.suppe', de: 'die Suppe', es: 'la sopa', genero: 'die', ejemplo: 'Die Suppe ist lecker!', en: 'soup' },
-      { id: 'm3.voc.essen.apfel', de: 'der Apfel', es: 'la manzana', genero: 'der', plural: 'die Äpfel', ejemplo: 'Ich esse gern Äpfel.', en: 'apple' },
-      { id: 'm3.voc.essen.tee', de: 'der Tee', es: 'el té', genero: 'der', ejemplo: 'Na gut, dann nehme ich einen Tee.', en: 'tea' },
-      { id: 'm3.voc.essen.orange', de: 'die Orange', es: 'la naranja', genero: 'die', plural: 'die Orangen', ejemplo: 'Die Orange ist lecker.', en: 'orange' },
-      { id: 'm3.voc.essen.fisch', de: 'der Fisch', es: 'el pescado', genero: 'der', ejemplo: 'Ich esse gern Fisch.', en: 'fish' },
-      { id: 'm3.voc.essen.tomate', de: 'die Tomate', es: 'el tomate', genero: 'die', plural: 'die Tomaten', ejemplo: 'Ich mag keine Tomaten.', en: 'tomato' },
-      { id: 'm3.voc.essen.brot', de: 'das Brot', es: 'el pan', genero: 'das', ejemplo: 'Ich esse Brot zum Frühstück.', en: 'bread' },
-      { id: 'm3.voc.essen.salat', de: 'der Salat', es: 'la ensalada / la lechuga', genero: 'der', ejemplo: 'Ich mag keinen Salat.', en: 'salad' },
-      { id: 'm3.voc.essen.kaese', de: 'der Käse', es: 'el queso', genero: 'der', incontable: true, ejemplo: 'Ich mag keinen Käse.', en: 'cheese' },
-      { id: 'm3.voc.essen.kaffee', de: 'der Kaffee', es: 'el café (la bebida)', genero: 'der', ejemplo: 'Eine Tasse Kaffee, bitte.', en: 'coffee' },
-      { id: 'm3.voc.essen.fleisch', de: 'das Fleisch', es: 'la carne', genero: 'das', incontable: true, ejemplo: 'Ich esse kein Fleisch.', en: 'flesh' },
-      { id: 'm3.voc.essen.broetchen', de: 'das Brötchen', es: 'el panecillo', genero: 'das', plural: 'die Brötchen', ejemplo: 'Zum Frühstück esse ich ein Brötchen mit Marmelade.' },
-      { id: 'm3.voc.essen.marmelade', de: 'die Marmelade', es: 'la mermelada', genero: 'die', incontable: true, ejemplo: 'Ich esse Brötchen mit Marmelade.', en: 'marmalade' },
-      { id: 'm3.voc.essen.saft', de: 'der Saft', es: 'el jugo', genero: 'der', ejemplo: 'Mein Lieblingsgetränk ist Saft.' },
-      { id: 'm3.voc.essen.hamburger', de: 'der Hamburger', es: 'la hamburguesa', genero: 'der', plural: 'die Hamburger', ejemplo: 'Ich mag Hamburger.', en: 'hamburger' }
+      { id: 'm3.voc.essen.schokolade', emo: '🍫', de: 'die Schokolade', es: 'el chocolate', genero: 'die', ejemplo: 'Ich mag Schokolade.', en: 'chocolate' },
+      { id: 'm3.voc.essen.kuchen', emo: '🍰', de: 'der Kuchen', es: 'el pastel / la torta', genero: 'der', ejemplo: 'Eine Tasse Kaffee und einen Kuchen, bitte.', en: 'cake' },
+      { id: 'm3.voc.essen.suppe', emo: '🍲', de: 'die Suppe', es: 'la sopa', genero: 'die', ejemplo: 'Die Suppe ist lecker!', en: 'soup' },
+      { id: 'm3.voc.essen.apfel', emo: '🍎', de: 'der Apfel', es: 'la manzana', genero: 'der', plural: 'die Äpfel', ejemplo: 'Ich esse gern Äpfel.', en: 'apple' },
+      { id: 'm3.voc.essen.tee', emo: '🍵', de: 'der Tee', es: 'el té', genero: 'der', ejemplo: 'Na gut, dann nehme ich einen Tee.', en: 'tea' },
+      { id: 'm3.voc.essen.orange', emo: '🍊', de: 'die Orange', es: 'la naranja', genero: 'die', plural: 'die Orangen', ejemplo: 'Die Orange ist lecker.', en: 'orange' },
+      { id: 'm3.voc.essen.fisch', emo: '🐟', de: 'der Fisch', es: 'el pescado', genero: 'der', ejemplo: 'Ich esse gern Fisch.', en: 'fish' },
+      { id: 'm3.voc.essen.tomate', emo: '🍅', de: 'die Tomate', es: 'el tomate', genero: 'die', plural: 'die Tomaten', ejemplo: 'Ich mag keine Tomaten.', en: 'tomato' },
+      { id: 'm3.voc.essen.brot', emo: '🍞', de: 'das Brot', es: 'el pan', genero: 'das', ejemplo: 'Ich esse Brot zum Frühstück.', en: 'bread' },
+      { id: 'm3.voc.essen.salat', emo: '🥗', de: 'der Salat', es: 'la ensalada / la lechuga', genero: 'der', ejemplo: 'Ich mag keinen Salat.', en: 'salad' },
+      { id: 'm3.voc.essen.kaese', emo: '🧀', de: 'der Käse', es: 'el queso', genero: 'der', incontable: true, ejemplo: 'Ich mag keinen Käse.', en: 'cheese' },
+      { id: 'm3.voc.essen.kaffee', emo: '☕', de: 'der Kaffee', es: 'el café (la bebida)', genero: 'der', ejemplo: 'Eine Tasse Kaffee, bitte.', en: 'coffee' },
+      { id: 'm3.voc.essen.fleisch', emo: '🥩', de: 'das Fleisch', es: 'la carne', genero: 'das', incontable: true, ejemplo: 'Ich esse kein Fleisch.', en: 'flesh' },
+      { id: 'm3.voc.essen.broetchen', ico: 'broetchen', de: 'das Brötchen', es: 'el panecillo', genero: 'das', plural: 'die Brötchen', ejemplo: 'Zum Frühstück esse ich ein Brötchen mit Marmelade.' },
+      { id: 'm3.voc.essen.marmelade', ico: 'marmelade', de: 'die Marmelade', es: 'la mermelada', genero: 'die', incontable: true, ejemplo: 'Ich esse Brötchen mit Marmelade.', en: 'marmalade' },
+      { id: 'm3.voc.essen.saft', emo: '🧃', de: 'der Saft', es: 'el jugo', genero: 'der', ejemplo: 'Mein Lieblingsgetränk ist Saft.' },
+      { id: 'm3.voc.essen.hamburger', emo: '🍔', de: 'der Hamburger', es: 'la hamburguesa', genero: 'der', plural: 'die Hamburger', ejemplo: 'Ich mag Hamburger.', en: 'hamburger' }
     ],
     'Comidas y restaurante': [
-      { id: 'm3.voc.rest.fruehstueck', de: 'das Frühstück', es: 'el desayuno', genero: 'das', ejemplo: 'Was isst du gern zum Frühstück?', sinArticulos: true },
-      { id: 'm3.voc.rest.mittagessen', de: 'das Mittagessen', es: 'el almuerzo', genero: 'das', ejemplo: 'Was isst du zum Mittagessen?', sinArticulos: true },
-      { id: 'm3.voc.rest.abendessen', de: 'das Abendessen', es: 'la cena', genero: 'das', ejemplo: 'Was trinkst du gern zum Abendessen?', sinArticulos: true },
-      { id: 'm3.voc.rest.lieblingsessen', de: 'das Lieblingsessen', es: 'la comida favorita', genero: 'das', ejemplo: 'Was ist dein Lieblingsessen?', sinArticulos: true },
-      { id: 'm3.voc.rest.lieblingsgetraenk', de: 'das Lieblingsgetränk', es: 'la bebida favorita', genero: 'das', ejemplo: 'Mein Lieblingsgetränk ist Tee.', sinArticulos: true },
-      { id: 'm3.voc.rest.tasse', de: 'die Tasse', es: 'la taza', genero: 'die', plural: 'die Tassen', ejemplo: 'Eine Tasse Kaffee, bitte.', sinArticulos: true },
-      { id: 'm3.voc.rest.nuss', de: 'die Nuss', es: 'la nuez', genero: 'die', plural: 'die Nüsse', ejemplo: 'Ich möchte einen Nusskuchen, bitte.', en: 'nut' },
-      { id: 'm3.voc.rest.nusskuchen', de: 'der Nusskuchen', es: 'el pastel de nueces', genero: 'der', plural: 'die Nusskuchen', ejemplo: 'Der Nusskuchen ist lecker!' },
-      { id: 'm3.voc.rest.schokoladenkuchen', de: 'der Schokoladenkuchen', es: 'el pastel de chocolate (¡con -n-!)', genero: 'der', plural: 'die Schokoladenkuchen', ejemplo: 'Der Schokoladenkuchen ist lecker!' },
-      { id: 'm3.voc.rest.lecker', de: 'lecker', es: 'rico / delicioso', genero: null, ejemplo: 'Hm, lecker!' },
-      { id: 'm3.voc.rest.sie-wuenschen', lit: '«¿Usted desea?»', de: 'Sie wünschen?', es: '¿Qué desea? (el mesero)', genero: null, ejemplo: 'Guten Tag! Sie wünschen?' },
-      { id: 'm3.voc.rest.guten-appetit', lit: '«¡Buen apetito!»', de: 'Guten Appetit! — Danke.', es: '¡Buen provecho! — Gracias.', genero: null, ejemplo: 'Guten Appetit! — Danke.' },
-      { id: 'm3.voc.rest.mehr', lit: '«<b>ningún</b> … <b>más</b>» · EN: <b>no</b> … <b>left</b> / no more …', de: 'kein/keine/keinen … mehr', es: 'ya no hay …', genero: null, ejemplo: 'Tut mir leid, wir haben keinen Kuchen mehr.' }
+      { id: 'm3.voc.rest.fruehstueck', emo: '🍳', de: 'das Frühstück', es: 'el desayuno', genero: 'das', ejemplo: 'Was isst du gern zum Frühstück?', sinArticulos: true },
+      { id: 'm3.voc.rest.mittagessen', emo: '🍛', de: 'das Mittagessen', es: 'el almuerzo', genero: 'das', ejemplo: 'Was isst du zum Mittagessen?', sinArticulos: true },
+      { id: 'm3.voc.rest.abendessen', emo: '🌙🍽️', de: 'das Abendessen', es: 'la cena', genero: 'das', ejemplo: 'Was trinkst du gern zum Abendessen?', sinArticulos: true },
+      { id: 'm3.voc.rest.lieblingsessen', emo: '⭐🍝', de: 'das Lieblingsessen', es: 'la comida favorita', genero: 'das', ejemplo: 'Was ist dein Lieblingsessen?', sinArticulos: true },
+      { id: 'm3.voc.rest.lieblingsgetraenk', emo: '⭐🥤', de: 'das Lieblingsgetränk', es: 'la bebida favorita', genero: 'das', ejemplo: 'Mein Lieblingsgetränk ist Tee.', sinArticulos: true },
+      { id: 'm3.voc.rest.tasse', ico: 'tasse', de: 'die Tasse', es: 'la taza', genero: 'die', plural: 'die Tassen', ejemplo: 'Eine Tasse Kaffee, bitte.', sinArticulos: true },
+      { id: 'm3.voc.rest.nuss', emo: '🌰', de: 'die Nuss', es: 'la nuez', genero: 'die', plural: 'die Nüsse', ejemplo: 'Ich möchte einen Nusskuchen, bitte.', en: 'nut' },
+      { id: 'm3.voc.rest.nusskuchen', emo: '🌰🍰', de: 'der Nusskuchen', es: 'el pastel de nueces', genero: 'der', plural: 'die Nusskuchen', ejemplo: 'Der Nusskuchen ist lecker!' },
+      { id: 'm3.voc.rest.schokoladenkuchen', emo: '🍫🍰', de: 'der Schokoladenkuchen', es: 'el pastel de chocolate (¡con -n-!)', genero: 'der', plural: 'die Schokoladenkuchen', ejemplo: 'Der Schokoladenkuchen ist lecker!' },
+      { id: 'm3.voc.rest.lecker', emo: '😋', de: 'lecker', es: 'rico / delicioso', genero: null, ejemplo: 'Hm, lecker!' },
+      { id: 'm3.voc.rest.sie-wuenschen', emo: '🤵', lit: '«¿Usted desea?»', de: 'Sie wünschen?', es: '¿Qué desea? (el mesero)', genero: null, ejemplo: 'Guten Tag! Sie wünschen?' },
+      { id: 'm3.voc.rest.guten-appetit', emo: '🍴', lit: '«¡Buen apetito!»', de: 'Guten Appetit! — Danke.', es: '¡Buen provecho! — Gracias.', genero: null, ejemplo: 'Guten Appetit! — Danke.' },
+      { id: 'm3.voc.rest.mehr', emo: '🫙', lit: '«<b>ningún</b> … <b>más</b>» · EN: <b>no</b> … <b>left</b> / no more …', de: 'kein/keine/keinen … mehr', es: 'ya no hay …', genero: null, ejemplo: 'Tut mir leid, wir haben keinen Kuchen mehr.' }
     ]
   },
 
@@ -387,6 +387,42 @@ MODULOS['modul-03'] = {
   ],
 
   /* ---------- Chuleta ---------- */
+  /* Escenas de la chuleta visual (visual.js), con frases de la unidad. lineas: [1 = tú / 0 = la otra persona, alemán, español]. */
+  escenas: [
+    { emo: "☕", lugar: "En el café", decor: "🪟 ☕ 🍰 🪴", otro: "👩‍🍳", voz: 'f', lineas: [
+      [0, "Guten Tag! Sie wünschen?", "¡Buenos días! ¿Qué desea?"],
+      [1, "Eine Tasse Kaffee und einen Kuchen, bitte.", "Una taza de café y un pastel, por favor."],
+      [0, "Tut mir leid, aber wir haben keinen Kuchen mehr. Möchten Sie einen Nusskuchen?", "Lo siento, ya no hay pastel. ¿Quiere uno de nueces?"],
+      [1, "Nein, danke. Na gut, dann nehme ich einen Tee.", "No, gracias. Bueno, entonces tomo un té."],
+      [0, "Gern. Guten Appetit!", "Con gusto. ¡Buen provecho!"],
+      [1, "Danke. Hm, lecker!", "Gracias. ¡Mmm, rico!"]
+    ] },
+    { emo: "🎬", lugar: "Quedar para salir", decor: "🎬 🍿 🎭 🕢", otro: "👩", voz: 'f', lineas: [
+      [0, "Hallo! Was machst du heute Nachmittag?", "¡Hola! ¿Qué haces hoy en la tarde?"],
+      [1, "Das weiß ich noch nicht.", "Todavía no sé."],
+      [0, "Gehen wir ins Kino? Hast du um vier Zeit?", "¿Vamos al cine? ¿Tienes tiempo a las cuatro?"],
+      [1, "Tut mir leid, ich kann leider nicht.", "Lo siento, no puedo."],
+      [0, "Schade. Vielleicht können wir am Samstag ins Theater gehen.", "Qué pena. Quizás podamos ir al teatro el sábado."],
+      [1, "Ja, gern. Gute Idee! Wann denn?", "Sí, con gusto. ¡Buena idea! ¿Cuándo?"],
+      [0, "Am Samstag um halb acht.", "El sábado a las siete y media."],
+      [1, "Okay, klar. Da kann ich.", "Vale, claro. Ahí sí puedo."]
+    ] },
+    { emo: "⚽", lugar: "Hobbies", decor: "⚽ 🎸 💃 🏊", otro: "👩", voz: 'f', lineas: [
+      [0, "Was sind deine Hobbys?", "¿Cuáles son tus hobbies?"],
+      [1, "Ich spiele gern Fußball. Und du? Was machst du gern?", "Me gusta jugar fútbol. ¿Y a ti qué te gusta hacer?"],
+      [0, "Ich tanze oft, am Wochenende immer. Das macht Spaß.", "Bailo a menudo, el fin de semana siempre. Es divertido."],
+      [1, "Kannst du gut kochen?", "¿Sabes cocinar bien?"],
+      [0, "Ja, ich kann sehr gut kochen. Aber ich kann gar nicht singen.", "Sí, cocino muy bien. Pero no sé cantar nada."]
+    ] },
+    { emo: "😋", lugar: "Me gusta, no me gusta", decor: "🍫 🧀 🥗 🐟", otro: "👩", voz: 'f', lineas: [
+      [0, "Ich mag Schokolade.", "Me gusta el chocolate."],
+      [1, "Ich auch! Aber ich mag keinen Käse.", "¡A mí también! Pero no me gusta el queso."],
+      [0, "Ich schon! Ich mag keinen Salat.", "¡A mí sí! No me gusta la ensalada."],
+      [1, "Ich auch nicht! Was ist dein Lieblingsessen?", "¡A mí tampoco! ¿Cuál es tu comida favorita?"],
+      [0, "Mein Lieblingsessen ist Fisch. Ich esse kein Fleisch.", "Mi comida favorita es el pescado. No como carne."]
+    ] }
+  ],
+
   chuleta: [
     { titulo: 'W-Fragen: no traduzcas la palabra', html:
       '<table><tr><th>Español</th><th>Alemán</th><th>se piensa</th></tr>' +
@@ -452,7 +488,7 @@ MODULOS['modul-03'] = {
       '<table style="margin-top:8px"><tr><td><span class="die">die</span> Nuss + <span class="der">der</span> Kuchen</td><td>= <span class="der">der</span> Nusskuchen</td></tr>' +
       '<tr><td>⚠ <span class="die">die</span> Schokolade + <span class="der">der</span> Kuchen</td><td>= <span class="der">der</span> Schokolade<b class="hl">n</b>kuchen</td></tr></table>' +
       '<p class="note" style="margin:6px 0 0">El género lo pone la <b>última</b> palabra.</p>' },
-    { titulo: 'Frases del módulo (Kommunikation)', html:
+    { titulo: 'Frases para cada momento', html:
       '<table>' +
       '<tr><td class="pr">opinar</td><td>Ich finde das toll/super/normal/komisch/blöd/interessant/lustig. — Wie findest du das?</td></tr>' +
       '<tr><td class="pr">cumplidos</td><td>Sie können / Du kannst ja/aber/wirklich toll/super Ski fahren! — Vielen Dank! / Oh danke! / Danke sehr! / Herzlichen Dank!</td></tr>' +
@@ -463,21 +499,15 @@ MODULOS['modul-03'] = {
       '<tr><td class="pr">quedar</td><td>Hast du um vier / am Abend Zeit? — Ja, (gern). / Gute Idee! / Okay. / Ja, klar. / Ja, da kann ich. / Vielleicht. · Was machst du heute Nachmittag / am Montag? — Das weiß ich noch nicht. · Vielleicht können wir mal wieder / heute Abend ins Theater gehen. — Wann denn? · Gehen wir ins Kino? / Kannst du heute Abend? Lust auf …? — Tut mir leid, ich kann leider nicht. / (Nein,) heute Abend habe ich (leider) keine Zeit.</td></tr>' +
       '<tr><td class="pr">gustos</td><td>Ich mag/liebe … — Ich auch! / Ich nicht! · Ich mag keinen/kein/keine … — Ich auch nicht! / Ich schon! · Was isst/trinkst du gern (zum Frühstück/Mittagessen/Abendessen)? — Ich esse/trinke gern … Hm, lecker! · Was ist dein Lieblingsessen/Lieblingsgetränk?</td></tr>' +
       '<tr><td class="pr">café</td><td>Guten Tag! Sie wünschen? — Eine Tasse Kaffee und einen Kuchen, bitte. Ich möchte / nehme … bitte. — Tut mir leid, aber wir haben keinen Kuchen mehr. Möchten Sie …? — (Na gut, / Schade,) dann nehme ich … · Guten Appetit! — Danke.</td></tr>' +
-      '</table>' },
-    { titulo: 'Plan para esta noche', html:
-      '<ul><li><b>20 min — Conjugar:</b> primero «⚠ Trampas» (kann, mag, weiß, isst, nimmt, fährt…).</li>' +
-      '<li><b>20 min — Frases:</b> el modal con el infinitivo al final y «Am Montag habe ich…».</li>' +
-      '<li><b>15 min — Hora y Wann?:</b> primero am/um/in der, luego la hora informal (halb vier = 3:30).</li>' +
-      '<li><b>20 min — Vocabulario</b> en español → alemán, diciendo el artículo en voz alta.</li>' +
-      '<li><b>15 min — Artículos</b> (Ich mag keinen Käse…) y <b>Situaciones</b> (Ich auch / Ich schon).</li>' +
-      '<li><b>20 min — Speaking:</b> «Ensayo» como A y como B: quedar y el café.</li>' +
-      '<li><b>Y duerme.</b> La memoria se consolida durmiendo.</li></ul>' }
+      '</table>' }
   ],
 
   /* ---------- Pestañas ---------- */
   pestanas: [
-    { id: 'voc', nombre: 'Vocabulario', bloques: [{ drill: 'flashcards' }] },
-    { id: 'conj', nombre: 'Conjugar', bloques: [
+    { id: 'ver', g: 'ver', nombre: 'Chuleta', bloques: [{ drill: 'visual', patrones: ['modal', 'v2', 'zeit', 'wfrage'], akk: true }] },
+    { id: 'juego', g: 'art', nombre: 'Juego', bloques: [{ drill: 'mundos', h2: '¿En qué mundo vive?' }] },
+    { id: 'voc', g: 'pal', nombre: 'Tarjetas', bloques: [{ drill: 'flashcards' }] },
+    { id: 'conj', g: 'gram', nombre: 'Conjugar', bloques: [
       { drill: 'conjugacion', h2: 'Drill de conjugación', nota: 'Escribe la forma correcta y pulsa Enter.',
         grupos: [['können · mögen · möchte · wissen', 'modal'], ['e→i(e) · a→ä', 'vokalwechsel'], ['-e- extra', 'e-extra'], ['Regulares', 'regulares']] },
       { html: '<div class="card"><h3 style="margin-top:0">Las trampas</h3><ul>' +
@@ -486,14 +516,14 @@ MODULOS['modul-03'] = {
         '<li><b>du isst / du liest / du tanzt</b>: la raíz ya acaba en s/ß/z, no se añade otra s.</li>' +
         '</ul></div>' }
     ] },
-    { id: 'frases', nombre: 'Frases', bloques: [
+    { id: 'frases', g: 'gram', nombre: 'Frases', bloques: [
       { drill: 'constructor_frases', h2: 'Construye la frase', nota: 'Toca las palabras en orden. Toca una palabra de arriba para quitarla.' },
       { html: '<div class="card"><h3 style="margin-top:0">Las 2 reglas de orden</h3><ul>' +
         '<li><b>Modal → infinitivo al final:</b> Ich <b class="hl">kann</b> gut <b class="hl">tanzen</b>. <b class="hl">Kannst</b> du <b class="hl">schwimmen</b>?</li>' +
         '<li><b>Verbo en posición 2</b>, aunque empieces por otra cosa: <b>Am Montag</b> <b class="hl">hat</b> Julia keine Zeit. <b>Dann</b> <b class="hl">nehme</b> ich einen Tee.</li>' +
         '</ul></div>' }
     ] },
-    { id: 'zeit', nombre: 'Hora y Wann?', bloques: [
+    { id: 'zeit', g: 'gram', nombre: 'Hora y Wann?', bloques: [
       { drill: 'opciones', fuente: 'wann', h2: 'am · um · in der', nota: 'Elige la preposición. Con el teclado: 1–3.',
         fijas: ['am', 'um', 'in der'], estilo: 'font-size:21px;font-weight:600', puntuar: true, espera: 1200 },
       { drill: 'opciones', fuente: 'uhrzeit', h2: 'Wie spät ist es?', nota: 'Elige cómo se dice la hora. «oficial» = 24 h con Uhr; «informal» = como se habla.',
@@ -505,7 +535,7 @@ MODULOS['modul-03'] = {
         '<li>Días y partes del día → <b>am</b> · ⚠ <b>in der</b> Nacht · hora → <b>um</b>.</li>' +
         '</ul></div>' }
     ] },
-    { id: 'art', nombre: 'Artículos', bloques: [
+    { id: 'art', g: 'art', nombre: 'En frases', bloques: [
       { drill: 'articulos', h2: 'Ich mag keinen Käse · Ich möchte einen Kuchen', nota: 'Elige el artículo. Mira el caso y el tipo que te pide. Con el teclado: 1–4 y Enter.',
         sinPluralVale: true,
         modos: [
@@ -536,17 +566,17 @@ MODULOS['modul-03'] = {
         '<li>Plural indefinido sin artículo: Ich esse gern <b>Äpfel</b>. Negativo: <b>keine</b> Tomaten.</li>' +
         '</ul></div>' }
     ] },
-    { id: 'sit', nombre: 'Situaciones', bloques: [
+    { id: 'sit', g: 'hab', nombre: '¿Qué dices?', bloques: [
       { drill: 'opciones', fuente: 'situaciones', h2: '¿Qué dices?', nota: 'Lee la situación y elige la frase correcta.',
         estilo: 'font-size:17px;font-weight:500;line-height:1.45', puntuar: true, espera: 1500, decirRespuesta: true },
-      { html: '<div class="card"><h3 style="margin-top:0">Las 4 trampas del Modul 3</h3><ul>' +
+      { html: '<div class="card"><h3 style="margin-top:0">Las 4 trampas</h3><ul>' +
         '<li><b>Modal + infinitivo al final</b>: Ich <b class="hl">kann</b> gut <b class="hl">kochen</b> (no <s>kann kochen gut</s>).</li>' +
         '<li><b>Verbo 2.º</b>: <b>Am Montag</b> <b class="hl">habe ich</b> keine Zeit (no <s>am Montag ich habe</s>).</li>' +
         '<li><b>Ich schon!</b> contra algo negativo (Ich mag keinen Käse. — <b class="hl">Ich schon!</b>), <b>Ich auch nicht!</b> si estás de acuerdo.</li>' +
         '<li><b>halb vier = 3:30</b>, y <b>in der</b> Nacht (no am).</li>' +
         '</ul></div>' }
     ] },
-    { id: 'wfrag', nombre: 'W-Fragen', bloques: [
+    { id: 'wfrag', g: 'gram', nombre: 'W-Fragen', bloques: [
       { drill: 'opciones', fuente: 'wfragen', h2: '¿Qué palabra W?', nota: 'Lee el español y completa el molde alemán. Ojo: «cuál» y «qué» casi nunca son Welche.',
         estilo: 'font-size:17px;font-weight:500;line-height:1.5', puntuar: true, espera: 1800 },
       { html: '<div class="card"><h3 style="margin-top:0">Piensa en alemán, no traduzcas</h3>' + '<table><tr><th>Español</th><th>Alemán</th><th>se piensa</th></tr>' +
@@ -561,7 +591,7 @@ MODULOS['modul-03'] = {
         '<tr><td>¿<b>Cuántas veces</b>…?</td><td><b class="hl">Wie oft</b> …?</td><td>¿cómo de seguido?</td></tr></table>' +
         '<p class="note" style="margin:8px 0 0"><b>Welche</b> va siempre pegado a un sustantivo (Welche Sprachen, welcher Tag). «¿Cuál es…?» sin sustantivo detrás → casi siempre <b>Wie ist…?</b> (datos) o <b>Was ist…?</b> (gustos).</p>' + '</div>' }
     ] },
-    { id: 'speak', nombre: 'Speaking', bloques: [{ drill: 'speaking' }] },
-    { id: 'gram', nombre: 'Chuleta', bloques: [{ drill: 'chuleta' }] }
+    { id: 'speak', g: 'hab', nombre: 'Diálogos', bloques: [{ drill: 'speaking' }] },
+    { id: 'gram', g: 'gram', nombre: 'Tablas', bloques: [{ drill: 'chuleta' }] }
   ]
 };

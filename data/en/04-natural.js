@@ -19,7 +19,7 @@ MODULOS['en-04-natural'] = {
     { id: 'au.nat.col.take-photo', pregunta: 'Could you ___ a photo of us?', correcta: 'take', distractores: ['make', 'do'] },
     { id: 'au.nat.col.make-effort', pregunta: 'He really ___ an effort to fit in.', correcta: 'made', distractores: ['did', 'put'] },
     { id: 'au.nat.col.do-favour', pregunta: 'Could you ___ me a favor?', correcta: 'do', distractores: ['make', 'give'] },
-    { id: 'au.nat.col.sit-exam', pregunta: 'I have to ___ my exam tomorrow (I’m doing it, no result yet).', correcta: 'take', distractores: ['pass', 'make'], tip: '“Pass” = succeed. Spanish “pasar/dar un examen” misleads here. British/Aussies also “sit” an exam.' },
+    { id: 'au.nat.col.sit-exam', pregunta: 'I have to ___ my exam tomorrow (I’m doing it, no result yet).', correcta: 'take', distractores: ['pass', 'make'], tip: '“Pass” = succeed. Spanish “pasar/dar un examen” misleads here.' },
     { id: 'au.nat.col.wide-awake', pregunta: "It's 3 am and I'm ___ awake.", correcta: 'wide', distractores: ['fully', 'very'] },
     { id: 'au.nat.col.fast-asleep', pregunta: 'The kids are ___ asleep.', correcta: 'fast', distractores: ['deep', 'strongly'], tip: 'Also: sound asleep.' },
     { id: 'au.nat.col.fully-aware', pregunta: "I'm ___ aware of the risks.", correcta: 'fully', distractores: ['strongly', 'heavily'] },
@@ -66,20 +66,20 @@ MODULOS['en-04-natural'] = {
 
   /* Registro: de libro de texto a como se habla. */
   registro: [
-    { id: 'au.nat.reg.room', pregunta: 'I would like to inquire about the availability of the room.', respuesta: 'Hi, is the room still available?', alt: ['Hey, just checking if the room’s still available?'], tip: 'Short and friendly beats formal. (Aussies say “still going”.)' },
+    { id: 'au.nat.reg.room', pregunta: 'I would like to inquire about the availability of the room.', respuesta: 'Hi, is the room still available?', alt: ['Hey, just checking if the room’s still available?'], tip: 'Short and friendly beats formal.' },
     { id: 'au.nat.reg.content', pregunta: 'I am very content with the result.', respuesta: "I'm really happy with how it turned out.", tip: '“Content” is formal and means satisfied, calm. Not “contento”.' },
     { id: 'au.nat.reg.repeat', pregunta: 'Please, can you repeat?', respuesta: 'Sorry, what was that?', alt: ['Sorry, say again?', 'Sorry?'], tip: 'Starting with “please” sounds abrupt. Americans use “sorry?”, “excuse me?” or “come again?”.' },
     { id: 'au.nat.reg.order', pregunta: '(ordering) Give me a medium latte.', respuesta: 'Can I get a medium latte, please?', alt: ["I'll have a medium latte, thanks.", "Could I get a medium latte?"], tip: 'Imperatives to staff sound rude, even with a smile. “Can I get…” is the US default.' },
-    { id: 'au.nat.reg.disagree', pregunta: '(in a meeting) I do not agree with you.', respuesta: "I'm not sure I agree, to be honest.", alt: ['I see where you’re coming from, but…', 'I hear you, but…'], tip: 'US workplaces are more direct than Aussie ones, but a flat “I disagree” still sounds aggressive.' },
+    { id: 'au.nat.reg.disagree', pregunta: '(in a meeting) I do not agree with you.', respuesta: "I'm not sure I agree, to be honest.", alt: ['I see where you’re coming from, but…', 'I hear you, but…'], tip: 'A flat “I disagree” sounds aggressive.' },
     { id: 'au.nat.reg.impossible', pregunta: '(refusing a request at work) That is impossible.', respuesta: "That might be a little tricky.", alt: ["I'm not sure we can swing that.", "That's going to be tough."], tip: 'Softened “no”: “a little tricky”, “tough”, “not sure we can swing it”.' },
-    { id: 'au.nat.reg.rain', pregunta: 'It is raining very heavily.', respuesta: "It's pouring.", alt: ["It's pouring rain.", "It's coming down hard."], tip: '“Bucketing down” / “pissing down” = British/Aussie.' },
-    { id: 'au.nat.reg.tired', pregunta: 'I am very tired.', respuesta: "I'm exhausted.", alt: ["I'm beat.", "I'm wiped out.", "I'm dead tired."], tip: '“Stuffed” / “knackered” = British/Aussie. In the US “I’m stuffed” means you ate too much.' },
+    { id: 'au.nat.reg.rain', pregunta: 'It is raining very heavily.', respuesta: "It's pouring.", alt: ["It's pouring rain.", "It's coming down hard."] },
+    { id: 'au.nat.reg.tired', pregunta: 'I am very tired.', respuesta: "I'm exhausted.", alt: ["I'm beat.", "I'm wiped out.", "I'm dead tired."], tip: '“I’m stuffed” means you ate too much, not that you’re tired.' },
     { id: 'au.nat.reg.good', pregunta: 'It was very good.', respuesta: 'It was awesome.', alt: ['It was so good.', 'It was amazing.', 'It was sick. (young, slangy)'] },
-    { id: 'au.nat.reg.come', pregunta: 'Do you want to come with us?', respuesta: 'Wanna come?', alt: ['You coming?', 'Wanna tag along?'], tip: '“Keen to come?” is Aussie.' },
+    { id: 'au.nat.reg.come', pregunta: 'Do you want to come with us?', respuesta: 'Wanna come?', alt: ['You coming?', 'Wanna tag along?'] },
     { id: 'au.nat.reg.money', pregunta: 'I do not have money.', respuesta: "I'm kind of broke right now.", alt: ["Money's a little tight right now."] },
     { id: 'au.nat.reg.pass', pregunta: '(crowded bus) Excuse me, can I pass?', respuesta: 'Excuse me, sorry. Can I squeeze by?', alt: ['Excuse me!', 'Pardon me.'], tip: 'Americans say “excuse me” where you’d say “permiso”.' },
     { id: 'au.nat.reg.job', pregunta: 'What is your profession?', respuesta: 'So what do you do?', alt: ['What do you do for work?'] },
-    { id: 'au.nat.reg.think', pregunta: '(a soft no) I will think about it.', respuesta: "Let me think about it and get back to you.", alt: ["I'll think it over and let you know."], tip: '“Have a think” is British/Aussie.' },
+    { id: 'au.nat.reg.think', pregunta: '(a soft no) I will think about it.', respuesta: "Let me think about it and get back to you.", alt: ["I'll think it over and let you know."] },
     { id: 'au.nat.reg.help', pregunta: 'Can you help me with something?', respuesta: 'Could you give me a hand with something?', alt: ['Mind helping me out with something?'] },
     { id: 'au.nat.reg.reply', pregunta: '(email to a colleague) I am sorry for the delay in my response.', respuesta: 'Sorry for the slow reply!', alt: ['Sorry for the delay!'] }
   ],
@@ -87,14 +87,14 @@ MODULOS['en-04-natural'] = {
   chuleta: [
     { titulo: 'Softeners', html: '<ul><li><b>just</b>: “I just wanted to check…”</li><li><b>a little / kind of</b>: “It’s a little tricky.” (= it’s a problem)</li><li><b>I guess / I feel like</b>: opinions as suggestions. “I feel like we should wait.”</li><li><b>honestly / to be fair</b>: before a contrasting point.</li><li><b>I’m gonna</b>: “I’m gonna head out.” (= I’m leaving)</li></ul>' },
     { titulo: 'Requests', html: '<table><tr><th>Sounds rude</th><th>Sounds normal</th></tr><tr><td>Give me…</td><td>Can I get… / Could I grab…</td></tr><tr><td>I want…</td><td>I’ll have… / I’d like…</td></tr><tr><td>Send me the file.</td><td>Would you mind sending me the file?</td></tr><tr><td>Please, …</td><td>…, please. / …, thanks.</td></tr></table>' },
-    { titulo: '“Excuse me” vs “sorry”', html: '<p class="note" style="margin:0"><b>Excuse me</b> = getting past, getting attention, “pardon?”. <b>Sorry</b> = an apology, or a soft “what?” (“Sorry?”). <b>My bad</b> = casual “my fault”. Aussies and Brits use “sorry” for all of it.</p>' },
+    { titulo: '“Excuse me” vs “sorry”', html: '<p class="note" style="margin:0"><b>Excuse me</b> = getting past, getting attention, “pardon?”. <b>Sorry</b> = an apology, or a soft “what?” (“Sorry?”). <b>My bad</b> = casual “my fault”.</p>' },
     { titulo: 'Uncountables', html: '<p class="note" style="margin:0">advice · information · feedback · furniture · luggage · equipment · news · homework · research · evidence · stuff<br>→ “a piece of advice”, “some feedback”, “a bit of research”.</p>' }
   ],
 
   pestanas: [
     { id: 'colloc', nombre: 'Collocations', bloques: [{ drill: 'opciones', fuente: 'colocaciones', h2: 'Which word goes with it?', nota: 'Pick the one a native would say without thinking.', puntuar: true }] },
     { id: 'traps', nombre: 'Spanish traps', bloques: [{ drill: 'opciones', fuente: 'trampas', h2: 'False friends & fossilized errors', nota: 'The mistakes that survive even at C2. The Spanish in parentheses is the meaning you want.', puntuar: true, decirRespuesta: true }] },
-    { id: 'register', nombre: 'Register', bloques: [{ drill: 'producir', fuente: 'registro', h2: 'Textbook → real life', nota: 'Say it the way an American would.' }] },
+    { id: 'register', nombre: 'Register', bloques: [{ drill: 'producir', fuente: 'registro', h2: 'Textbook → real life', nota: 'Say it the way an American would.', grabar: true }] },
     { id: 'tips', nombre: 'Cheat sheet', bloques: [{ drill: 'chuleta' }] }
   ]
 };

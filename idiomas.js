@@ -20,33 +20,23 @@ var IDIOMAS = (function () {
       teclas: ['ä', 'ö', 'ü', 'ß'], ui: 'es', rate: 0.85,
       prueba: 'Hallo! Ich heiße Sebastian. Wie geht es dir?',
       claveVoz: 'aleman.voz', claveModulo: 'aleman.modulo', inicial: 'ultimo',
-      /* Voz «prestada» (opcional, la activa el usuario en Progreso): en los diálogos, la otra persona
-         habla con la voz de Ajustes de OTRO idioma (iPhone: una sola voz buena por idioma). El neerlandés
-         es el que mejor lee el alemán, aunque falla u→ü, sch, z, g, ä ö ü ß (pedido del usuario, 2026-12-22). */
-      prestada: { lang: 'nl-NL', nombre: 'neerlandés', bandera: '🇳🇱' },
+      /* La otra persona de los diálogos (Lena): SIEMPRE una voz alemana, aunque sea la básica del iPhone.
+         Suena menos natural que Siri, pero pronuncia bien, y no choca con la de Ajustes (hombre), que
+         lee todo lo demás. Pedido del usuario, 2026-12-30: antes se probó una Siri neerlandesa y leía mal. */
+      companera: { f: /^anna\b/i, m: /^(markus|martin|yannick|viktor)\b/i },
       emblema: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1c1a17"/>' +
         '<rect x="20" y="24" width="60" height="13" rx="6.5" fill="#2563eb"/><rect x="20" y="44" width="48" height="13" rx="6.5" fill="#db2777"/>' +
         '<rect x="20" y="64" width="36" height="13" rx="6.5" fill="#059669"/><circle cx="73" cy="70.5" r="7" fill="#c8612b"/></svg>'
     },
     en: {
-      clave: 'en', nombre: 'English', nativo: 'English', nivel: 'C2 · American English',
+      clave: 'en', nombre: 'English', nativo: 'English', nivel: 'Sound American: accent & flow',
       lang: 'en-US', voces: /^en([-_]|$)/i, preferida: /^en[-_]US/i, cercana: /^en[-_]CA/i,
       teclas: [], ui: 'en', rate: 1,
       prueba: "Hey! How's it going? Wanna grab a coffee this afternoon?",
-      claveVoz: 'soltura.voz.en', claveModulo: 'soltura.modulo.en', inicial: 'primero',
-      /* Acentos para escuchar (selector US/AU en la cabecera; ver audio.js). Cada uno con su
-         voz guardada aparte. favorita: voz que gana a igualdad (Evan Enhanced, la que usa él).
-         Desde 2026-12-22 el inglés es americano: US va primero (= por defecto). La clave del
-         acento cambió (.v2) para que todos arranquen en US; AU queda para entender a los aussies. */
-      claveAcento: 'soltura.acento.en.v2',
-      acentos: {
-        us: { corto: 'US', nombre: 'American', bandera: '🇺🇸', lang: 'en-US', preferida: /^en[-_]US/i, cercana: /^en[-_]CA/i, favorita: /^evan\b/i,
-              claveVoz: 'soltura.voz.en.us', prueba: "Hey! How's it going? Wanna grab a coffee this afternoon?",
-              aviso: '⚠ Not an American voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (United States) → Evan (Enhanced).' },
-        au: { corto: 'AU', nombre: 'Aussie', bandera: '🇦🇺', lang: 'en-AU', preferida: /^en[-_]AU/i, cercana: /^en[-_](NZ|GB|IE)/i,
-              claveVoz: 'soltura.voz.en', prueba: "G'day! How ya going? Keen for a coffee this arvo?",
-              aviso: '⚠ Not an Australian voice. Install one: Settings → Accessibility → Spoken Content → Voices → English → English (Australia).' }
-      },
+      claveVoz: 'soltura.voz.en.us', claveModulo: 'soltura.modulo.en.v2', inicial: 'primero',
+      /* Solo americano (desde 2026-12-30 se quitó lo australiano, pedido del usuario). El motor sigue
+         admitiendo «acentos» por si un idioma futuro los necesita (portugués BR/PT). */
+      favorita: /^evan\b/i,
       /* Franjas y una estrella: guiño a la bandera de EE. UU., con la paleta de la app. */
       emblema: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1c1a17"/>' +
         '<rect x="20" y="26" width="60" height="10" rx="5" fill="#faf8f5"/><rect x="44" y="45" width="36" height="10" rx="5" fill="#e07a3f"/>' +

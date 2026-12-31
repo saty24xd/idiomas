@@ -1,7 +1,7 @@
 {
   "name": "Soltura",
   "short_name": "Soltura",
-  "description": "Repaso de idiomas: alemán e inglés australiano.",
+  "description": "Repaso de idiomas: alemán e inglés americano.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
